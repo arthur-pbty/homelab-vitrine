@@ -1,0 +1,48 @@
+[[site]]
+nom = "Hub"
+url = "https://arthurp.fr"
+depot = "https://github.com/arthur-pbty/hub"
+techno = "Rust"
+phrase = "La page d'accueil de mon domaine, qui mène vers tout le reste."
+
+[[site]]
+nom = "Portfolio"
+url = "https://portfolio.arthurp.fr"
+depot = "https://github.com/arthur-pbty/portfolio"
+techno = "Rust"
+phrase = "Qui je suis, ce que je fais et ce que j'ai construit."
+
+[[site]]
+nom = "Links"
+url = "https://links.arthurp.fr"
+depot = "https://github.com/arthur-pbty/links"
+techno = "Rust"
+phrase = "Tous mes réseaux sur une page."
+
+[[site]]
+nom = "Contact"
+url = "https://contact.arthurp.fr"
+depot = "https://github.com/arthur-pbty/contact"
+techno = "Rust"
+phrase = "Un formulaire pour m'écrire."
+
+[[site]]
+nom = "Clock"
+url = "https://clock.arthurp.fr"
+depot = "https://github.com/arthur-pbty/clock"
+techno = "Rust"
+phrase = "Horloge, minuteur, chronomètre et réveil dans le navigateur."
+
+[[site]]
+nom = "Gestion de sites statiques"
+url = "https://sites.arthurp.fr"
+depot = "https://github.com/arthur-pbty/gestion-sites-static"
+techno = "Rust"
+phrase = "Mon propre hébergeur : on dépose un dossier, le site est en ligne, avec éditeur et statistiques."
+
+[[site]]
+nom = "Régates"
+url = "https://regates.arthurp.fr"
+depot = "https://github.com/arthur-pbty/regates"
+techno = "Rust"
+phrase = "Tous mes résultats de voile, collectés automatiquement chaque semaine depuis la FFVoile."

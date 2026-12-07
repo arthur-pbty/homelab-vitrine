@@ -1,0 +1,39 @@
+[[coulisse]]
+titre = "Un vrai pare-feu"
+quoi = "OPNsense tourne dans une machine virtuelle et sépare le homelab du réseau de la box : tout ce qui entre ou sort passe par lui."
+apport = "Les services ne sont jamais exposés directement ; seuls ceux que j'ai choisis sont joignables depuis Internet."
+
+[[coulisse]]
+titre = "Mon propre DNS"
+quoi = "Unbound retrouve l'adresse des sites en partant des serveurs racine d'Internet, Pi-hole filtre au passage publicités et traqueurs."
+apport = "Pas de dépendance à Google ou au fournisseur d'accès, et moins de pistage pour tous les appareils."
+
+[[coulisse]]
+titre = "Une seule porte d'entrée, en HTTPS"
+quoi = "Caddy reçoit toutes les connexions et les envoie au bon service, avec un certificat joker obtenu par validation DNS."
+apport = "Chaque service a son adresse en arthurp.fr et le cadenas HTTPS, y compris ceux qui ne sont visibles que de la maison."
+
+[[coulisse]]
+titre = "Accès à distance sécurisé"
+quoi = "Un VPN WireGuard sur le pare-feu me reconnecte au réseau de la maison depuis mon téléphone ou mon PC."
+apport = "Les services privés restent invisibles depuis Internet, mais je peux m'en servir de partout."
+
+[[coulisse]]
+titre = "La carte graphique au bon endroit"
+quoi = "La RTX A2000 est réservée pour être donnée entière à une machine virtuelle (passthrough), et la puce graphique Intel accélère la vidéo de Jellyfin (QuickSync)."
+apport = "Chaque processeur graphique fait le travail pour lequel il est le meilleur."
+
+[[coulisse]]
+titre = "Le stockage à part"
+quoi = "Les photos, films et musique vivent sur le NAS en RAID 1 et sont partagés avec le serveur par le réseau (NFS)."
+apport = "Une panne de disque ne fait rien perdre, et le serveur peut être réinstallé sans toucher aux données."
+
+[[coulisse]]
+titre = "Des sites légers, construits ailleurs"
+quoi = "Mes sites sont des binaires Rust dans des images minimales, sans shell, en lecture seule ; l'image est construite sur mon PC puis envoyée au serveur."
+apport = "Quelques dizaines de Mo de mémoire pour tous les sites, et le serveur n'est jamais ralenti par une compilation."
+
+[[coulisse]]
+titre = "Tout est documenté"
+quoi = "Chaque machine et chaque service a sa fiche ; un guide pas à pas permet de réinstaller tout le homelab depuis zéro, dans l'ordre."
+apport = "Le homelab ne dépend pas de ma mémoire : il se reconstruit à partir des notes."

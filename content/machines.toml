@@ -1,0 +1,19 @@
+[[machine]]
+nom = "Le serveur"
+role = "Le cœur du homelab : il fait tourner le pare-feu et tous les services, chacun dans sa machine virtuelle ou son conteneur (Proxmox)."
+caracteristiques = ["HP Z2 Tower G5", "Intel Core i7-10700 : 8 cœurs, 16 fils", "16 Go de RAM DDR4 (32 Go prévus)", "2 SSD NVMe de 500 Go", "Carte graphique pro NVIDIA RTX A2000", "Puce graphique Intel pour la vidéo (QuickSync)"]
+
+[[machine]]
+nom = "Le NAS principal"
+role = "Le stockage : photos, films, séries et musique, partagés avec le serveur par le réseau (NFS)."
+caracteristiques = ["UGREEN DXP2800", "Intel N100 : 4 cœurs", "8 Go de RAM", "9 To en RAID 1 (chaque fichier existe sur deux disques)"]
+
+[[machine]]
+nom = "L'ancien NAS"
+role = "Temporaire : son contenu est en cours de transfert vers le NAS principal, puis il sera retiré."
+caracteristiques = ["3 To"]
+
+[[machine]]
+nom = "Le switch"
+role = "Relie physiquement le serveur, les NAS et le PC derrière le pare-feu."
+caracteristiques = ["Netgear", "8 ports à 1 Gb/s"]

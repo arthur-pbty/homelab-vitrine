@@ -1,6 +1,7 @@
 //! homelab.arthurp.fr : le homelab d'Arthur Puechberty, en direct.
 
 pub mod assets;
+pub mod contenu;
 
 use axum::{
     extract::{Request, State},
