@@ -145,7 +145,9 @@ pub fn suspect(texte: &str) -> Option<String> {
         if c == ':' && j > 0 {
             let avant = texte[..j].chars().last().unwrap_or(' ');
             let apres: String = texte[j + 1..].chars().take_while(|c| c.is_ascii_digit()).collect();
-            if avant.is_ascii_alphanumeric() && (2..=5).contains(&apres.len()) && texte[..j].chars().rev().take_while(|c| c.is_ascii_alphanumeric()).any(|c| c.is_ascii_alphabetic()) {
+            let nom: String = texte[..j].chars().rev().take_while(|c| c.is_ascii_alphanumeric() || *c == '-' || *c == '.').collect();
+            let commence_par_lettre = nom.chars().last().is_some_and(|c| c.is_ascii_alphabetic());
+            if avant.is_ascii_alphanumeric() && (2..=5).contains(&apres.len()) && commence_par_lettre {
                 return Some(format!("port : :{apres}"));
             }
         }

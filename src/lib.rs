@@ -1,6 +1,7 @@
 //! homelab.arthurp.fr : le homelab d'Arthur Puechberty, en direct.
 
 pub mod assets;
+pub mod collecte;
 pub mod contenu;
 pub mod etat;
 pub mod kuma;
@@ -25,10 +26,26 @@ pub struct Site;
 
 pub use etat::Etat;
 
-#[derive(Clone, Default)]
+#[derive(Clone)]
 pub struct AppState {
     pub site: Arc<RwLock<Option<Site>>>,
     pub etat: Arc<RwLock<Etat>>,
+    pub contenu: Arc<contenu::Contenu>,
+}
+
+impl Default for AppState {
+    fn default() -> Self {
+        AppState {
+            site: Default::default(),
+            etat: Default::default(),
+            contenu: Arc::new(contenu::contenu().expect("contenu embarqué valide (vérifié par les tests)")),
+        }
+    }
+}
+
+async fn etat_json(State(s): State<AppState>) -> Response {
+    let v = collecte::publiable(&*s.etat.read().await, &s.contenu);
+    ([(header::CACHE_CONTROL, "no-store")], axum::Json(v)).into_response()
 }
 
 async fn securite(req: Request, next: Next) -> Response {
@@ -63,6 +80,7 @@ pub fn app(state: AppState) -> Router {
     Router::new()
         .route("/", get(accueil))
         .route("/healthz", get(healthz))
+        .route("/etat.json", get(etat_json))
         .route("/assets/{*path}", get(assets::servir))
         .fallback(introuvable)
         .with_state(state)
