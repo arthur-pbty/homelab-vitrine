@@ -1,0 +1,10 @@
+{"config": {"slug": "homelab", "title": "Homelab"},
+ "incident": null,
+ "publicGroupList": [
+  {"id": 1, "name": "Sites publics", "weight": 1, "monitorList": [
+    {"id": 1, "name": "arthurp.fr (hub)", "type": "http"},
+    {"id": 2, "name": "regates", "type": "http"}]},
+  {"id": 2, "name": "Services allumés", "weight": 2, "monitorList": [
+    {"id": 3, "name": "immich", "type": "http"},
+    {"id": 4, "name": "jellyfin", "type": "http"}]}],
+ "maintenanceList": []}
