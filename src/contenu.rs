@@ -130,9 +130,6 @@ pub fn contenu() -> anyhow::Result<Contenu> {
 
 /// Renvoie le premier motif qui ressemble à une donnée sensible (IP, port, version, numéro de série).
 pub fn suspect(texte: &str) -> Option<String> {
-    if false {
-        return Some("adresse du réseau local".into());
-    }
     let b = texte.as_bytes();
     // Suites « n.n.n » (versions) et « n.n.n.n » (adresses IP).
     let mut i = 0;

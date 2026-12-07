@@ -15,7 +15,7 @@
 - Français partout ; termes techniques expliqués au moins une fois.
 - Aucune IP, numéro de série, version exacte, port, nom d'hôte interne ni liste des services ouverts sur Internet dans les pages, `/etat.json`, le dépôt ou les journaux. Le jeton Proxmox n'est jamais journalisé.
 - Style du portfolio (couleurs `#f9f6ee #1e252b #2447d8 #f28f70 #dcebe2 #e7ec7b #dfe7f7`, DM Sans / DM Mono / Space Grotesk), clair et sombre ; fichiers statiques versionnés `?v=<empreinte>` (comme regates).
-- Proxmox : `PVE_URL` (défaut `https://proxmox.exemple:9443`), `PVE_NODE` (défaut `pve0`), `PVE_TOKEN` (`user@pve!nom=secret`), `PVE_FINGERPRINT` (SHA-256 hex, avec ou sans `:`). Absents → pas d'état en direct, site normal.
+- Proxmox : `PVE_URL` (obligatoire, hors dépôt), `PVE_NODE` (défaut `pve0`), `PVE_TOKEN` (`user@pve!nom=secret`), `PVE_FINGERPRINT` (SHA-256 hex, avec ou sans `:`). Absents → pas d'état en direct, site normal.
 - Uptime Kuma : `KUMA_URL` (défaut `https://uptimekuma.arthurp.fr`), page `homelab`. Injoignable → section masquée.
 - Interrogation des sources toutes les 60 s au plus, jamais par visite ; délai de 10 s par requête.
 - Image construite sur le PC, port publié `8087`, `read_only`, `cap_drop: ALL`, dépôt public `arthur-pbty/homelab-vitrine`.
@@ -26,7 +26,7 @@
 1. **Proxmox injoignable ou jeton refusé** (401, délai, certificat différent) : la page répond 200 avec tout le contenu écrit et « état en direct indisponible », `/etat.json` répond `{"disponible":false}`.
 2. **Certificat qui ne correspond pas à l'empreinte** : la connexion est refusée (jamais de repli sur « accepter tout »).
 3. **VMID dans Proxmox absent de `services.toml`** (nouveau conteneur) : compté dans les totaux, jamais nommé ; un service du TOML absent de Proxmox est affiché « pas encore installé », pas « éteint ».
-4. **Fuite d'information** : aucune chaîne de type IP (`\d+\.\d+\.\d+\.\d+`), aucune adresse locale, numéro de série, `pveversion`/`kversion` dans le HTML, `/etat.json` ou `content/`.
+4. **Fuite d'information** : aucune chaîne de type IP (`\d+\.\d+\.\d+\.\d+`), aucune adresse ni port du réseau local, numéro de série, `pveversion`/`kversion` dans le HTML, `/etat.json` ou `content/`.
 5. **Uptime Kuma arrêté** (cas actuel, mode 16 Go) : aucune erreur visible, pas de chiffre de disponibilité inventé.
 
 ---
@@ -126,6 +126,6 @@
 - [ ] **Step 1:** Créer le dépôt public `arthur-pbty/homelab-vitrine` et pousser (relecture : aucune donnée sensible dans `git ls-files`).
 - [ ] **Step 2:** Arthur crée dans Proxmox l'utilisateur `vitrine@pve`, le rôle **PVEAuditor** sur `/`, et un jeton `vitrine` sans séparation de privilèges réduite (`privsep=0`) ; Claude donne les commandes `pveum`, Arthur les lance et colle lui-même `PVE_TOKEN` dans `/opt/homelab-vitrine/.env` (droits 600). Claude remplit `PVE_FINGERPRINT` (empreinte de `/etc/pve/local/pveproxy-ssl.pem` ou `pve-ssl.pem`).
 - [ ] **Step 3:** Construire l'image sur le PC, `docker save | docker load` dans le LXC 200, `git clone` dans `/opt/homelab-vitrine`, `docker compose up -d --no-build`.
-- [ ] **Step 4:** Caddy `@homelab` → `LXC docker port 8087` (copie `Caddyfile.bak-homelab`, validation, rechargement), Pi-hole `homelab.arthurp.fr → Caddy`.
+- [ ] **Step 4:** Caddy `@homelab` → LXC docker port `8087` (copie `Caddyfile.bak-homelab`, validation, rechargement), Pi-hole `homelab.arthurp.fr` → Caddy.
 - [ ] **Step 5:** Vérifier : `/etat.json` `disponible: true` dans le LXC, page complète via Caddy ; journaux sans jeton.
 - [ ] **Step 6:** Proposer les notes (fiche `programme/homelab-vitrine.md`, docker, caddy, pihole, README, guide CNAME) ; rappeler à Arthur le CNAME OVH `homelab`.

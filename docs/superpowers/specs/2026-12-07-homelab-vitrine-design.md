@@ -69,7 +69,7 @@ héberge, **en train de tourner**. Il doit marcher pour trois publics :
 
 ## Sources en direct
 
-- **Proxmox VE** (`https://proxmox.exemple:9443/api2/json`, joint depuis le LXC docker par le LAN) :
+- **Proxmox VE** (API `api2/json` de pve0, jointe depuis le LXC docker par le réseau local ; adresse donnée en configuration, hors dépôt) :
   - jeton d'API d'un utilisateur dédié avec le rôle **PVEAuditor** (lecture seule), créé par Arthur ;
   - `nodes/pve0/status` (CPU, RAM, durée de fonctionnement), `nodes/pve0/qemu` et `nodes/pve0/lxc`
     (VMID, statut, durée de fonctionnement de chaque invité) ;

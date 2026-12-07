@@ -29,9 +29,9 @@ impl Config {
     /// Lit la configuration (variables d'environnement en production).
     pub fn depuis(get: impl Fn(&str) -> Option<String>) -> Config {
         let non_vide = |k: &str| get(k).filter(|v| !v.trim().is_empty());
-        let proxmox = match (non_vide("PVE_TOKEN"), non_vide("PVE_FINGERPRINT")) {
-            (Some(token), Some(empreinte)) => Some(ConfigProxmox {
-                url: non_vide("PVE_URL").unwrap_or_else(|| "https://proxmox.exemple:9443".into()),
+        let proxmox = match (non_vide("PVE_URL"), non_vide("PVE_TOKEN"), non_vide("PVE_FINGERPRINT")) {
+            (Some(url), Some(token), Some(empreinte)) => Some(ConfigProxmox {
+                url,
                 node: non_vide("PVE_NODE").unwrap_or_else(|| "pve0".into()),
                 token,
                 empreinte,

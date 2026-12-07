@@ -73,6 +73,7 @@ fn configuration() {
     let vide = Config::depuis(|_| None);
     assert!(vide.proxmox.is_none());
     let c = Config::depuis(|k| match k {
+        "PVE_URL" => Some("https://proxmox.exemple:9443".into()),
         "PVE_TOKEN" => Some("vitrine@pve!vitrine=secret".into()),
         "PVE_FINGERPRINT" => Some("AB".repeat(32)),
         _ => None,
@@ -83,4 +84,5 @@ fn configuration() {
     assert_eq!(c.kuma_url, "https://uptimekuma.arthurp.fr");
     assert!(!format!("{p:?}").contains("secret"), "le jeton ne doit pas apparaître dans Debug");
     assert!(Config::depuis(|k| (k == "PVE_TOKEN").then(|| "x".to_string())).proxmox.is_none(), "sans empreinte, pas de Proxmox");
+    assert!(Config::depuis(|k| (k != "PVE_URL").then(|| "AB".repeat(32))).proxmox.is_none(), "sans adresse, pas de Proxmox");
 }
