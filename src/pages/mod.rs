@@ -1,5 +1,6 @@
 //! Page d'accueil du homelab, rendue depuis le contenu et l'état en direct.
 
+mod mes_sites;
 mod schema;
 
 use crate::contenu::{Categorie, Contenu, Service};
@@ -57,6 +58,17 @@ fn pastille(s: &Service, e: &Etat) -> Markup {
     html! { span.pastille.(classe) data-vmid=(s.vmid) { (texte) } }
 }
 
+/// Une feuille façon portfolio : marque « A/P — 0N » en haut, ligne de pied en bas.
+fn feuille(id: &str, fond: &str, kicker: &str, numero: usize, total: usize, pied: &str, contenu: Markup) -> Markup {
+    html! {
+        section.sheet.(fond) id=(id) {
+            div.section-top { span.kicker { (kicker) } span.index-mark { "A/P — " (format!("{numero:02}")) } }
+            (contenu)
+            div.page-meta { span { "Homelab / " (pied) } span { (format!("{numero:02} — {total:02}")) } }
+        }
+    }
+}
+
 fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
     html! {
         (DOCTYPE)
@@ -70,35 +82,27 @@ fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
                 meta property="og:title" content=(titre);
                 meta property="og:description" content=(description);
                 meta property="og:type" content="website";
-                meta name="theme-color" content="#f9f6ee" media="(prefers-color-scheme: light)";
-                meta name="theme-color" content="#151a1f" media="(prefers-color-scheme: dark)";
+                meta name="theme-color" content="#f8f7f2";
                 link rel="preload" href=(crate::assets::url("fonts/dm-sans.woff2")) as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href=(crate::assets::url("css/site.css"));
             }
             body {
-                header.entete {
-                    a.marque href="/" { "Arthur Puechberty" span { " / Homelab" } }
-                    nav aria-label="Navigation" {
+                header.topbar {
+                    a.brand href="https://portfolio.arthurp.fr" { "Arthur " b { "Puechberty." } }
+                    a.brand-outil href="/" { "/ Homelab" }
+                    nav aria-label="Navigation principale" {
                         a href="#schema" { "Le schéma" }
                         a href="#materiel" { "Matériel" }
                         a href="#services" { "Services" }
-                        a href="#sites" { "Mes sites" }
                         a href="#coulisses" { "Coulisses" }
                     }
+                    (mes_sites::bouton())
                 }
-                main { (corps) }
-                footer.pied {
-                    div {
-                        b { "Arthur Puechberty" }
-                        span { "État en direct lu dans Proxmox (accès en lecture seule), rafraîchi chaque minute. Aucune adresse ni version n'est publiée." }
-                    }
-                    nav aria-label="Mes autres sites" {
-                        a href="https://arthurp.fr" { "arthurp.fr" }
-                        a href="https://portfolio.arthurp.fr" { "Portfolio" }
-                        a href="https://regates.arthurp.fr" { "Régates" }
-                        a href="https://contact.arthurp.fr" { "Contact" }
-                        a href="https://github.com/arthur-pbty/homelab-vitrine" { "Code de ce site" }
-                    }
+                main.page-stack #contenu { (corps) }
+                (mes_sites::mes_sites(SITE))
+                footer.website-footer {
+                    span { "© 2026 Arthur Puechberty" }
+                    span { "État en direct lu dans Proxmox (lecture seule), rafraîchi chaque minute · aucune adresse ni version publiée · " a href="https://github.com/arthur-pbty/homelab-vitrine" { "code de ce site" } }
                 }
                 script src=(crate::assets::url("js/direct.js")) {}
             }
@@ -124,23 +128,60 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
     let allumes = e.invites.iter().filter(|i| i.allume).count();
     let installes = e.invites.len();
 
-    let corps = html! {
-        section #haut .bloc.qui-homelab {
-            p.surtitre { "Homelab · auto-hébergement · Proxmox" }
-            h1 { "Mon homelab" span.point { "." } }
-            p.phrase { (phrase) }
-            @if let Some(n) = noeud {
-                p.direct data-direct="resume" {
-                    span.pastille.allume { "en direct" }
-                    " " b { (allumes) " allumés sur " (installes) } " · serveur allumé depuis " (duree(n.depuis_s))
-                    " · processeur à " (charge(n.cpu * 100.0)) " · mémoire à " (pourcent(n.ram_utilisee as f64 / n.ram_totale.max(1) as f64 * 100.0))
-                }
-            } @else {
-                p.direct data-direct="resume" { span.pastille.inconnu { "état en direct indisponible" } " Le contenu ci-dessous reste à jour." }
+    let surveillance = e.kuma.as_ref().filter(|k| !k.sondes.is_empty());
+    let total = 8 + usize::from(surveillance.is_some());
+    let mut n = 1;
+    let mut suivant = || { n += 1; n };
+    let ligne_direct = html! {
+        @if let Some(n) = noeud {
+            p.direct data-direct="resume" {
+                span.pastille.allume { "en direct" }
+                " " b { (allumes) " allumés sur " (installes) } " · serveur allumé depuis " (duree(n.depuis_s))
+                " · processeur à " (charge(n.cpu * 100.0)) " · mémoire à " (pourcent(n.ram_utilisee as f64 / n.ram_totale.max(1) as f64 * 100.0))
             }
+        } @else {
+            p.direct data-direct="resume" { span.pastille.inconnu { "état en direct indisponible" } " Le contenu ci-dessous reste à jour." }
         }
-        section #chiffres .bloc {
-            h2 { "En chiffres" }
+    };
+
+    let corps = html! {
+        section.sheet.cover #haut aria-labelledby="titre-couverture" {
+            div.cover-left {
+                div.cover-issue { span { "Homelab" } span.slash {} span { "Auto-hébergement · Proxmox" } }
+                div.cover-title {
+                    h1 #titre-couverture { span { "Mon" } span { "homelab." } }
+                    span.turn { "un serveur, fait maison." }
+                }
+                div.cover-desc {
+                    span.star aria-hidden="true" { "✳" }
+                    div { p { (phrase) } (ligne_direct) }
+                }
+            }
+            div.cover-right {
+                div.ecran aria-label="Aperçu des services" {
+                    div.points aria-hidden="true" { i {} i {} i {} }
+                    pre {
+                        span.invite { "$" } " homelab --services\n"
+                        @for s in c.services.iter().take(9) {
+                            (format!("{:<20}", s.nom))
+                            @match etat_service(s, e) {
+                                EtatService::Allume(_) => span.ok { "allumé" },
+                                EtatService::Pause => span.pause { "en pause" },
+                                EtatService::Absent => span.pause { "à installer" },
+                                EtatService::Inconnu => span { "…" },
+                            }
+                            "\n"
+                        }
+                        span.invite { "$" } " … et " (n_services.saturating_sub(9)) " autres"
+                    }
+                }
+                span.pastille-ronde aria-hidden="true" { b { (n_services) } span { "services" } }
+            }
+            div.page-meta { span { "Arthur Puechberty / mon homelab" } span { (format!("01 — {total:02}")) } }
+        }
+
+        (feuille("chiffres", "fond-menthe", "Le bilan", suivant(), total, "en chiffres", html! {
+            div.title-row { h2.heading { "En chiffres" span.point { "." } } p { "Ce qui tourne " span.serif { "chez moi, en ce moment." } } }
             div.chiffres {
                 (chiffre(&n_services.to_string(), "services installés", Some("chacun dans sa machine virtuelle ou son conteneur"), None))
                 (chiffre(&c.sites.len().to_string(), "sites codés par moi", Some("en Rust, en ligne ici"), None))
@@ -149,21 +190,24 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
                 }
                 @for x in &c.chiffres { (chiffre(&x.valeur, &x.libelle, Some(&x.detail), None)) }
             }
-        }
-        section #quoi .bloc {
-            h2 { "C'est quoi, un homelab ?" }
+        }))
+
+        (feuille("quoi", "fond-papier", "Pour tout le monde", suivant(), total, "c'est quoi", html! {
+            div.title-row { h2.heading { "C'est quoi ?" } p { "Un homelab, " span.serif { "en trois phrases." } } }
             div.lire {
                 p { "C'est un « laboratoire à la maison » : au lieu de confier mes photos, mes mots de passe, mes films ou mes sites à Google, Netflix ou un hébergeur, je les fais tourner sur mon propre serveur." }
                 p { "Je l'ai monté de A à Z : le matériel, le réseau, le pare-feu, la sécurité, chaque service, et les sites que j'ai codés. Tout est documenté pour pouvoir être réinstallé depuis zéro." }
                 p { "Pour comparer : c'est la même chose, en petit, que ce que font les équipes qui gèrent les serveurs d'une entreprise." }
             }
-        }
-        section #schema .bloc {
-            h2 { "Le schéma" }
+        }))
+
+        (feuille("schema", "fond-brume", "Le réseau", suivant(), total, "le schéma", html! {
+            div.title-row { h2.heading { "Le schéma" span.point { "." } } p { "Le chemin d'une connexion, " span.serif { "d'Internet jusqu'au service." } } }
             (schema::schema(n_services))
-        }
-        section #materiel .bloc {
-            h2 { "Le matériel" }
+        }))
+
+        (feuille("materiel", "fond-papier", "Les machines", suivant(), total, "le matériel", html! {
+            div.title-row { h2.heading { "Le matériel" span.point { "." } } p { "Ce qu'il y a " span.serif { "dans le placard." } } }
             div.machines {
                 @for m in &c.machines {
                     article.machine {
@@ -173,10 +217,11 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
                     }
                 }
             }
-        }
-        section #services .bloc {
-            h2 { "Les services" }
-            p.discret { "Chaque service tourne isolé des autres. Les services « en pause » attendent la seconde barrette de mémoire (16 → 32 Go) : en attendant, le serveur n'en fait tourner qu'une partie." }
+        }))
+
+        (feuille("services", "fond-papier", "Ce qui tourne", suivant(), total, "les services", html! {
+            div.title-row { h2.heading { "Les services" span.point { "." } } p { "Chacun isolé des autres, " span.serif { "avec son état en direct." } } }
+            p.discret { "Les services « en pause » attendent la seconde barrette de mémoire (16 → 32 Go) : en attendant, le serveur n'en fait tourner qu'une partie." }
             @for cat in Categorie::TOUTES {
                 @let liste: Vec<&Service> = c.services.iter().filter(|s| s.categorie == cat).collect();
                 @if !liste.is_empty() {
@@ -191,11 +236,11 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
                     }
                 }
             }
-        }
-        @if let Some(k) = e.kuma.as_ref().filter(|k| !k.sondes.is_empty()) {
-            section #surveillance .bloc {
-                h2 { "Surveillance" }
-                p.discret { "Uptime Kuma vérifie chaque service toutes les minutes. Disponibilité sur les dernières 24 heures :" }
+        }))
+
+        @if let Some(k) = surveillance {
+            (feuille("surveillance", "fond-menthe", "Toutes les minutes", suivant(), total, "surveillance", html! {
+                div.title-row { h2.heading { "Surveillance" span.point { "." } } p { "Uptime Kuma vérifie chaque service, " span.serif { "disponibilité sur 24 heures." } } }
                 ul.sondes {
                     @for s in k.sondes.iter().filter(|s| crate::contenu::suspect(&s.nom).is_none()) {
                         li {
@@ -205,10 +250,11 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
                         }
                     }
                 }
-            }
+            }))
         }
-        section #sites .bloc {
-            h2 { "Mes sites, hébergés ici" }
+
+        (feuille("sites", "fond-jaune", "Codés par moi", suivant(), total, "mes sites", html! {
+            div.title-row { h2.heading { "Mes sites" span.point { "." } } p { "Hébergés ici, " span.serif { "écrits en Rust." } } }
             div.sites {
                 @for s in &c.sites {
                     article.site {
@@ -218,9 +264,10 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
                     }
                 }
             }
-        }
-        section #coulisses .bloc {
-            h2 { "Les coulisses" }
+        }))
+
+        (feuille("coulisses", "fond-brume", "Les choix techniques", suivant(), total, "les coulisses", html! {
+            div.title-row { h2.heading { "Les coulisses" span.point { "." } } p { "Ce qui est en place, " span.serif { "et ce que ça apporte." } } }
             div.coulisses {
                 @for x in &c.coulisses {
                     article.coulisse {
@@ -230,7 +277,7 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
                     }
                 }
             }
-        }
+        }))
     };
     gabarit("Le homelab d'Arthur Puechberty", &phrase, corps)
 }

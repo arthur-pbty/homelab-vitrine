@@ -77,3 +77,33 @@ fn processeur_presque_au_repos() {
     assert!(h.contains("processeur à moins de 1 %"), "la fixture a une charge nulle");
     assert!(!h.contains("0,0 %"));
 }
+
+/// URL du bloc « Mes sites » dans l'ordre, le site courant remplacé par « COURANT ».
+fn mes_sites(html: &str) -> Vec<String> {
+    let debut = html.find(r#"id="mes-sites""#).expect("bloc « Mes sites » absent");
+    let fin = debut + html[debut..].find("</section>").unwrap();
+    let bloc = &html[debut..fin];
+    let mut vus = Vec::new();
+    for (i, _) in bloc.char_indices() {
+        let r = &bloc[i..];
+        if let Some(u) = r.strip_prefix(r#"href=""#) {
+            vus.push(u[..u.find('"').unwrap()].trim_end_matches('/').to_string());
+        } else if r.starts_with(r#"aria-current="page""#) {
+            vus.push("COURANT".into());
+        }
+    }
+    vus
+}
+
+#[test]
+fn mes_sites_complet() {
+    let page = accueil(&contenu().unwrap(), &etat(false));
+    assert_eq!(
+        mes_sites(&page),
+        ["https://arthurp.fr", "https://portfolio.arthurp.fr", "https://regates.arthurp.fr", "COURANT", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"]
+    );
+    assert!(page.contains(r##"href="#mes-sites""##), "bouton « Tous mes sites » absent");
+    assert!(page.contains(r#"class="brand""#) && page.contains("Puechberty."), "logo du portfolio absent");
+    let css = std::fs::read_to_string(format!("{}/assets/css/site.css", env!("CARGO_MANIFEST_DIR"))).unwrap();
+    assert!(!css.contains("prefers-color-scheme"), "thème sombre encore présent");
+}
