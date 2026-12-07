@@ -2,6 +2,9 @@
 
 pub mod assets;
 pub mod contenu;
+pub mod etat;
+pub mod kuma;
+pub mod proxmox;
 
 use axum::{
     extract::{Request, State},
@@ -20,9 +23,7 @@ pub const CSP: &str = "default-src 'self'; img-src 'self' data:; style-src 'self
 #[derive(Default)]
 pub struct Site;
 
-/// État en direct (remplacé à l'étape Proxmox).
-#[derive(Default)]
-pub struct Etat;
+pub use etat::Etat;
 
 #[derive(Clone, Default)]
 pub struct AppState {

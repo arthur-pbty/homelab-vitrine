@@ -1,0 +1,14 @@
+{
+ "data": [
+  {
+   "vmid": 100,
+   "status": "running",
+   "uptime": 84367
+  },
+  {
+   "vmid": 302,
+   "status": "running",
+   "uptime": 19843
+  }
+ ]
+}

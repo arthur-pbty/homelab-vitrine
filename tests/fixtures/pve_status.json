@@ -1,0 +1,14 @@
+{
+ "data": {
+  "cpu": 0,
+  "uptime": 86344,
+  "memory": {
+   "total": 16531419136,
+   "used": 8791158784
+  },
+  "cpuinfo": {
+   "cpus": 16,
+   "cores": 8
+  }
+ }
+}

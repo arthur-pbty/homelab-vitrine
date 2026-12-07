@@ -1,0 +1,112 @@
+{
+ "data": [
+  {
+   "vmid": 101,
+   "status": "running",
+   "uptime": 83186,
+   "type": "lxc"
+  },
+  {
+   "vmid": 102,
+   "status": "running",
+   "uptime": 82748,
+   "type": "lxc"
+  },
+  {
+   "vmid": 103,
+   "status": "running",
+   "uptime": 52556,
+   "type": "lxc"
+  },
+  {
+   "vmid": 200,
+   "status": "running",
+   "uptime": 44881,
+   "type": "lxc"
+  },
+  {
+   "vmid": 201,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 202,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 203,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 300,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 301,
+   "status": "running",
+   "uptime": 24087,
+   "type": "lxc"
+  },
+  {
+   "vmid": 303,
+   "status": "running",
+   "uptime": 35137,
+   "type": "lxc"
+  },
+  {
+   "vmid": 304,
+   "status": "running",
+   "uptime": 32901,
+   "type": "lxc"
+  },
+  {
+   "vmid": 305,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 306,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 307,
+   "status": "running",
+   "uptime": 30035,
+   "type": "lxc"
+  },
+  {
+   "vmid": 308,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 309,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 310,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
+   "vmid": 406,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  }
+ ]
+}
