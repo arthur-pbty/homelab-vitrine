@@ -1,0 +1,21 @@
+# Chiffres fixes du matériel (les chiffres en direct viennent de Proxmox).
+
+[[chiffre]]
+valeur = "16"
+libelle = "fils de calcul"
+detail = "processeur Intel Core i7 à 8 cœurs"
+
+[[chiffre]]
+valeur = "16 Go"
+libelle = "de mémoire vive"
+detail = "32 Go prévus"
+
+[[chiffre]]
+valeur = "9 To"
+libelle = "de stockage protégé"
+detail = "chaque fichier sur deux disques"
+
+[[chiffre]]
+valeur = "1"
+libelle = "carte graphique pro"
+detail = "NVIDIA RTX A2000"

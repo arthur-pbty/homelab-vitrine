@@ -77,8 +77,16 @@ pub struct Coulisse {
     pub apport: String,
 }
 
+#[derive(Deserialize, Clone, Debug)]
+pub struct Chiffre {
+    pub valeur: String,
+    pub libelle: String,
+    pub detail: String,
+}
+
 #[derive(Clone, Debug)]
 pub struct Contenu {
+    pub chiffres: Vec<Chiffre>,
     pub machines: Vec<Machine>,
     pub services: Vec<Service>,
     pub sites: Vec<SiteCode>,
@@ -98,6 +106,10 @@ struct FSites {
     site: Vec<SiteCode>,
 }
 #[derive(Deserialize)]
+struct FChiffres {
+    chiffre: Vec<Chiffre>,
+}
+#[derive(Deserialize)]
 struct FCoulisses {
     coulisse: Vec<Coulisse>,
 }
@@ -108,6 +120,7 @@ fn fichier(nom: &str) -> anyhow::Result<&'static str> {
 
 pub fn contenu() -> anyhow::Result<Contenu> {
     Ok(Contenu {
+        chiffres: toml::from_str::<FChiffres>(fichier("chiffres.toml")?).context("chiffres.toml")?.chiffre,
         machines: toml::from_str::<FMachines>(fichier("machines.toml")?).context("machines.toml")?.machine,
         services: toml::from_str::<FServices>(fichier("services.toml")?).context("services.toml")?.service,
         sites: toml::from_str::<FSites>(fichier("sites.toml")?).context("sites.toml")?.site,

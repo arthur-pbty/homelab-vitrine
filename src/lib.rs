@@ -5,6 +5,7 @@ pub mod collecte;
 pub mod contenu;
 pub mod etat;
 pub mod kuma;
+pub mod pages;
 pub mod proxmox;
 
 use axum::{
@@ -20,15 +21,10 @@ use tokio::sync::RwLock;
 
 pub const CSP: &str = "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'";
 
-/// Pages construites (remplacé à l'étape des pages).
-#[derive(Default)]
-pub struct Site;
-
 pub use etat::Etat;
 
 #[derive(Clone)]
 pub struct AppState {
-    pub site: Arc<RwLock<Option<Site>>>,
     pub etat: Arc<RwLock<Etat>>,
     pub contenu: Arc<contenu::Contenu>,
 }
@@ -36,7 +32,6 @@ pub struct AppState {
 impl Default for AppState {
     fn default() -> Self {
         AppState {
-            site: Default::default(),
             etat: Default::default(),
             contenu: Arc::new(contenu::contenu().expect("contenu embarqué valide (vérifié par les tests)")),
         }
@@ -64,8 +59,9 @@ pub(crate) fn html(code: StatusCode, corps: String, cache: &'static str) -> Resp
     r
 }
 
-async fn accueil(State(_s): State<AppState>) -> Response {
-    html(StatusCode::OK, "<!DOCTYPE html><title>Homelab</title>".into(), "public, max-age=60")
+async fn accueil(State(s): State<AppState>) -> Response {
+    let page = pages::accueil(&s.contenu, &*s.etat.read().await);
+    html(StatusCode::OK, page, "public, max-age=60")
 }
 
 async fn healthz() -> Response {
