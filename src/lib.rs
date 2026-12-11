@@ -64,6 +64,14 @@ async fn accueil(State(s): State<AppState>) -> Response {
     html(StatusCode::OK, page, "public, max-age=60")
 }
 
+async fn mentions_legales() -> Response {
+    html(StatusCode::OK, pages::mentions_legales(), "public, max-age=600")
+}
+
+async fn confidentialite() -> Response {
+    html(StatusCode::OK, pages::confidentialite(), "public, max-age=600")
+}
+
 async fn healthz() -> Response {
     ([(header::CACHE_CONTROL, "no-store")], "ok\n").into_response()
 }
@@ -97,6 +105,8 @@ pub fn app(state: AppState) -> Router {
     std::sync::LazyLock::force(&DEMARRAGE);
     Router::new()
         .route("/", get(accueil))
+        .route("/mentions-legales", get(mentions_legales))
+        .route("/confidentialite", get(confidentialite))
         .route("/healthz", get(healthz))
         .route("/etat.json", get(etat_json))
         .route("/assets/{*path}", get(assets::servir))

@@ -1,5 +1,6 @@
 //! Page d'accueil du homelab, rendue depuis le contenu et l'état en direct.
 
+mod legal;
 mod mes_sites;
 mod schema;
 
@@ -8,6 +9,8 @@ use crate::Etat;
 use maud::{html, Markup, PreEscaped, DOCTYPE};
 
 pub const SITE: &str = "https://homelab.arthurp.fr";
+
+pub use legal::{confidentialite, mentions_legales};
 
 /// « 3 j », « 5 h », « moins d'une heure ».
 pub fn duree(s: u64) -> String {
@@ -89,7 +92,7 @@ fn jsonld(titre: &str, description: &str) -> Markup {
     html! { script type="application/ld+json" { (PreEscaped(s)) } }
 }
 
-fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
+fn gabarit(titre: &str, description: &str, chemin: &str, corps: Markup) -> String {
     html! {
         (DOCTYPE)
         html lang="fr" {
@@ -98,11 +101,11 @@ fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
                 meta name="viewport" content="width=device-width, initial-scale=1";
                 title { (titre) }
                 meta name="description" content=(description);
-                link rel="canonical" href={ (SITE) "/" };
+                link rel="canonical" href={ (SITE) (chemin) };
                 meta property="og:title" content=(titre);
                 meta property="og:description" content=(description);
                 meta property="og:type" content="website";
-                meta property="og:url" content={ (SITE) "/" };
+                meta property="og:url" content={ (SITE) (chemin) };
                 meta property="og:locale" content="fr_FR";
                 meta property="og:site_name" content="Le homelab d'Arthur Puechberty";
                 meta property="og:image" content={ (SITE) (crate::assets::url("og/card.jpg")) };
@@ -111,7 +114,7 @@ fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
                 meta property="og:image:alt" content="Le homelab d'Arthur : Proxmox, Docker et Caddy, monté et maintenu seul";
                 meta name="twitter:card" content="summary_large_image";
                 link rel="icon" href="/favicon.ico" sizes="any";
-                (jsonld(titre, description))
+                @if chemin == "/" { (jsonld(titre, description)) }
                 meta name="theme-color" content="#f8f7f2";
                 link rel="preload" href=(crate::assets::url("fonts/dm-sans.woff2")) as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href=(crate::assets::url("css/site.css"));
@@ -121,10 +124,10 @@ fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
                     a.brand href="https://portfolio.arthurp.fr" { "Arthur " b { "Puechberty." } }
                     a.brand-outil href="/" { "/ Homelab" }
                     nav aria-label="Navigation principale" {
-                        a href="#schema" { "Le schéma" }
-                        a href="#materiel" { "Matériel" }
-                        a href="#services" { "Services" }
-                        a href="#coulisses" { "Coulisses" }
+                        a href="/#schema" { "Le schéma" }
+                        a href="/#materiel" { "Matériel" }
+                        a href="/#services" { "Services" }
+                        a href="/#coulisses" { "Coulisses" }
                     }
                     (mes_sites::bouton())
                 }
@@ -133,6 +136,7 @@ fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
                 footer.website-footer {
                     span { "© 2026 Arthur Puechberty" }
                     span { "État en direct lu dans Proxmox (lecture seule), rafraîchi chaque minute · aucune adresse ni version publiée · " a href="https://github.com/arthur-pbty/homelab-vitrine" { "code de ce site" } }
+                    span.liens-legaux { a href="/mentions-legales" { "Mentions légales" } " · " a href="/confidentialite" { "Confidentialité" } }
                 }
                 script src=(crate::assets::url("js/direct.js")) {}
             }
@@ -309,5 +313,5 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
             }
         }))
     };
-    gabarit("Le homelab d'Arthur Puechberty", &phrase, corps)
+    gabarit("Le homelab d'Arthur Puechberty", &phrase, "/", corps)
 }
