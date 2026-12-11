@@ -100,7 +100,7 @@ fn mes_sites_complet() {
     let page = accueil(&contenu().unwrap(), &etat(false));
     assert_eq!(
         mes_sites(&page),
-        ["https://arthurp.fr", "https://portfolio.arthurp.fr", "https://regates.arthurp.fr", "https://sailstats.arthurp.fr", "COURANT", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"]
+        ["https://arthurp.fr", "https://portfolio.arthurp.fr", "https://regates.arthurp.fr", "https://sailstats.arthurp.fr", "https://devstats.arthurp.fr", "COURANT", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"]
     );
     assert!(page.contains(r##"href="#mes-sites""##), "bouton « Tous mes sites » absent");
     assert!(page.contains(r#"class="brand""#) && page.contains("Puechberty."), "logo du portfolio absent");

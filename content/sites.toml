@@ -53,3 +53,10 @@ url = "https://sailstats.arthurp.fr"
 depot = "https://github.com/arthur-pbty/sailstats"
 techno = "Rust"
 phrase = "Le parcours en régate de n'importe quel licencié FFVoile : stats, carte, Wrapped et story à partager."
+
+[[site]]
+nom = "DevStats"
+url = "https://devstats.arthurp.fr"
+depot = "https://github.com/arthur-pbty/devstats"
+techno = "Rust"
+phrase = "L'activité GitHub de n'importe quel développeur : stats, records, Wrapped et story à partager."
