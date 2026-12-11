@@ -5,7 +5,7 @@ use std::collections::HashSet;
 fn charge_tout() {
     let c = contenu().unwrap();
     assert!(c.services.len() >= 20, "{} services", c.services.len());
-    assert_eq!(c.sites.len(), 7);
+    assert_eq!(c.sites.len(), 8);
     assert!(!c.machines.is_empty());
     assert!(!c.coulisses.is_empty());
     let vmids: HashSet<u32> = c.services.iter().map(|s| s.vmid).collect();

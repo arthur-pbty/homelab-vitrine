@@ -46,3 +46,10 @@ url = "https://regates.arthurp.fr"
 depot = "https://github.com/arthur-pbty/regates"
 techno = "Rust"
 phrase = "Tous mes résultats de voile, collectés automatiquement chaque semaine depuis la FFVoile."
+
+[[site]]
+nom = "SailStats"
+url = "https://sailstats.arthurp.fr"
+depot = "https://github.com/arthur-pbty/sailstats"
+techno = "Rust"
+phrase = "Le parcours en régate de n'importe quel licencié FFVoile : stats, carte, Wrapped et story à partager."

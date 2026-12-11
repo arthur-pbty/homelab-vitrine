@@ -1,12 +1,13 @@
-//! Bloc « Mes sites », commun aux sept sites d'arthurp.fr (référence : plan harmonisation-sites du dépôt portfolio).
+//! Bloc « Mes sites », commun aux huit sites d'arthurp.fr (référence : plan harmonisation-sites du dépôt portfolio).
 
 use maud::{html, Markup};
 
 /// (adresse, nom, phrase), dans l'ordre du bloc.
-pub const SITES: [(&str, &str, &str); 7] = [
+pub const SITES: [(&str, &str, &str); 8] = [
     ("https://arthurp.fr", "Le hub", "Le point de départ vers tout le reste."),
     ("https://portfolio.arthurp.fr", "Portfolio", "Qui je suis : la voile et l'informatique."),
     ("https://regates.arthurp.fr", "Régates", "Tous mes résultats de voile depuis 2018."),
+    ("https://sailstats.arthurp.fr", "SailStats", "Le parcours en régate de chaque licencié FFVoile."),
     ("https://homelab.arthurp.fr", "Homelab", "Le serveur que j'ai monté chez moi, en direct."),
     ("https://links.arthurp.fr", "Liens", "Tous mes réseaux sur une page."),
     ("https://contact.arthurp.fr", "Contact", "M'écrire, pour un projet ou un partenariat."),
