@@ -57,6 +57,13 @@ categorie = "outils"
 kind = "lxc"
 
 [[service]]
+vmid = 205
+nom = "MCP"
+usage = "Donne à mon assistant IA (Claude Code) les outils pour piloter les services du homelab, sans jamais lui confier les mots de passe."
+categorie = "developpement"
+kind = "lxc"
+
+[[service]]
 vmid = 300
 nom = "Vaultwarden"
 usage = "Mon gestionnaire de mots de passe, compatible Bitwarden, hébergé chez moi."

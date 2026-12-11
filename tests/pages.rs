@@ -26,8 +26,8 @@ fn etat(avec_kuma: bool) -> Etat {
 fn accueil_en_direct() {
     let c = contenu().unwrap();
     let h = accueil(&c, &etat(false));
-    assert!(h.contains("fait tourner 20 services"), "phrase d'accroche calculée");
-    assert!(h.contains("10 allumés sur 20"));
+    assert!(h.contains("fait tourner 21 services"), "phrase d'accroche calculée");
+    assert!(h.contains("10 allumés sur 21"));
     assert!(h.contains("en pause"), "services éteints présentés comme en pause");
     assert!(h.contains("32 Go"), "raison de la pause");
     for s in &c.sites {
@@ -52,7 +52,7 @@ fn accueil_sans_direct() {
     let h = accueil(&contenu().unwrap(), &Etat::default());
     assert!(h.contains("état en direct indisponible"));
     assert!(!h.contains("allumés sur"));
-    assert!(h.contains("fait tourner 20 services"));
+    assert!(h.contains("fait tourner 21 services"));
     assert_eq!(suspect(&h), None);
 }
 

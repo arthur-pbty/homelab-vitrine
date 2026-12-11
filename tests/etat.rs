@@ -45,7 +45,7 @@ async fn indisponible_par_defaut() {
 async fn etat_depuis_les_fixtures() {
     let (_, _, v) = etat_json(etat_fixtures()).await;
     assert_eq!(v["disponible"], true);
-    assert_eq!(v["installes"], 20);
+    assert_eq!(v["installes"], 21);
     assert_eq!(v["allumes"], 10);
     assert_eq!(v["services"]["100"]["allume"], true);
     assert_eq!(v["services"]["310"]["allume"], false);
@@ -57,7 +57,7 @@ fn invite_inconnu_compte_mais_jamais_nomme() {
     let mut e = etat_fixtures();
     e.invites.push(Invite { vmid: 999, allume: true, depuis_s: 60, kind: Kind::Lxc });
     let v = publiable(&e, &contenu().unwrap());
-    assert_eq!(v["installes"], 21);
+    assert_eq!(v["installes"], 22);
     assert_eq!(v["allumes"], 11);
     assert!(v["services"].get("999").is_none());
 }

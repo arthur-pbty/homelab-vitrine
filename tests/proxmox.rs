@@ -21,7 +21,7 @@ fn statut_du_noeud() {
 fn invites() {
     let lxc = parse_invites(&fx("pve_lxc.json"), Kind::Lxc).unwrap();
     let vm = parse_invites(&fx("pve_qemu.json"), Kind::Vm).unwrap();
-    assert_eq!(lxc.len(), 18);
+    assert_eq!(lxc.len(), 19);
     assert_eq!(vm.len(), 2);
     let opn = vm.iter().find(|i| i.vmid == 100).unwrap();
     assert!(opn.allume && opn.depuis_s > 0 && opn.kind == Kind::Vm);

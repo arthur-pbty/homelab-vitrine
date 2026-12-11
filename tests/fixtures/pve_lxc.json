@@ -43,6 +43,12 @@
    "type": "lxc"
   },
   {
+   "vmid": 205,
+   "status": "stopped",
+   "uptime": 0,
+   "type": "lxc"
+  },
+  {
    "vmid": 300,
    "status": "stopped",
    "uptime": 0,
