@@ -68,16 +68,41 @@ async fn healthz() -> Response {
     ([(header::CACHE_CONTROL, "no-store")], "ok\n").into_response()
 }
 
+async fn favicon() -> Response {
+    assets::servir(axum::extract::Path("favicon.ico".to_string())).await
+}
+
+async fn robots() -> Response {
+    ([(header::CONTENT_TYPE, "text/plain; charset=utf-8")], format!("User-agent: *\nAllow: /\nDisallow: /healthz\nSitemap: {}/sitemap.xml\n", pages::SITE)).into_response()
+}
+
+/// Date de démarrage du conteneur, c'est-à-dire du dernier déploiement : le contenu (machines,
+/// services, textes) est embarqué dans le binaire et ne change qu'à une mise à jour.
+static DEMARRAGE: std::sync::LazyLock<chrono::NaiveDate> = std::sync::LazyLock::new(|| chrono::Utc::now().date_naive());
+
+async fn sitemap() -> Response {
+    let corps = format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>{}/</loc><lastmod>{}</lastmod></url></urlset>",
+        pages::SITE,
+        *DEMARRAGE
+    );
+    ([(header::CONTENT_TYPE, "application/xml; charset=utf-8")], corps).into_response()
+}
+
 async fn introuvable() -> Response {
     html(StatusCode::NOT_FOUND, "<!DOCTYPE html><title>Page introuvable</title><p>Page introuvable.</p>".into(), "public, max-age=60")
 }
 
 pub fn app(state: AppState) -> Router {
+    std::sync::LazyLock::force(&DEMARRAGE);
     Router::new()
         .route("/", get(accueil))
         .route("/healthz", get(healthz))
         .route("/etat.json", get(etat_json))
         .route("/assets/{*path}", get(assets::servir))
+        .route("/favicon.ico", get(favicon))
+        .route("/robots.txt", get(robots))
+        .route("/sitemap.xml", get(sitemap))
         .fallback(introuvable)
         .with_state(state)
         .layer(middleware::from_fn(securite))

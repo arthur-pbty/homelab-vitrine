@@ -5,9 +5,9 @@ mod schema;
 
 use crate::contenu::{Categorie, Contenu, Service};
 use crate::Etat;
-use maud::{html, Markup, DOCTYPE};
+use maud::{html, Markup, PreEscaped, DOCTYPE};
 
-const SITE: &str = "https://homelab.arthurp.fr";
+pub const SITE: &str = "https://homelab.arthurp.fr";
 
 /// « 3 j », « 5 h », « moins d'une heure ».
 pub fn duree(s: u64) -> String {
@@ -69,6 +69,26 @@ fn feuille(id: &str, fond: &str, kicker: &str, numero: usize, total: usize, pied
     }
 }
 
+/// Données structurées schema.org (JSON-LD) de la page.
+fn jsonld(titre: &str, description: &str) -> Markup {
+    let v = serde_json::json!({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "url": format!("{SITE}/"),
+        "name": titre,
+        "description": description,
+        "inLanguage": "fr-FR",
+        "author": {
+            "@type": "Person",
+            "name": "Arthur Puechberty",
+            "url": "https://portfolio.arthurp.fr",
+            "sameAs": ["https://github.com/arthur-pbty", "https://www.instagram.com/arthur.pbty", "https://links.arthurp.fr"]
+        }
+    });
+    let s = serde_json::to_string(&v).expect("json").replace('<', "\\u003c");
+    html! { script type="application/ld+json" { (PreEscaped(s)) } }
+}
+
 fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
     html! {
         (DOCTYPE)
@@ -82,6 +102,16 @@ fn gabarit(titre: &str, description: &str, corps: Markup) -> String {
                 meta property="og:title" content=(titre);
                 meta property="og:description" content=(description);
                 meta property="og:type" content="website";
+                meta property="og:url" content={ (SITE) "/" };
+                meta property="og:locale" content="fr_FR";
+                meta property="og:site_name" content="Le homelab d'Arthur Puechberty";
+                meta property="og:image" content={ (SITE) (crate::assets::url("og/card.jpg")) };
+                meta property="og:image:width" content="1200";
+                meta property="og:image:height" content="630";
+                meta property="og:image:alt" content="Le homelab d'Arthur : Proxmox, Docker et Caddy, monté et maintenu seul";
+                meta name="twitter:card" content="summary_large_image";
+                link rel="icon" href="/favicon.ico" sizes="any";
+                (jsonld(titre, description))
                 meta name="theme-color" content="#f8f7f2";
                 link rel="preload" href=(crate::assets::url("fonts/dm-sans.woff2")) as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href=(crate::assets::url("css/site.css"));
