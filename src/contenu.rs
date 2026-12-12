@@ -20,14 +20,14 @@ pub enum Categorie {
 impl Categorie {
     pub const TOUTES: [Categorie; 6] = [Categorie::Reseau, Categorie::Donnees, Categorie::Medias, Categorie::Outils, Categorie::Domotique, Categorie::Developpement];
 
-    pub fn libelle(&self) -> &'static str {
+    pub fn libelle(&self, l: crate::Langue) -> &'static str {
         match self {
-            Categorie::Reseau => "Réseau et sécurité",
-            Categorie::Donnees => "Mes données",
-            Categorie::Medias => "Films et musique",
-            Categorie::Outils => "Outils",
-            Categorie::Domotique => "Maison connectée",
-            Categorie::Developpement => "Développement",
+            Categorie::Reseau => l.t("Réseau et sécurité", "Network and security"),
+            Categorie::Donnees => l.t("Mes données", "My data"),
+            Categorie::Medias => l.t("Films et musique", "Films and music"),
+            Categorie::Outils => l.t("Outils", "Tools"),
+            Categorie::Domotique => l.t("Maison connectée", "Smart home"),
+            Categorie::Developpement => l.t("Développement", "Development"),
         }
     }
 }
@@ -46,6 +46,12 @@ pub struct Machine {
     pub caracteristiques: Vec<String>,
     #[serde(default = "vrai")]
     pub en_service: bool,
+    #[serde(default)]
+    pub nom_en: Option<String>,
+    #[serde(default)]
+    pub role_en: Option<String>,
+    #[serde(default)]
+    pub caracteristiques_en: Option<Vec<String>>,
 }
 
 fn vrai() -> bool {
@@ -59,6 +65,8 @@ pub struct Service {
     pub usage: String,
     pub categorie: Categorie,
     pub kind: Kind,
+    #[serde(default)]
+    pub usage_en: Option<String>,
 }
 
 #[derive(Deserialize, Clone, Debug)]
@@ -68,6 +76,10 @@ pub struct SiteCode {
     pub depot: String,
     pub techno: String,
     pub phrase: String,
+    #[serde(default)]
+    pub nom_en: Option<String>,
+    #[serde(default)]
+    pub phrase_en: Option<String>,
 }
 
 #[derive(Deserialize, Clone, Debug)]
@@ -75,6 +87,12 @@ pub struct Coulisse {
     pub titre: String,
     pub quoi: String,
     pub apport: String,
+    #[serde(default)]
+    pub titre_en: Option<String>,
+    #[serde(default)]
+    pub quoi_en: Option<String>,
+    #[serde(default)]
+    pub apport_en: Option<String>,
 }
 
 #[derive(Deserialize, Clone, Debug)]
@@ -82,6 +100,12 @@ pub struct Chiffre {
     pub valeur: String,
     pub libelle: String,
     pub detail: String,
+    #[serde(default)]
+    pub valeur_en: Option<String>,
+    #[serde(default)]
+    pub libelle_en: Option<String>,
+    #[serde(default)]
+    pub detail_en: Option<String>,
 }
 
 #[derive(Clone, Debug)]

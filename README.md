@@ -1,12 +1,50 @@
-# homelab-vitrine
+# Homelab
 
-[homelab.arthurp.fr](https://homelab.arthurp.fr) : le homelab d'Arthur Puechberty (matériel, infrastructure, services,
-sites codés), avec l'état en direct lu dans Proxmox (jeton en lecture seule) et Uptime Kuma.
+[homelab.arthurp.fr](https://homelab.arthurp.fr) : le homelab d'Arthur Puechberty, en direct. Matériel, infrastructure, services et sites codés, avec l'état des machines lu dans Proxmox et la disponibilité des services lue dans Uptime Kuma.
 
-Un binaire Rust (axum) ; contenu dans `content/`, rien de sensible (pas d'IP, de version ni de numéro de série).
+## Fonctionnalités
+
+- Chiffres clés, machines, services hébergés, sites codés et coulisses du homelab.
+- État en direct (charge, mémoire, durée de fonctionnement) et disponibilité des services, rafraîchis en JavaScript.
+- Rien de sensible n'est publié : ni adresse IP, ni version, ni numéro de série.
+- Pages Mentions légales et Confidentialité, schéma de l'infrastructure, image de partage et sitemap.
+
+## Langues
+
+Le français est à la racine, l'anglais sous `/en/` (`/en/legal-notice`, `/en/privacy`). Le contenu de `content/*.toml` porte ses traductions dans des champs `_en` (un test vérifie qu'aucun texte n'en manque). Chaque page indique ses deux versions (`hreflang` fr, en et x-default), envoie l'en-tête `Content-Language` et propose un bouton FR/EN ; un bandeau suggère l'autre langue selon le navigateur, sans redirection, et sa fermeture est gardée dans le stockage local (`lang-hint-dismissed`).
+
+## Organisation
+
+- `content/` : le contenu éditable (`chiffres.toml`, `machines.toml`, `services.toml`, `sites.toml`, `coulisses.toml`), en français et en anglais.
+- `src/` : serveur Axum et gabarits Maud (`pages/`), lecture de Proxmox (jeton en lecture seule) et d'Uptime Kuma, module `langue.rs`.
+- `assets/` : CSS, JavaScript, polices et images de partage, embarqués dans le binaire.
+- `tests/` : contenu, pages, serveur, lecture de Proxmox et de Kuma (avec fixtures).
+- `docs/superpowers/` : conception et plans.
+
+## Configuration
+
+Variables d'environnement (fichier `.env`, jamais versionné) :
+
+| Variable | Rôle |
+| --- | --- |
+| `PVE_URL`, `PVE_NODE` | adresse de l'API Proxmox et nom du nœud |
+| `PVE_TOKEN` | jeton API Proxmox en lecture seule |
+| `PVE_FINGERPRINT` | empreinte du certificat Proxmox |
+| `KUMA_URL` | page de statut Uptime Kuma |
+| `COLLECTE` | `0` pour ne pas interroger Proxmox ni Kuma (développement) |
+| `BIND_ADDR` | adresse d'écoute |
+
+## Développer
 
 ```bash
-docker compose up -d --build   # http://localhost:8087
+COLLECTE=0 BIND_ADDR=127.0.0.1:8087 cargo run   # http://127.0.0.1:8087
+cargo test
 ```
 
-Variables (fichier `.env`, hors dépôt) : `PVE_URL`, `PVE_NODE`, `PVE_TOKEN`, `PVE_FINGERPRINT`, `KUMA_URL`.
+## Déployer
+
+```bash
+docker compose up -d --build   # port 8087, conteneur en lecture seule
+```
+
+En production, l'image est construite sur le PC puis chargée dans le LXC Docker du homelab (`docker save | docker load`), derrière Caddy.

@@ -4,18 +4,28 @@
 valeur = "16"
 libelle = "fils de calcul"
 detail = "processeur Intel Core i7 à 8 cœurs"
+libelle_en = "compute threads"
+detail_en = "8-core Intel Core i7 processor"
 
 [[chiffre]]
 valeur = "16 Go"
 libelle = "de mémoire vive"
 detail = "32 Go prévus"
+valeur_en = "16 GB"
+libelle_en = "of RAM"
+detail_en = "32 GB planned"
 
 [[chiffre]]
 valeur = "9 To"
 libelle = "de stockage protégé"
 detail = "chaque fichier sur deux disques"
+valeur_en = "9 TB"
+libelle_en = "of protected storage"
+detail_en = "every file on two disks"
 
 [[chiffre]]
 valeur = "1"
 libelle = "carte graphique pro"
 detail = "NVIDIA RTX A2000"
+libelle_en = "pro graphics card"
+detail_en = "NVIDIA RTX A2000"

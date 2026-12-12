@@ -31,3 +31,24 @@ fn contenu_sans_fuite() {
         assert_eq!(suspect(&t), None, "{}", p.display());
     }
 }
+
+#[test]
+fn tout_est_traduit_en_anglais() {
+    let c = contenu().unwrap();
+    for s in &c.services {
+        assert!(s.usage_en.is_some(), "service {} sans usage_en", s.nom);
+    }
+    for s in &c.sites {
+        assert!(s.phrase_en.is_some(), "site {} sans phrase_en", s.nom);
+    }
+    for m in &c.machines {
+        assert!(m.nom_en.is_some() && m.role_en.is_some(), "machine {} sans traduction", m.nom);
+        assert_eq!(m.caracteristiques_en.as_ref().map(Vec::len), Some(m.caracteristiques.len()), "caractéristiques de {}", m.nom);
+    }
+    for x in &c.coulisses {
+        assert!(x.titre_en.is_some() && x.quoi_en.is_some() && x.apport_en.is_some(), "coulisse {} sans traduction", x.titre);
+    }
+    for x in &c.chiffres {
+        assert!(x.libelle_en.is_some() && x.detail_en.is_some(), "chiffre {} sans traduction", x.libelle);
+    }
+}

@@ -1,14 +1,38 @@
+(() => {
+  'use strict';
+  // Bandeau qui propose l'autre langue quand celle du navigateur ne correspond pas à la page.
+  // Jamais de redirection : on propose seulement. Le refus est gardé dans le stockage local.
+  const hint = document.querySelector('[data-lang-hint]');
+  if (hint) {
+    const KEY = 'lang-hint-dismissed';
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(KEY) === '1'; } catch (_) { /* stockage indisponible */ }
+    const preferred = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+    const target = hint.dataset.langHint;
+    const wants = target === 'fr' ? preferred.startsWith('fr') : preferred !== '' && !preferred.startsWith('fr');
+    if (wants && !dismissed) {
+      hint.hidden = false;
+      hint.querySelector('button').addEventListener('click', () => {
+        hint.hidden = true;
+        try { localStorage.setItem(KEY, '1'); } catch (_) { /* stockage indisponible */ }
+      });
+    }
+  }
+})();
 // Rafraîchit l'état en direct (pastilles et chiffres) toutes les 60 secondes via /etat.json.
 // En cas d'erreur, la page garde simplement les dernières valeurs affichées.
 (function () {
   'use strict';
-  var pct = function (x) { return x.toFixed(1).replace('.', ',') + ' %'; };
+  // Textes dans la langue de la page (anglais sous /en/).
+  var EN = document.documentElement.lang === 'en';
+  var t = function (fr, en) { return EN ? en : fr; };
+  var pct = function (x) { return EN ? x.toFixed(1) + '%' : x.toFixed(1).replace('.', ',') + ' %'; };
   var duree = function (h) {
-    if (h >= 48) return Math.floor(h / 24) + ' jours';
-    if (h >= 24) return '1 jour';
-    if (h >= 2) return h + ' heures';
-    if (h >= 1) return '1 heure';
-    return "moins d'une heure";
+    if (h >= 48) return Math.floor(h / 24) + t(' jours', ' days');
+    if (h >= 24) return t('1 jour', '1 day');
+    if (h >= 2) return h + t(' heures', ' hours');
+    if (h >= 1) return t('1 heure', '1 hour');
+    return t("moins d'une heure", 'less than an hour');
   };
   function pastille(el, classe, texte) {
     el.className = 'pastille ' + classe;
@@ -19,9 +43,9 @@
     if (!e.disponible) return; // on garde l'affichage du serveur
     document.querySelectorAll('[data-vmid]').forEach(function (el) {
       var s = e.services[el.getAttribute('data-vmid')];
-      if (!s) pastille(el, 'absent', 'pas encore installé');
-      else if (s.allume) pastille(el, 'allume', 'allumé depuis ' + duree(s.depuis_h));
-      else pastille(el, 'pause', 'en pause');
+      if (!s) pastille(el, 'absent', t('pas encore installé', 'not installed yet'));
+      else if (s.allume) pastille(el, 'allume', t('allumé depuis ', 'up for ') + duree(s.depuis_h));
+      else pastille(el, 'pause', t('en pause', 'paused'));
     });
     var a = document.querySelector('[data-direct="allumes"]');
     if (a) a.textContent = e.allumes;
@@ -29,11 +53,11 @@
       resume.textContent = '';
       var p = document.createElement('span');
       p.className = 'pastille allume';
-      p.textContent = 'en direct';
+      p.textContent = t('en direct', 'live');
       var b = document.createElement('b');
-      b.textContent = e.allumes + ' allumés sur ' + e.installes;
-      resume.append(p, ' ', b, ' · serveur allumé depuis ' + duree(e.depuis_jours * 24) +
-        ' · processeur à ' + (e.cpu_pct < 1 ? 'moins de 1 %' : pct(e.cpu_pct)) + ' · mémoire à ' + pct(e.ram_pct));
+      b.textContent = e.allumes + t(' allumés sur ', ' running out of ') + e.installes;
+      resume.append(p, ' ', b, t(' · serveur allumé depuis ', ' · server up for ') + duree(e.depuis_jours * 24) +
+        t(' · processeur à ', ' · processor at ') + (e.cpu_pct < 1 ? t('moins de 1 %', 'less than 1%') : pct(e.cpu_pct)) + t(' · mémoire à ', ' · memory at ') + pct(e.ram_pct));
     }
   }
   function rafraichir() {

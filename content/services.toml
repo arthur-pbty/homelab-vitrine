@@ -6,6 +6,7 @@ nom = "OPNsense"
 usage = "Le pare-feu et routeur : tout le trafic du homelab passe par lui, rien n'entre sans être autorisé."
 categorie = "reseau"
 kind = "vm"
+usage_en = "The firewall and router: all homelab traffic goes through it, and nothing gets in without permission."
 
 [[service]]
 vmid = 101
@@ -13,6 +14,7 @@ nom = "Unbound"
 usage = "Résolveur DNS récursif : il trouve l'adresse des sites en interrogeant directement les serveurs racine, sans dépendre d'un fournisseur."
 categorie = "reseau"
 kind = "lxc"
+usage_en = "Recursive DNS resolver: it finds website addresses by asking the root servers directly, without relying on a provider."
 
 [[service]]
 vmid = 102
@@ -20,6 +22,7 @@ nom = "Pi-hole"
 usage = "Bloque les publicités et les traqueurs pour tous les appareils, et donne un nom à chaque service de la maison."
 categorie = "reseau"
 kind = "lxc"
+usage_en = "Blocks ads and trackers for every device, and gives each home service a name."
 
 [[service]]
 vmid = 103
@@ -27,6 +30,7 @@ nom = "Caddy"
 usage = "La porte d'entrée unique de tous les services, avec le HTTPS automatique (le cadenas du navigateur)."
 categorie = "reseau"
 kind = "lxc"
+usage_en = "The single front door to every service, with automatic HTTPS (the browser padlock)."
 
 [[service]]
 vmid = 200
@@ -34,6 +38,7 @@ nom = "Docker"
 usage = "Fait tourner les sites que j'ai codés, chacun dans son conteneur isolé."
 categorie = "developpement"
 kind = "lxc"
+usage_en = "Runs the sites I wrote, each in its own isolated container."
 
 [[service]]
 vmid = 201
@@ -41,6 +46,7 @@ nom = "Uptime Kuma"
 usage = "Surveille chaque service toutes les minutes et dit tout de suite si l'un d'eux tombe."
 categorie = "outils"
 kind = "lxc"
+usage_en = "Checks every service every minute and says straight away if one goes down."
 
 [[service]]
 vmid = 202
@@ -48,6 +54,7 @@ nom = "Homepage"
 usage = "Le tableau de bord qui regroupe tous les services sur une seule page."
 categorie = "outils"
 kind = "lxc"
+usage_en = "The dashboard that gathers every service on a single page."
 
 [[service]]
 vmid = 203
@@ -55,6 +62,7 @@ nom = "Speedtest Tracker"
 usage = "Mesure régulièrement le débit de la connexion Internet et en garde l'historique."
 categorie = "outils"
 kind = "lxc"
+usage_en = "Regularly measures the Internet connection speed and keeps the history."
 
 [[service]]
 vmid = 205
@@ -62,6 +70,7 @@ nom = "MCP"
 usage = "Donne à mon assistant IA (Claude Code) les outils pour piloter les services du homelab, sans jamais lui confier les mots de passe."
 categorie = "developpement"
 kind = "lxc"
+usage_en = "Gives my AI assistant (Claude Code) the tools to drive the homelab services, without ever handing it the passwords."
 
 [[service]]
 vmid = 300
@@ -69,6 +78,7 @@ nom = "Vaultwarden"
 usage = "Mon gestionnaire de mots de passe, compatible Bitwarden, hébergé chez moi."
 categorie = "donnees"
 kind = "lxc"
+usage_en = "My password manager, Bitwarden-compatible, hosted at home."
 
 [[service]]
 vmid = 301
@@ -76,6 +86,7 @@ nom = "Immich"
 usage = "La sauvegarde de mes photos et vidéos, comme Google Photos mais chez moi."
 categorie = "donnees"
 kind = "lxc"
+usage_en = "Backs up my photos and videos, like Google Photos but at home."
 
 [[service]]
 vmid = 302
@@ -83,6 +94,7 @@ nom = "Home Assistant"
 usage = "Pilote et automatise les appareils connectés de la maison."
 categorie = "domotique"
 kind = "vm"
+usage_en = "Controls and automates the connected devices at home."
 
 [[service]]
 vmid = 303
@@ -90,6 +102,7 @@ nom = "Radicale"
 usage = "Synchronise mes calendriers et mes contacts entre le téléphone et l'ordinateur."
 categorie = "donnees"
 kind = "lxc"
+usage_en = "Syncs my calendars and contacts between my phone and my computer."
 
 [[service]]
 vmid = 304
@@ -97,6 +110,7 @@ nom = "Joplin Server"
 usage = "Synchronise mes notes entre tous mes appareils."
 categorie = "donnees"
 kind = "lxc"
+usage_en = "Syncs my notes across all my devices."
 
 [[service]]
 vmid = 305
@@ -104,6 +118,7 @@ nom = "Jellyfin"
 usage = "Mon Netflix maison pour les films et séries, avec conversion vidéo accélérée par le processeur graphique."
 categorie = "medias"
 kind = "lxc"
+usage_en = "My home Netflix for films and series, with GPU-accelerated video conversion."
 
 [[service]]
 vmid = 306
@@ -111,6 +126,7 @@ nom = "Navidrome"
 usage = "Mon Spotify maison : toute ma musique en streaming, partout."
 categorie = "medias"
 kind = "lxc"
+usage_en = "My home Spotify: all my music, streamed anywhere."
 
 [[service]]
 vmid = 307
@@ -118,6 +134,7 @@ nom = "SearXNG"
 usage = "Un moteur de recherche qui interroge les autres à ma place, sans pistage."
 categorie = "outils"
 kind = "lxc"
+usage_en = "A search engine that queries the others for me, without tracking."
 
 [[service]]
 vmid = 308
@@ -125,6 +142,7 @@ nom = "Crafty Controller"
 usage = "Gère des serveurs Minecraft pour jouer entre amis."
 categorie = "outils"
 kind = "lxc"
+usage_en = "Manages Minecraft servers to play with friends."
 
 [[service]]
 vmid = 309
@@ -132,6 +150,7 @@ nom = "Gokapi"
 usage = "Partage de fichiers avec des liens qui expirent tout seuls."
 categorie = "donnees"
 kind = "lxc"
+usage_en = "File sharing with links that expire on their own."
 
 [[service]]
 vmid = 310
@@ -139,6 +158,7 @@ nom = "Shlink"
 usage = "Raccourcisseur de liens, comme bit.ly, sur mon propre domaine."
 categorie = "outils"
 kind = "lxc"
+usage_en = "Link shortener, like bit.ly, on my own domain."
 
 [[service]]
 vmid = 406
@@ -146,3 +166,4 @@ nom = "Yubal"
 usage = "Récupère de la musique depuis YouTube Music pour l'ajouter à ma bibliothèque."
 categorie = "medias"
 kind = "lxc"
+usage_en = "Fetches music from YouTube Music to add it to my library."

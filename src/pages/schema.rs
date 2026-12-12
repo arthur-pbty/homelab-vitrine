@@ -1,12 +1,13 @@
 //! Schéma de l'infrastructure, en SVG généré côté serveur (aucune adresse).
 
+use crate::Langue;
 use maud::{html, Markup};
 
 struct Boite {
     x: u32,
     y: u32,
     l: u32,
-    titre: &'static str,
+    titre: String,
     sous: String,
     accent: bool,
 }
@@ -26,20 +27,21 @@ fn fleche(x1: u32, y1: u32, x2: u32, y2: u32) -> Markup {
 }
 
 /// `services` : nombre de services installés.
-pub fn schema(services: usize) -> Markup {
+pub fn schema(services: usize, l: Langue) -> Markup {
+    let t = |fr: &str, en: &str| l.t(fr, en).to_string();
     let boites = [
-        Boite { x: 10, y: 98, l: 120, titre: "Internet", sous: "le monde".into(), accent: false },
-        Boite { x: 170, y: 98, l: 120, titre: "La box", sous: "accès Internet".into(), accent: false },
-        Boite { x: 330, y: 98, l: 140, titre: "Pare-feu", sous: "OPNsense".into(), accent: true },
-        Boite { x: 520, y: 20, l: 170, titre: "Annuaire (DNS)", sous: "Pi-hole + Unbound".into(), accent: false },
-        Boite { x: 520, y: 176, l: 170, titre: "Porte d'entrée", sous: "Caddy, HTTPS".into(), accent: false },
-        Boite { x: 740, y: 98, l: 150, titre: "Services", sous: format!("{services} sur Proxmox"), accent: true },
-        Boite { x: 740, y: 230, l: 150, titre: "NAS", sous: "9 To en RAID 1".into(), accent: false },
+        Boite { x: 10, y: 98, l: 120, titre: "Internet".into(), sous: t("le monde", "the world"), accent: false },
+        Boite { x: 170, y: 98, l: 120, titre: t("La box", "The ISP router"), sous: t("accès Internet", "Internet access"), accent: false },
+        Boite { x: 330, y: 98, l: 140, titre: t("Pare-feu", "Firewall"), sous: "OPNsense".into(), accent: true },
+        Boite { x: 520, y: 20, l: 170, titre: t("Annuaire (DNS)", "Directory (DNS)"), sous: "Pi-hole + Unbound".into(), accent: false },
+        Boite { x: 520, y: 176, l: 170, titre: t("Porte d'entrée", "Front door"), sous: "Caddy, HTTPS".into(), accent: false },
+        Boite { x: 740, y: 98, l: 150, titre: "Services".into(), sous: format!("{services} {}", l.t("sur Proxmox", "on Proxmox")), accent: true },
+        Boite { x: 740, y: 230, l: 150, titre: "NAS".into(), sous: t("9 To en RAID 1", "9 TB in RAID 1"), accent: false },
     ];
     html! {
         figure.schema {
             svg viewBox="0 0 900 300" role="img" aria-labelledby="schema-titre" {
-                title #schema-titre { "Schéma du homelab : Internet, la box, le pare-feu, le DNS, la porte d'entrée, les services et le stockage" }
+                title #schema-titre { (l.t("Schéma du homelab : Internet, la box, le pare-feu, le DNS, la porte d'entrée, les services et le stockage", "Homelab diagram: the Internet, the ISP router, the firewall, DNS, the front door, the services and storage")) }
                 defs {
                     marker #pointe viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" {
                         path d="M0,0 L10,5 L0,10 z" {}
@@ -54,7 +56,7 @@ pub fn schema(services: usize) -> Markup {
                 (fleche(815, 162, 815, 228))
                 @for b in &boites { (boite(b)) }
             }
-            figcaption { "Toute connexion passe par le pare-feu ; le DNS donne un nom à chaque service, la porte d'entrée chiffre tout en HTTPS, les fichiers vivent sur le NAS." }
+            figcaption { (l.t("Toute connexion passe par le pare-feu ; le DNS donne un nom à chaque service, la porte d'entrée chiffre tout en HTTPS, les fichiers vivent sur le NAS.", "Every connection goes through the firewall; DNS gives each service a name, the front door encrypts everything over HTTPS, and files live on the NAS.")) }
         }
     }
 }

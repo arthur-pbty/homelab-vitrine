@@ -5,32 +5,49 @@ mod mes_sites;
 mod schema;
 
 use crate::contenu::{Categorie, Contenu, Service};
-use crate::Etat;
+use crate::{Etat, Langue};
 use maud::{html, Markup, PreEscaped, DOCTYPE};
 
 pub const SITE: &str = "https://homelab.arthurp.fr";
 
-pub use legal::{confidentialite, mentions_legales};
+pub use legal::{confidentialite, mentions_legales, page_confidentialite, page_mentions_legales};
 
-/// « 3 j », « 5 h », « moins d'une heure ».
+/// « 3 jours », « 5 heures », « moins d'une heure ».
 pub fn duree(s: u64) -> String {
-    match s {
-        s if s >= 2 * 86400 => format!("{} jours", s / 86400),
-        s if s >= 86400 => "1 jour".into(),
-        s if s >= 2 * 3600 => format!("{} heures", s / 3600),
-        s if s >= 3600 => "1 heure".into(),
-        _ => "moins d'une heure".into(),
+    duree_l(s, Langue::Fr)
+}
+
+pub fn duree_l(s: u64, l: Langue) -> String {
+    match (s, l) {
+        (s, Langue::Fr) if s >= 2 * 86400 => format!("{} jours", s / 86400),
+        (s, Langue::En) if s >= 2 * 86400 => format!("{} days", s / 86400),
+        (s, _) if s >= 86400 => l.t("1 jour", "1 day").into(),
+        (s, Langue::Fr) if s >= 2 * 3600 => format!("{} heures", s / 3600),
+        (s, Langue::En) if s >= 2 * 3600 => format!("{} hours", s / 3600),
+        (s, _) if s >= 3600 => l.t("1 heure", "1 hour").into(),
+        _ => l.t("moins d'une heure", "less than an hour").into(),
     }
 }
 
 /// Charge : « moins de 1 % » quand elle est presque nulle, sinon « 12,3 % ».
 pub fn charge(pct: f64) -> String {
-    if pct < 1.0 { "moins de 1 %".into() } else { pourcent(pct) }
+    charge_l(pct, Langue::Fr)
 }
 
-/// Pourcentage à la française, une décimale : « 99,9 % ».
+pub fn charge_l(pct: f64, l: Langue) -> String {
+    if pct < 1.0 { l.t("moins de 1 %", "less than 1%").into() } else { pourcent_l(pct, l) }
+}
+
+/// Pourcentage à la française, une décimale : « 99,9 % » (en anglais : « 99.9% »).
 pub fn pourcent(x: f64) -> String {
-    format!("{:.1} %", x).replace('.', ",")
+    pourcent_l(x, Langue::Fr)
+}
+
+pub fn pourcent_l(x: f64, l: Langue) -> String {
+    match l {
+        Langue::Fr => format!("{:.1} %", x).replace('.', ","),
+        Langue::En => format!("{:.1}%", x),
+    }
 }
 
 enum EtatService {
@@ -51,12 +68,12 @@ fn etat_service(s: &Service, e: &Etat) -> EtatService {
     }
 }
 
-fn pastille(s: &Service, e: &Etat) -> Markup {
+fn pastille(s: &Service, e: &Etat, l: Langue) -> Markup {
     let (classe, texte) = match etat_service(s, e) {
-        EtatService::Allume(d) => ("allume", format!("allumé depuis {}", duree(d))),
-        EtatService::Pause => ("pause", "en pause".to_string()),
-        EtatService::Absent => ("absent", "pas encore installé".to_string()),
-        EtatService::Inconnu => ("inconnu", "état inconnu".to_string()),
+        EtatService::Allume(d) => ("allume", format!("{} {}", l.t("allumé depuis", "up for"), duree_l(d, l))),
+        EtatService::Pause => ("pause", l.t("en pause", "paused").to_string()),
+        EtatService::Absent => ("absent", l.t("pas encore installé", "not installed yet").to_string()),
+        EtatService::Inconnu => ("inconnu", l.t("état inconnu", "status unknown").to_string()),
     };
     html! { span.pastille.(classe) data-vmid=(s.vmid) { (texte) } }
 }
@@ -73,18 +90,18 @@ fn feuille(id: &str, fond: &str, kicker: &str, numero: usize, total: usize, pied
 }
 
 /// Données structurées schema.org (JSON-LD) de la page.
-fn jsonld(titre: &str, description: &str) -> Markup {
+fn jsonld(titre: &str, description: &str, l: Langue) -> Markup {
     let v = serde_json::json!({
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "url": format!("{SITE}/"),
+        "url": format!("{SITE}{}/", l.prefixe()),
         "name": titre,
         "description": description,
-        "inLanguage": "fr-FR",
+        "inLanguage": l.t("fr-FR", "en-GB"),
         "author": {
             "@type": "Person",
             "name": "Arthur Puechberty",
-            "url": "https://portfolio.arthurp.fr",
+            "url": l.site("https://portfolio.arthurp.fr"),
             "sameAs": ["https://github.com/arthur-pbty", "https://www.instagram.com/arthur.pbty", "https://links.arthurp.fr"]
         }
     });
@@ -92,51 +109,76 @@ fn jsonld(titre: &str, description: &str) -> Markup {
     html! { script type="application/ld+json" { (PreEscaped(s)) } }
 }
 
-fn gabarit(titre: &str, description: &str, chemin: &str, corps: Markup) -> String {
+/// Les adresses d'une page dans les deux langues : (français, anglais).
+pub fn alternes(chemin: &str) -> (&'static str, &'static str) {
+    match chemin {
+        "/" | "/en/" => ("/", "/en/"),
+        "/mentions-legales" | "/en/legal-notice" => ("/mentions-legales", "/en/legal-notice"),
+        _ => ("/confidentialite", "/en/privacy"),
+    }
+}
+
+fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Markup) -> String {
+    let (fr, en) = alternes(chemin);
+    let accueil = l.t("/", "/en/");
     html! {
         (DOCTYPE)
-        html lang="fr" {
+        html lang=(l.code()) {
             head {
                 meta charset="utf-8";
                 meta name="viewport" content="width=device-width, initial-scale=1";
                 title { (titre) }
                 meta name="description" content=(description);
                 link rel="canonical" href={ (SITE) (chemin) };
+                link rel="alternate" hreflang="fr" href={ (SITE) (fr) };
+                link rel="alternate" hreflang="en" href={ (SITE) (en) };
+                link rel="alternate" hreflang="x-default" href={ (SITE) (fr) };
                 meta property="og:title" content=(titre);
                 meta property="og:description" content=(description);
                 meta property="og:type" content="website";
                 meta property="og:url" content={ (SITE) (chemin) };
-                meta property="og:locale" content="fr_FR";
-                meta property="og:site_name" content="Le homelab d'Arthur Puechberty";
-                meta property="og:image" content={ (SITE) (crate::assets::url("og/card.jpg")) };
+                meta property="og:locale" content=(l.t("fr_FR", "en_GB"));
+                meta property="og:locale:alternate" content=(l.t("en_GB", "fr_FR"));
+                meta property="og:site_name" content=(l.t("Le homelab d'Arthur Puechberty", "Arthur Puechberty's homelab"));
+                meta property="og:image" content={ (SITE) (crate::assets::url(l.t("og/card.jpg", "og/card-en.jpg"))) };
                 meta property="og:image:width" content="1200";
                 meta property="og:image:height" content="630";
-                meta property="og:image:alt" content="Le homelab d'Arthur : Proxmox, Docker et Caddy, monté et maintenu seul";
+                meta property="og:image:alt" content=(l.t("Le homelab d'Arthur : Proxmox, Docker et Caddy, monté et maintenu seul", "Arthur's homelab: Proxmox, Docker and Caddy, built and run single-handedly"));
                 meta name="twitter:card" content="summary_large_image";
                 link rel="icon" href="/favicon.ico" sizes="any";
-                @if chemin == "/" { (jsonld(titre, description)) }
+                @if chemin == accueil { (jsonld(titre, description, l)) }
                 meta name="theme-color" content="#f8f7f2";
                 link rel="preload" href=(crate::assets::url("fonts/dm-sans.woff2")) as="font" type="font/woff2" crossorigin;
                 link rel="stylesheet" href=(crate::assets::url("css/site.css"));
             }
             body {
                 header.topbar {
-                    a.brand href="https://portfolio.arthurp.fr" { "Arthur " b { "Puechberty." } }
-                    a.brand-outil href="/" { "/ Homelab" }
-                    nav aria-label="Navigation principale" {
-                        a href="/#schema" { "Le schéma" }
-                        a href="/#materiel" { "Matériel" }
-                        a href="/#services" { "Services" }
-                        a href="/#coulisses" { "Coulisses" }
+                    a.brand href=(l.site("https://portfolio.arthurp.fr")) { "Arthur " b { "Puechberty." } }
+                    a.brand-outil href=(accueil) { "/ Homelab" }
+                    nav aria-label=(l.t("Navigation principale", "Main navigation")) {
+                        a href={ (accueil) "#schema" } { (l.t("Le schéma", "The diagram")) }
+                        a href={ (accueil) "#materiel" } { (l.t("Matériel", "Hardware")) }
+                        a href={ (accueil) "#services" } { "Services" }
+                        a href={ (accueil) "#coulisses" } { (l.t("Coulisses", "Behind the scenes")) }
                     }
-                    (mes_sites::bouton())
+                    div.topbar-actions {
+                        @match l {
+                            Langue::Fr => a.lang-switch href=(en) hreflang="en" lang="en" title="Read this page in English" { "EN" },
+                            Langue::En => a.lang-switch href=(fr) hreflang="fr" lang="fr" title="Lire cette page en français" { "FR" },
+                        }
+                        (mes_sites::bouton(l))
+                    }
                 }
                 main.page-stack #contenu { (corps) }
-                (mes_sites::mes_sites(SITE))
+                (mes_sites::mes_sites(SITE, l))
                 footer.website-footer {
                     span { "© 2026 Arthur Puechberty" }
-                    span { "État en direct lu dans Proxmox (lecture seule), rafraîchi chaque minute · aucune adresse ni version publiée · " a href="https://github.com/arthur-pbty/homelab-vitrine" { "code de ce site" } }
-                    span.liens-legaux { a href="/mentions-legales" { "Mentions légales" } " · " a href="/confidentialite" { "Confidentialité" } }
+                    span { (l.t("État en direct lu dans Proxmox (lecture seule), rafraîchi chaque minute · aucune adresse ni version publiée · ", "Live status read from Proxmox (read-only), refreshed every minute · no address or version published · ")) a href="https://github.com/arthur-pbty/homelab-vitrine" { (l.t("code de ce site", "source code")) } }
+                    span.liens-legaux { a href=(l.t("/mentions-legales", "/en/legal-notice")) { (l.t("Mentions légales", "Legal notice")) } " · " a href=(l.t("/confidentialite", "/en/privacy")) { (l.t("Confidentialité", "Privacy")) } }
+                }
+                @match l {
+                    Langue::Fr => aside.lang-hint data-lang-hint="en" hidden lang="en" { p { "This page is also available in English." } a href=(en) hreflang="en" { "Read in English" } button type="button" aria-label="Close" { "×" } },
+                    Langue::En => aside.lang-hint data-lang-hint="fr" hidden lang="fr" { p { "Cette page existe aussi en français." } a href=(fr) hreflang="fr" { "Lire en français" } button type="button" aria-label="Fermer" { "×" } },
                 }
                 script src=(crate::assets::url("js/direct.js")) {}
             }
@@ -156,8 +198,15 @@ fn chiffre(valeur: &str, libelle: &str, detail: Option<&str>, direct: Option<&st
 }
 
 pub fn accueil(c: &Contenu, e: &Etat) -> String {
+    page_accueil(c, e, Langue::Fr)
+}
+
+pub fn page_accueil(c: &Contenu, e: &Etat, l: Langue) -> String {
     let n_services = c.services.len();
-    let phrase = format!("Un serveur chez moi qui fait tourner {n_services} services, du pare-feu à mes propres sites, monté, documenté et maintenu seul.");
+    let phrase = match l {
+        Langue::Fr => format!("Un serveur chez moi qui fait tourner {n_services} services, du pare-feu à mes propres sites, monté, documenté et maintenu seul."),
+        Langue::En => format!("A server at home running {n_services} services, from the firewall to my own sites, built, documented and maintained single-handedly."),
+    };
     let noeud = e.noeud.as_ref().filter(|_| e.disponible);
     let allumes = e.invites.iter().filter(|i| i.allume).count();
     let installes = e.invites.len();
@@ -169,22 +218,22 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
     let ligne_direct = html! {
         @if let Some(n) = noeud {
             p.direct data-direct="resume" {
-                span.pastille.allume { "en direct" }
-                " " b { (allumes) " allumés sur " (installes) } " · serveur allumé depuis " (duree(n.depuis_s))
-                " · processeur à " (charge(n.cpu * 100.0)) " · mémoire à " (pourcent(n.ram_utilisee as f64 / n.ram_totale.max(1) as f64 * 100.0))
+                span.pastille.allume { (l.t("en direct", "live")) }
+                " " b { (allumes) (l.t(" allumés sur ", " running out of ")) (installes) } (l.t(" · serveur allumé depuis ", " · server up for ")) (duree_l(n.depuis_s, l))
+                (l.t(" · processeur à ", " · processor at ")) (charge_l(n.cpu * 100.0, l)) (l.t(" · mémoire à ", " · memory at ")) (pourcent_l(n.ram_utilisee as f64 / n.ram_totale.max(1) as f64 * 100.0, l))
             }
         } @else {
-            p.direct data-direct="resume" { span.pastille.inconnu { "état en direct indisponible" } " Le contenu ci-dessous reste à jour." }
+            p.direct data-direct="resume" { span.pastille.inconnu { (l.t("état en direct indisponible", "live status unavailable")) } (l.t(" Le contenu ci-dessous reste à jour.", " The content below is still up to date.")) }
         }
     };
 
     let corps = html! {
         section.sheet.cover #haut aria-labelledby="titre-couverture" {
             div.cover-left {
-                div.cover-issue { span { "Homelab" } span.slash {} span { "Auto-hébergement · Proxmox" } }
+                div.cover-issue { span { "Homelab" } span.slash {} span { (l.t("Auto-hébergement · Proxmox", "Self-hosting · Proxmox")) } }
                 div.cover-title {
-                    h1 #titre-couverture { span { "Mon" } span { "homelab." } }
-                    span.turn { "un serveur, fait maison." }
+                    h1 #titre-couverture { span { (l.t("Mon", "My")) } span { "homelab." } }
+                    span.turn { (l.t("un serveur, fait maison.", "a home-made server.")) }
                 }
                 div.cover-desc {
                     span.star aria-hidden="true" { "✳" }
@@ -192,79 +241,88 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
                 }
             }
             div.cover-right {
-                div.ecran aria-label="Aperçu des services" {
+                div.ecran aria-label=(l.t("Aperçu des services", "Services overview")) {
                     div.points aria-hidden="true" { i {} i {} i {} }
                     pre {
                         span.invite { "$" } " homelab --services\n"
                         @for s in c.services.iter().take(9) {
                             (format!("{:<20}", s.nom))
                             @match etat_service(s, e) {
-                                EtatService::Allume(_) => span.ok { "allumé" },
-                                EtatService::Pause => span.pause { "en pause" },
-                                EtatService::Absent => span.pause { "à installer" },
+                                EtatService::Allume(_) => span.ok { (l.t("allumé", "running")) },
+                                EtatService::Pause => span.pause { (l.t("en pause", "paused")) },
+                                EtatService::Absent => span.pause { (l.t("à installer", "to install")) },
                                 EtatService::Inconnu => span { "…" },
                             }
                             "\n"
                         }
-                        span.invite { "$" } " … et " (n_services.saturating_sub(9)) " autres"
+                        span.invite { "$" } (l.t(" … et ", " … and ")) (n_services.saturating_sub(9)) (l.t(" autres", " more"))
                     }
                 }
                 span.pastille-ronde aria-hidden="true" { b { (n_services) } span { "services" } }
             }
-            div.page-meta { span { "Arthur Puechberty / mon homelab" } span { (format!("01 — {total:02}")) } }
+            div.page-meta { span { (l.t("Arthur Puechberty / mon homelab", "Arthur Puechberty / my homelab")) } span { (format!("01 — {total:02}")) } }
         }
 
-        (feuille("chiffres", "fond-menthe", "Le bilan", suivant(), total, "en chiffres", html! {
-            div.title-row { h2.heading { "En chiffres" span.point { "." } } p { "Ce qui tourne " span.serif { "chez moi, en ce moment." } } }
+        (feuille("chiffres", "fond-menthe", l.t("Le bilan", "The summary"), suivant(), total, l.t("en chiffres", "in numbers"), html! {
+            div.title-row { h2.heading { (l.t("En chiffres", "In numbers")) span.point { "." } } p { (l.t("Ce qui tourne ", "What runs ")) span.serif { (l.t("chez moi, en ce moment.", "at my place, right now.")) } } }
             div.chiffres {
-                (chiffre(&n_services.to_string(), "services installés", Some("chacun dans sa machine virtuelle ou son conteneur"), None))
-                (chiffre(&c.sites.len().to_string(), "sites codés par moi", Some("en Rust, en ligne ici"), None))
+                (chiffre(&n_services.to_string(), l.t("services installés", "services installed"), Some(l.t("chacun dans sa machine virtuelle ou son conteneur", "each in its own virtual machine or container")), None))
+                (chiffre(&c.sites.len().to_string(), l.t("sites codés par moi", "sites I wrote"), Some(l.t("en Rust, en ligne ici", "in Rust, online here")), None))
                 @if noeud.is_some() {
-                    (chiffre(&allumes.to_string(), "allumés en ce moment", Some("lu dans Proxmox à l'instant"), Some("allumes")))
+                    (chiffre(&allumes.to_string(), l.t("allumés en ce moment", "running right now"), Some(l.t("lu dans Proxmox à l'instant", "just read from Proxmox")), Some("allumes")))
                 }
-                @for x in &c.chiffres { (chiffre(&x.valeur, &x.libelle, Some(&x.detail), None)) }
+                @for x in &c.chiffres { (chiffre(l.champ(&x.valeur, &x.valeur_en), l.champ(&x.libelle, &x.libelle_en), Some(l.champ(&x.detail, &x.detail_en)), None)) }
             }
         }))
 
-        (feuille("quoi", "fond-papier", "Pour tout le monde", suivant(), total, "c'est quoi", html! {
-            div.title-row { h2.heading { "C'est quoi ?" } p { "Un homelab, " span.serif { "en trois phrases." } } }
+        (feuille("quoi", "fond-papier", l.t("Pour tout le monde", "For everyone"), suivant(), total, l.t("c'est quoi", "what is it"), html! {
+            div.title-row { h2.heading { (l.t("C'est quoi ?", "What is it?")) } p { (l.t("Un homelab, ", "A homelab, ")) span.serif { (l.t("en trois phrases.", "in three sentences.")) } } }
             div.lire {
-                p { "C'est un « laboratoire à la maison » : au lieu de confier mes photos, mes mots de passe, mes films ou mes sites à Google, Netflix ou un hébergeur, je les fais tourner sur mon propre serveur." }
-                p { "Je l'ai monté de A à Z : le matériel, le réseau, le pare-feu, la sécurité, chaque service, et les sites que j'ai codés. Tout est documenté pour pouvoir être réinstallé depuis zéro." }
-                p { "Pour comparer : c'est la même chose, en petit, que ce que font les équipes qui gèrent les serveurs d'une entreprise." }
-            }
-        }))
-
-        (feuille("schema", "fond-brume", "Le réseau", suivant(), total, "le schéma", html! {
-            div.title-row { h2.heading { "Le schéma" span.point { "." } } p { "Le chemin d'une connexion, " span.serif { "d'Internet jusqu'au service." } } }
-            (schema::schema(n_services))
-        }))
-
-        (feuille("materiel", "fond-papier", "Les machines", suivant(), total, "le matériel", html! {
-            div.title-row { h2.heading { "Le matériel" span.point { "." } } p { "Ce qu'il y a " span.serif { "dans le placard." } } }
-            div.machines {
-                @for m in &c.machines {
-                    article.machine {
-                        h3 { (m.nom) }
-                        p { (m.role) }
-                        ul { @for x in &m.caracteristiques { li { (x) } } }
+                @match l {
+                    Langue::Fr => {
+                        p { "C'est un « laboratoire à la maison » : au lieu de confier mes photos, mes mots de passe, mes films ou mes sites à Google, Netflix ou un hébergeur, je les fais tourner sur mon propre serveur." }
+                        p { "Je l'ai monté de A à Z : le matériel, le réseau, le pare-feu, la sécurité, chaque service, et les sites que j'ai codés. Tout est documenté pour pouvoir être réinstallé depuis zéro." }
+                        p { "Pour comparer : c'est la même chose, en petit, que ce que font les équipes qui gèrent les serveurs d'une entreprise." }
+                    }
+                    Langue::En => {
+                        p { "It is a “lab at home”: instead of handing my photos, passwords, films or websites to Google, Netflix or a hosting company, I run them on my own server." }
+                        p { "I built it from A to Z: the hardware, the network, the firewall, the security, every service, and the sites I wrote. Everything is documented so it can be reinstalled from scratch." }
+                        p { "For comparison: it is the same thing, on a small scale, as what the teams running a company's servers do." }
                     }
                 }
             }
         }))
 
-        (feuille("services", "fond-papier", "Ce qui tourne", suivant(), total, "les services", html! {
-            div.title-row { h2.heading { "Les services" span.point { "." } } p { "Chacun isolé des autres, " span.serif { "avec son état en direct." } } }
-            p.discret { "Les services « en pause » attendent la seconde barrette de mémoire (16 → 32 Go) : en attendant, le serveur n'en fait tourner qu'une partie." }
+        (feuille("schema", "fond-brume", l.t("Le réseau", "The network"), suivant(), total, l.t("le schéma", "the diagram"), html! {
+            div.title-row { h2.heading { (l.t("Le schéma", "The diagram")) span.point { "." } } p { (l.t("Le chemin d'une connexion, ", "The path of a connection, ")) span.serif { (l.t("d'Internet jusqu'au service.", "from the Internet to the service.")) } } }
+            (schema::schema(n_services, l))
+        }))
+
+        (feuille("materiel", "fond-papier", l.t("Les machines", "The machines"), suivant(), total, l.t("le matériel", "the hardware"), html! {
+            div.title-row { h2.heading { (l.t("Le matériel", "The hardware")) span.point { "." } } p { (l.t("Ce qu'il y a ", "What sits ")) span.serif { (l.t("dans le placard.", "in the cupboard.")) } } }
+            div.machines {
+                @for m in &c.machines {
+                    article.machine {
+                        h3 { (l.champ(&m.nom, &m.nom_en)) }
+                        p { (l.champ(&m.role, &m.role_en)) }
+                        ul { @for x in m.caracteristiques_en.as_ref().filter(|_| l == Langue::En).unwrap_or(&m.caracteristiques) { li { (x) } } }
+                    }
+                }
+            }
+        }))
+
+        (feuille("services", "fond-papier", l.t("Ce qui tourne", "What runs"), suivant(), total, l.t("les services", "the services"), html! {
+            div.title-row { h2.heading { (l.t("Les services", "The services")) span.point { "." } } p { (l.t("Chacun isolé des autres, ", "Each isolated from the others, ")) span.serif { (l.t("avec son état en direct.", "with its live status.")) } } }
+            p.discret { (l.t("Les services « en pause » attendent la seconde barrette de mémoire (16 → 32 Go) : en attendant, le serveur n'en fait tourner qu'une partie.", "The “paused” services are waiting for the second memory stick (16 → 32 GB): until then, the server only runs some of them.")) }
             @for cat in Categorie::TOUTES {
                 @let liste: Vec<&Service> = c.services.iter().filter(|s| s.categorie == cat).collect();
                 @if !liste.is_empty() {
-                    h3.categorie { (cat.libelle()) }
+                    h3.categorie { (cat.libelle(l)) }
                     div.services {
                         @for s in liste {
                             article.service {
-                                div.service-tete { h4 { (s.nom) } (pastille(s, e)) }
-                                p { (s.usage) }
+                                div.service-tete { h4 { (s.nom) } (pastille(s, e, l)) }
+                                p { (l.champ(&s.usage, &s.usage_en)) }
                             }
                         }
                     }
@@ -273,45 +331,45 @@ pub fn accueil(c: &Contenu, e: &Etat) -> String {
         }))
 
         @if let Some(k) = surveillance {
-            (feuille("surveillance", "fond-menthe", "Toutes les minutes", suivant(), total, "surveillance", html! {
-                div.title-row { h2.heading { "Surveillance" span.point { "." } } p { "Uptime Kuma vérifie chaque service, " span.serif { "disponibilité sur 24 heures." } } }
+            (feuille("surveillance", "fond-menthe", l.t("Toutes les minutes", "Every minute"), suivant(), total, l.t("surveillance", "monitoring"), html! {
+                div.title-row { h2.heading { (l.t("Surveillance", "Monitoring")) span.point { "." } } p { (l.t("Uptime Kuma vérifie chaque service, ", "Uptime Kuma checks every service, ")) span.serif { (l.t("disponibilité sur 24 heures.", "uptime over 24 hours.")) } } }
                 ul.sondes {
                     @for s in k.sondes.iter().filter(|s| crate::contenu::suspect(&s.nom).is_none()) {
                         li {
-                            span.pastille.allume[s.en_ligne].pause[!s.en_ligne] { @if s.en_ligne { "en ligne" } @else { "hors ligne" } }
+                            span.pastille.allume[s.en_ligne].pause[!s.en_ligne] { @if s.en_ligne { (l.t("en ligne", "online")) } @else { (l.t("hors ligne", "offline")) } }
                             " " b { (s.nom) }
-                            @if let Some(d) = s.dispo_24h { " · " (pourcent(d * 100.0)) }
+                            @if let Some(d) = s.dispo_24h { " · " (pourcent_l(d * 100.0, l)) }
                         }
                     }
                 }
             }))
         }
 
-        (feuille("sites", "fond-jaune", "Codés par moi", suivant(), total, "mes sites", html! {
-            div.title-row { h2.heading { "Mes sites" span.point { "." } } p { "Hébergés ici, " span.serif { "écrits en Rust." } } }
+        (feuille("sites", "fond-jaune", l.t("Codés par moi", "Written by me"), suivant(), total, l.t("mes sites", "my sites"), html! {
+            div.title-row { h2.heading { (l.t("Mes sites", "My sites")) span.point { "." } } p { (l.t("Hébergés ici, ", "Hosted here, ")) span.serif { (l.t("écrits en Rust.", "written in Rust.")) } } }
             div.sites {
                 @for s in &c.sites {
                     article.site {
-                        h3 { a href=(s.url) { (s.nom) } }
-                        p { (s.phrase) }
-                        small { (s.techno) " · " a href=(s.depot) { "code source" } }
+                        h3 { a href=(l.site(&s.url)) { (l.champ(&s.nom, &s.nom_en)) } }
+                        p { (l.champ(&s.phrase, &s.phrase_en)) }
+                        small { (s.techno) " · " a href=(s.depot) { (l.t("code source", "source code")) } }
                     }
                 }
             }
         }))
 
-        (feuille("coulisses", "fond-brume", "Les choix techniques", suivant(), total, "les coulisses", html! {
-            div.title-row { h2.heading { "Les coulisses" span.point { "." } } p { "Ce qui est en place, " span.serif { "et ce que ça apporte." } } }
+        (feuille("coulisses", "fond-brume", l.t("Les choix techniques", "The technical choices"), suivant(), total, l.t("les coulisses", "behind the scenes"), html! {
+            div.title-row { h2.heading { (l.t("Les coulisses", "Behind the scenes")) span.point { "." } } p { (l.t("Ce qui est en place, ", "What is in place, ")) span.serif { (l.t("et ce que ça apporte.", "and what it brings.")) } } }
             div.coulisses {
                 @for x in &c.coulisses {
                     article.coulisse {
-                        h3 { (x.titre) }
-                        p { (x.quoi) }
-                        p.apport { b { "Ce que ça apporte : " } (x.apport) }
+                        h3 { (l.champ(&x.titre, &x.titre_en)) }
+                        p { (l.champ(&x.quoi, &x.quoi_en)) }
+                        p.apport { b { (l.t("Ce que ça apporte : ", "What it brings: ")) } (l.champ(&x.apport, &x.apport_en)) }
                     }
                 }
             }
         }))
     };
-    gabarit("Le homelab d'Arthur Puechberty", &phrase, "/", corps)
+    gabarit(l, l.t("Le homelab d'Arthur Puechberty", "Arthur Puechberty's homelab"), &phrase, l.t("/", "/en/"), corps)
 }

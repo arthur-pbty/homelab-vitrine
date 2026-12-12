@@ -4,6 +4,7 @@ url = "https://arthurp.fr"
 depot = "https://github.com/arthur-pbty/hub"
 techno = "Rust"
 phrase = "La page d'accueil de mon domaine, qui mène vers tout le reste."
+phrase_en = "The home page of my domain, leading to everything else."
 
 [[site]]
 nom = "Portfolio"
@@ -11,6 +12,7 @@ url = "https://portfolio.arthurp.fr"
 depot = "https://github.com/arthur-pbty/portfolio"
 techno = "Rust"
 phrase = "Qui je suis, ce que je fais et ce que j'ai construit."
+phrase_en = "Who I am, what I do and what I have built."
 
 [[site]]
 nom = "Links"
@@ -18,6 +20,7 @@ url = "https://links.arthurp.fr"
 depot = "https://github.com/arthur-pbty/links"
 techno = "Rust"
 phrase = "Tous mes réseaux sur une page."
+phrase_en = "All my social profiles on one page."
 
 [[site]]
 nom = "Contact"
@@ -25,6 +28,7 @@ url = "https://contact.arthurp.fr"
 depot = "https://github.com/arthur-pbty/contact"
 techno = "Rust"
 phrase = "Un formulaire pour m'écrire."
+phrase_en = "A form to write to me."
 
 [[site]]
 nom = "Clock"
@@ -32,6 +36,7 @@ url = "https://clock.arthurp.fr"
 depot = "https://github.com/arthur-pbty/clock"
 techno = "Rust"
 phrase = "Horloge, minuteur, chronomètre et réveil dans le navigateur."
+phrase_en = "Clock, timer, stopwatch and alarm in the browser."
 
 [[site]]
 nom = "Gestion de sites statiques"
@@ -39,6 +44,8 @@ url = "https://sites.arthurp.fr"
 depot = "https://github.com/arthur-pbty/gestion-sites-static"
 techno = "Rust"
 phrase = "Mon propre hébergeur : on dépose un dossier, le site est en ligne, avec éditeur et statistiques."
+nom_en = "Static site manager"
+phrase_en = "My own web host: drop a folder and the site is online, with an editor and statistics."
 
 [[site]]
 nom = "Régates"
@@ -46,6 +53,8 @@ url = "https://regates.arthurp.fr"
 depot = "https://github.com/arthur-pbty/regates"
 techno = "Rust"
 phrase = "Tous mes résultats de voile, collectés automatiquement chaque semaine depuis la FFVoile."
+nom_en = "Regattas"
+phrase_en = "All my sailing results, collected automatically every week from the FFVoile."
 
 [[site]]
 nom = "SailStats"
@@ -53,6 +62,7 @@ url = "https://sailstats.arthurp.fr"
 depot = "https://github.com/arthur-pbty/sailstats"
 techno = "Rust"
 phrase = "Le parcours en régate de n'importe quel licencié FFVoile : stats, carte, Wrapped et story à partager."
+phrase_en = "The racing record of any FFVoile member: stats, map, Wrapped and a story to share."
 
 [[site]]
 nom = "DevStats"
@@ -60,3 +70,4 @@ url = "https://devstats.arthurp.fr"
 depot = "https://github.com/arthur-pbty/devstats"
 techno = "Rust"
 phrase = "L'activité GitHub de n'importe quel développeur : stats, records, Wrapped et story à partager."
+phrase_en = "The GitHub activity of any developer: stats, records, Wrapped and a story to share."

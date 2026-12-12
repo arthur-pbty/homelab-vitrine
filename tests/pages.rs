@@ -1,9 +1,9 @@
 use axum::{body::Body, http::Request};
 use homelab::contenu::{contenu, suspect, Kind};
 use homelab::kuma::parse as kuma;
-use homelab::pages::accueil;
+use homelab::pages::{accueil, page_accueil};
 use homelab::proxmox::{parse_invites, parse_status};
-use homelab::{app, AppState, Etat};
+use homelab::{app, AppState, Etat, Langue};
 use tower::ServiceExt;
 
 fn fx(n: &str) -> String {
@@ -106,4 +106,30 @@ fn mes_sites_complet() {
     assert!(page.contains(r#"class="brand""#) && page.contains("Puechberty."), "logo du portfolio absent");
     let css = std::fs::read_to_string(format!("{}/assets/css/site.css", env!("CARGO_MANIFEST_DIR"))).unwrap();
     assert!(!css.contains("prefers-color-scheme"), "thème sombre encore présent");
+}
+
+#[test]
+fn accueil_en_anglais() {
+    let page = page_accueil(&contenu().unwrap(), &etat(true), Langue::En);
+    assert!(page.contains(r#"<html lang="en">"#));
+    assert!(page.contains(r#"<link rel="canonical" href="https://homelab.arthurp.fr/en/">"#));
+    assert!(page.contains(r#"hreflang="fr" href="https://homelab.arthurp.fr/""#), "alternative française absente");
+    assert!(page.contains(r#"href="/" hreflang="fr""#), "bouton FR absent");
+    assert!(page.contains("og/card-en.jpg"), "image anglaise absente");
+    assert_eq!(
+        mes_sites(&page),
+        ["https://arthurp.fr/en", "https://portfolio.arthurp.fr/en", "https://regates.arthurp.fr/en", "https://sailstats.arthurp.fr/en", "https://devstats.arthurp.fr/en", "COURANT", "https://links.arthurp.fr/en", "https://contact.arthurp.fr/en", "https://clock.arthurp.fr/en"]
+    );
+    for mot in ["allumé", "en pause", "Les services", "Mentions légales", "Ce que ça apporte", "Le matériel", "processeur à"] {
+        assert!(!page.contains(mot), "« {mot} » encore en français dans la page anglaise");
+    }
+    assert!(page.contains("Behind the scenes") && page.contains("Network and security"));
+}
+
+#[test]
+fn accueil_francais_propose_l_anglais() {
+    let page = accueil(&contenu().unwrap(), &etat(false));
+    assert!(page.contains(r#"href="/en/" hreflang="en""#), "bouton EN absent");
+    assert!(page.contains(r#"hreflang="en" href="https://homelab.arthurp.fr/en/""#));
+    assert!(page.contains(r#"data-lang-hint="en""#), "bandeau absent");
 }

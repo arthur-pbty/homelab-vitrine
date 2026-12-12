@@ -2,18 +2,30 @@
 nom = "Le serveur"
 role = "Le cœur du homelab : il fait tourner le pare-feu et tous les services, chacun dans sa machine virtuelle ou son conteneur (Proxmox)."
 caracteristiques = ["HP Z2 Tower G5", "Intel Core i7-10700 : 8 cœurs, 16 fils", "16 Go de RAM DDR4 (32 Go prévus)", "2 SSD NVMe de 500 Go", "Carte graphique pro NVIDIA RTX A2000", "Puce graphique Intel pour la vidéo (QuickSync)"]
+nom_en = "The server"
+role_en = "The heart of the homelab: it runs the firewall and every service, each in its own virtual machine or container (Proxmox)."
+caracteristiques_en = ["HP Z2 Tower G5", "Intel Core i7-10700: 8 cores, 16 threads", "16 GB of DDR4 RAM (32 GB planned)", "2 × 500 GB NVMe SSDs", "NVIDIA RTX A2000 pro graphics card", "Intel graphics chip for video (QuickSync)"]
 
 [[machine]]
 nom = "Le NAS principal"
 role = "Le stockage : photos, films, séries et musique, partagés avec le serveur par le réseau (NFS)."
 caracteristiques = ["UGREEN DXP2800", "Intel N100 : 4 cœurs", "8 Go de RAM", "9 To en RAID 1 (chaque fichier existe sur deux disques)"]
+nom_en = "The main NAS"
+role_en = "Storage: photos, films, series and music, shared with the server over the network (NFS)."
+caracteristiques_en = ["UGREEN DXP2800", "Intel N100: 4 cores", "8 GB of RAM", "9 TB in RAID 1 (every file exists on two disks)"]
 
 [[machine]]
 nom = "L'ancien NAS"
 role = "Temporaire : son contenu est en cours de transfert vers le NAS principal, puis il sera retiré."
 caracteristiques = ["3 To"]
+nom_en = "The old NAS"
+role_en = "Temporary: its content is being moved to the main NAS, then it will be retired."
+caracteristiques_en = ["3 TB"]
 
 [[machine]]
 nom = "Le switch"
 role = "Relie physiquement le serveur, les NAS et le PC derrière le pare-feu."
 caracteristiques = ["Netgear", "8 ports à 1 Gb/s"]
+nom_en = "The switch"
+role_en = "Physically connects the server, the NAS units and the PC behind the firewall."
+caracteristiques_en = ["Netgear", "8 × 1 Gb/s ports"]

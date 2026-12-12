@@ -41,3 +41,37 @@ async fn pages_legales() {
         assert!(corps.contains(r#"href="/mentions-legales""#) && corps.contains(r#"href="/confidentialite""#), "liens du pied absents sur {chemin}");
     }
 }
+
+async fn texte(r: axum::response::Response) -> String {
+    String::from_utf8(http_body_util::BodyExt::collect(r.into_body()).await.unwrap().to_bytes().to_vec()).unwrap()
+}
+
+#[tokio::test]
+async fn pages_anglaises() {
+    for (chemin, titre) in [("/en/", ""), ("/en/legal-notice", "<h1>Legal notice</h1>"), ("/en/privacy", "<h1>Privacy</h1>")] {
+        let r = get(chemin).await;
+        assert_eq!(r.status(), 200, "{chemin}");
+        assert_eq!(r.headers()["content-language"], "en", "{chemin}");
+        let corps = texte(r).await;
+        assert!(corps.contains(r#"<html lang="en">"#) && corps.contains(titre), "{chemin}");
+        assert!(corps.contains(r#"href="/en/legal-notice""#) && corps.contains(r#"href="/en/privacy""#), "liens du pied sur {chemin}");
+    }
+    assert_eq!(get("/").await.headers()["content-language"], "fr");
+    let r = get("/en").await;
+    assert_eq!(r.status(), 308);
+    assert_eq!(r.headers()["location"], "/en/");
+    let r = get("/en/nimporte").await;
+    assert_eq!(r.status(), 404);
+    assert_eq!(r.headers()["content-language"], "en");
+    assert!(texte(r).await.contains("Page not found"));
+}
+
+#[tokio::test]
+async fn sitemap_bilingue() {
+    let corps = texte(get("/sitemap.xml").await).await;
+    assert_eq!(corps.matches("<loc>").count(), 6);
+    for c in ["/en/", "/en/legal-notice", "/en/privacy", "/mentions-legales"] {
+        assert!(corps.contains(&format!("<loc>https://homelab.arthurp.fr{c}</loc>")), "{c}");
+    }
+    assert!(corps.contains(r#"hreflang="x-default""#));
+}

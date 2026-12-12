@@ -2,38 +2,62 @@
 titre = "Un vrai pare-feu"
 quoi = "OPNsense tourne dans une machine virtuelle et sépare le homelab du réseau de la box : tout ce qui entre ou sort passe par lui."
 apport = "Les services ne sont jamais exposés directement ; seuls ceux que j'ai choisis sont joignables depuis Internet."
+titre_en = "A real firewall"
+quoi_en = "OPNsense runs in a virtual machine and separates the homelab from the ISP router’s network: everything that comes in or goes out goes through it."
+apport_en = "Services are never exposed directly; only the ones I chose can be reached from the Internet."
 
 [[coulisse]]
 titre = "Mon propre DNS"
 quoi = "Unbound retrouve l'adresse des sites en partant des serveurs racine d'Internet, Pi-hole filtre au passage publicités et traqueurs."
 apport = "Pas de dépendance à Google ou au fournisseur d'accès, et moins de pistage pour tous les appareils."
+titre_en = "My own DNS"
+quoi_en = "Unbound looks up website addresses starting from the Internet’s root servers, and Pi-hole filters ads and trackers along the way."
+apport_en = "No reliance on Google or the ISP, and less tracking for every device."
 
 [[coulisse]]
 titre = "Une seule porte d'entrée, en HTTPS"
 quoi = "Caddy reçoit toutes les connexions et les envoie au bon service, avec un certificat joker obtenu par validation DNS."
 apport = "Chaque service a son adresse en arthurp.fr et le cadenas HTTPS, y compris ceux qui ne sont visibles que de la maison."
+titre_en = "A single front door, over HTTPS"
+quoi_en = "Caddy receives every connection and forwards it to the right service, with a wildcard certificate obtained through DNS validation."
+apport_en = "Every service has its own arthurp.fr address and the HTTPS padlock, including the ones only visible from home."
 
 [[coulisse]]
 titre = "Accès à distance sécurisé"
 quoi = "Un VPN WireGuard sur le pare-feu me reconnecte au réseau de la maison depuis mon téléphone ou mon PC."
 apport = "Les services privés restent invisibles depuis Internet, mais je peux m'en servir de partout."
+titre_en = "Secure remote access"
+quoi_en = "A WireGuard VPN on the firewall connects me back to the home network from my phone or my PC."
+apport_en = "Private services stay invisible from the Internet, yet I can use them from anywhere."
 
 [[coulisse]]
 titre = "La carte graphique au bon endroit"
 quoi = "La RTX A2000 est réservée pour être donnée entière à une machine virtuelle (passthrough), et la puce graphique Intel accélère la vidéo de Jellyfin (QuickSync)."
 apport = "Chaque processeur graphique fait le travail pour lequel il est le meilleur."
+titre_en = "The graphics card in the right place"
+quoi_en = "The RTX A2000 is set aside to be handed whole to a virtual machine (passthrough), while the Intel graphics chip accelerates Jellyfin’s video (QuickSync)."
+apport_en = "Each graphics processor does the job it is best at."
 
 [[coulisse]]
 titre = "Le stockage à part"
 quoi = "Les photos, films et musique vivent sur le NAS en RAID 1 et sont partagés avec le serveur par le réseau (NFS)."
 apport = "Une panne de disque ne fait rien perdre, et le serveur peut être réinstallé sans toucher aux données."
+titre_en = "Storage kept separate"
+quoi_en = "Photos, films and music live on the NAS in RAID 1 and are shared with the server over the network (NFS)."
+apport_en = "A disk failure loses nothing, and the server can be reinstalled without touching the data."
 
 [[coulisse]]
 titre = "Des sites légers, construits ailleurs"
 quoi = "Mes sites sont des binaires Rust dans des images minimales, sans shell, en lecture seule ; l'image est construite sur mon PC puis envoyée au serveur."
 apport = "Quelques dizaines de Mo de mémoire pour tous les sites, et le serveur n'est jamais ralenti par une compilation."
+titre_en = "Lightweight sites, built elsewhere"
+quoi_en = "My sites are Rust binaries in minimal, read-only images with no shell; the image is built on my PC and then sent to the server."
+apport_en = "A few tens of MB of memory for all the sites, and the server is never slowed down by a build."
 
 [[coulisse]]
 titre = "Tout est documenté"
 quoi = "Chaque machine et chaque service a sa fiche ; un guide pas à pas permet de réinstaller tout le homelab depuis zéro, dans l'ordre."
 apport = "Le homelab ne dépend pas de ma mémoire : il se reconstruit à partir des notes."
+titre_en = "Everything is documented"
+quoi_en = "Every machine and every service has its own page; a step-by-step guide rebuilds the whole homelab from scratch, in order."
+apport_en = "The homelab does not depend on my memory: it can be rebuilt from the notes."
