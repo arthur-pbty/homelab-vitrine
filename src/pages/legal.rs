@@ -85,7 +85,7 @@ pub fn page_confidentialite(l: Langue) -> String {
                 h2 { "Cookies et publicité" }
                 p { "Ce site ne dépose aucun cookie, ne contient aucune publicité, ne propose aucun formulaire et ne crée aucun compte." }
                 h2 { "Mesure d'audience" }
-                p { "Les visites sont comptées avec Umami, un outil libre hébergé sur mon propre serveur : sans cookie, sans publicité ni revente, et sans conserver votre adresse IP (elle sert seulement à déduire le pays, puis n'est pas enregistrée). Les statistiques sont anonymes et agrégées : pages vues, pays, navigateur, système, taille d'écran et site d'origine." }
+                p { "Les visites sont comptées avec Umami, un outil libre hébergé sur mon propre serveur : sans cookie, sans publicité ni revente, et sans conserver votre adresse IP (elle sert seulement à déduire le pays, puis n'est pas enregistrée). Les statistiques sont anonymes et agrégées : pages vues, pays, navigateur, système, taille d'écran et site d'origine, ainsi que les clics sur les liens (seulement le domaine visé) et les envois de formulaire (sans leur contenu)." }
                 h2 { "État en direct" }
                 p { "L'état affiché (machines allumées, charge, disponibilité) est lu par le serveur dans Proxmox et Uptime Kuma, en lecture seule. La page le redemande au même site chaque minute ; aucune donnée sur le visiteur n'est transmise à un service extérieur." }
                 h2 { "Choix de langue" }
@@ -110,7 +110,7 @@ pub fn page_confidentialite(l: Langue) -> String {
                 h2 { "Cookies and advertising" }
                 p { "This site sets no cookies, has no advertising, offers no forms and creates no accounts." }
                 h2 { "Audience measurement" }
-                p { "Visits are counted with Umami, an open-source tool hosted on my own server: no cookies, no advertising or resale, and your IP address is not stored (it is only used to work out the country, then discarded). Statistics are anonymous and aggregated: pages viewed, country, browser, operating system, screen size and referring site." }
+                p { "Visits are counted with Umami, an open-source tool hosted on my own server: no cookies, no advertising or resale, and your IP address is not stored (it is only used to work out the country, then discarded). Statistics are anonymous and aggregated: pages viewed, country, browser, operating system, screen size and referring site, plus clicks on links (only the destination domain) and form submissions (without their content)." }
                 h2 { "Live status" }
                 p { "The status shown (machines running, load, uptime) is read by the server from Proxmox and Uptime Kuma, read-only. The page asks the same site for it again every minute; no data about visitors is sent to any outside service." }
                 h2 { "Language choice" }
