@@ -78,12 +78,14 @@ pub fn page_confidentialite(l: Langue) -> String {
         Langue::Fr => page(
             l,
             "Confidentialité — Le homelab d'Arthur Puechberty",
-            "Confidentialité sur homelab.arthurp.fr : aucun cookie, aucune statistique, aucun service tiers.",
+            "Confidentialité sur homelab.arthurp.fr : aucun cookie, mesure d'audience anonyme, aucun service tiers.",
             "/confidentialite",
             "Confidentialité",
             html! {
-                h2 { "Aucune collecte" }
-                p { "Ce site ne dépose aucun cookie, ne contient aucun outil de statistiques ni de publicité, ne propose aucun formulaire et ne crée aucun compte." }
+                h2 { "Cookies et publicité" }
+                p { "Ce site ne dépose aucun cookie, ne contient aucune publicité, ne propose aucun formulaire et ne crée aucun compte." }
+                h2 { "Mesure d'audience" }
+                p { "Les visites sont comptées avec Umami, un outil libre hébergé sur mon propre serveur : sans cookie, sans publicité ni revente, et sans conserver votre adresse IP (elle sert seulement à déduire le pays, puis n'est pas enregistrée). Les statistiques sont anonymes et agrégées : pages vues, pays, navigateur, système, taille d'écran et site d'origine." }
                 h2 { "État en direct" }
                 p { "L'état affiché (machines allumées, charge, disponibilité) est lu par le serveur dans Proxmox et Uptime Kuma, en lecture seule. La page le redemande au même site chaque minute ; aucune donnée sur le visiteur n'est transmise à un service extérieur." }
                 h2 { "Choix de langue" }
@@ -101,12 +103,14 @@ pub fn page_confidentialite(l: Langue) -> String {
         Langue::En => page(
             l,
             "Privacy — Arthur Puechberty's homelab",
-            "Privacy on homelab.arthurp.fr: no cookies, no analytics, no third-party services.",
+            "Privacy on homelab.arthurp.fr: no cookies, anonymous audience measurement, no third-party services.",
             "/en/privacy",
             "Privacy",
             html! {
-                h2 { "No data collection" }
-                p { "This site sets no cookies, has no analytics or advertising, offers no forms and creates no accounts." }
+                h2 { "Cookies and advertising" }
+                p { "This site sets no cookies, has no advertising, offers no forms and creates no accounts." }
+                h2 { "Audience measurement" }
+                p { "Visits are counted with Umami, an open-source tool hosted on my own server: no cookies, no advertising or resale, and your IP address is not stored (it is only used to work out the country, then discarded). Statistics are anonymous and aggregated: pages viewed, country, browser, operating system, screen size and referring site." }
                 h2 { "Live status" }
                 p { "The status shown (machines running, load, uptime) is read by the server from Proxmox and Uptime Kuma, read-only. The page asks the same site for it again every minute; no data about visitors is sent to any outside service." }
                 h2 { "Language choice" }

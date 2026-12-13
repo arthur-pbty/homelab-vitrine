@@ -127,6 +127,7 @@ fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Marku
             head {
                 meta charset="utf-8";
                 meta name="viewport" content="width=device-width, initial-scale=1";
+                script defer src="/_a/v.js" data-website-id="29875302-8e35-4608-8163-ff6456d7eeb8" data-domains="homelab.arthurp.fr" {}
                 title { (titre) }
                 meta name="description" content=(description);
                 link rel="canonical" href={ (SITE) (chemin) };
