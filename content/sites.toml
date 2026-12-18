@@ -71,3 +71,21 @@ depot = "https://github.com/arthur-pbty/devstats"
 techno = "Rust"
 phrase = "L'activité GitHub de n'importe quel développeur : stats, records, Wrapped et story à partager."
 phrase_en = "The GitHub activity of any developer: stats, records, Wrapped and a story to share."
+
+[[site]]
+nom = "Le gant"
+url = "https://gant.arthurp.fr"
+depot = "https://github.com/arthur-pbty/gant-vitrine"
+techno = "Rust"
+phrase = "Un gant à capteurs qui joue à pierre-feuille-ciseau, fait au hackathon de l'IUT de Bordeaux."
+nom_en = "The glove"
+phrase_en = "A sensor glove that plays rock-paper-scissors, made at the IUT de Bordeaux hackathon."
+
+[[site]]
+nom = "Plugins Omarchy"
+url = "https://plugins.arthurp.fr"
+depot = "https://github.com/arthur-pbty/plugins-vitrine"
+techno = "Rust"
+phrase = "Mes plugins pour la barre du bureau Linux Omarchy : ce qu'ils font et comment les installer."
+nom_en = "Omarchy plugins"
+phrase_en = "My plugins for the Omarchy Linux desktop bar: what they do and how to install them."

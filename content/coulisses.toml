@@ -32,10 +32,10 @@ apport_en = "Private services stay invisible from the Internet, yet I can use th
 
 [[coulisse]]
 titre = "La carte graphique au bon endroit"
-quoi = "La RTX A2000 est réservée pour être donnée entière à une machine virtuelle (passthrough), et la puce graphique Intel accélère la vidéo de Jellyfin (QuickSync)."
+quoi = "La RTX A2000 est donnée entière à une machine virtuelle, mon poste de travail (passthrough), et la puce graphique Intel accélère la vidéo de Jellyfin (QuickSync)."
 apport = "Chaque processeur graphique fait le travail pour lequel il est le meilleur."
 titre_en = "The graphics card in the right place"
-quoi_en = "The RTX A2000 is set aside to be handed whole to a virtual machine (passthrough), while the Intel graphics chip accelerates Jellyfin’s video (QuickSync)."
+quoi_en = "The RTX A2000 is handed whole to a virtual machine, my workstation (passthrough), while the Intel graphics chip accelerates Jellyfin’s video (QuickSync)."
 apport_en = "Each graphics processor does the job it is best at."
 
 [[coulisse]]

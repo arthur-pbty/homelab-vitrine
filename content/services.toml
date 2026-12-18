@@ -65,6 +65,14 @@ kind = "lxc"
 usage_en = "Regularly measures the Internet connection speed and keeps the history."
 
 [[service]]
+vmid = 204
+nom = "Workstation"
+usage = "Un poste de travail virtuel : un ordinateur complet dans le serveur, avec la carte graphique RTX A2000 pour lui seul."
+categorie = "developpement"
+kind = "vm"
+usage_en = "A virtual workstation: a complete computer inside the server, with the RTX A2000 graphics card all to itself."
+
+[[service]]
 vmid = 205
 nom = "MCP"
 usage = "Donne à mon assistant IA (Claude Code) les outils pour piloter les services du homelab, sans jamais lui confier les mots de passe."
@@ -159,6 +167,22 @@ usage = "Raccourcisseur de liens, comme bit.ly, sur mon propre domaine."
 categorie = "outils"
 kind = "lxc"
 usage_en = "Link shortener, like bit.ly, on my own domain."
+
+[[service]]
+vmid = 311
+nom = "Umami"
+usage = "Compte les visites de mes sites, sans cookie et sans pistage."
+categorie = "outils"
+kind = "lxc"
+usage_en = "Counts visits to my sites, with no cookies and no tracking."
+
+[[service]]
+vmid = 312
+nom = "Stalwart"
+usage = "Mon serveur de mail : les adresses en arthurp.fr arrivent chez moi."
+categorie = "donnees"
+kind = "lxc"
+usage_en = "My mail server: arthurp.fr addresses are delivered to my home."
 
 [[service]]
 vmid = 406
