@@ -100,7 +100,7 @@ fn mes_sites_complet() {
     let page = accueil(&contenu().unwrap(), &etat(false));
     assert_eq!(
         mes_sites(&page),
-        ["https://arthurp.fr", "https://portfolio.arthurp.fr", "https://regates.arthurp.fr", "https://sailstats.arthurp.fr", "https://devstats.arthurp.fr", "COURANT", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr"]
+        ["https://arthurp.fr", "https://portfolio.arthurp.fr", "https://regates.arthurp.fr", "https://sailstats.arthurp.fr", "https://devstats.arthurp.fr", "COURANT", "https://links.arthurp.fr", "https://contact.arthurp.fr", "https://clock.arthurp.fr", "https://gant.arthurp.fr", "https://plugins.arthurp.fr"]
     );
     assert!(page.contains(r##"href="#mes-sites""##), "bouton « Tous mes sites » absent");
     assert!(page.contains(r#"class="brand""#) && page.contains("Puechberty."), "logo du portfolio absent");
@@ -118,7 +118,7 @@ fn accueil_en_anglais() {
     assert!(page.contains("og/card-en.jpg"), "image anglaise absente");
     assert_eq!(
         mes_sites(&page),
-        ["https://arthurp.fr/en", "https://portfolio.arthurp.fr/en", "https://regates.arthurp.fr/en", "https://sailstats.arthurp.fr/en", "https://devstats.arthurp.fr/en", "COURANT", "https://links.arthurp.fr/en", "https://contact.arthurp.fr/en", "https://clock.arthurp.fr/en"]
+        ["https://arthurp.fr/en", "https://portfolio.arthurp.fr/en", "https://regates.arthurp.fr/en", "https://sailstats.arthurp.fr/en", "https://devstats.arthurp.fr/en", "COURANT", "https://links.arthurp.fr/en", "https://contact.arthurp.fr/en", "https://clock.arthurp.fr/en", "https://gant.arthurp.fr/en", "https://plugins.arthurp.fr/en"]
     );
     for mot in ["allumé", "en pause", "Les services", "Mentions légales", "Ce que ça apporte", "Le matériel", "processeur à"] {
         assert!(!page.contains(mot), "« {mot} » encore en français dans la page anglaise");
