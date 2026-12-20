@@ -15,11 +15,11 @@ role_en = "Storage: photos, films, series and music, shared with the server over
 caracteristiques_en = ["UGREEN DXP2800", "Intel N100: 4 cores", "8 GB of RAM", "9 TB in RAID 1 (every file exists on two disks)"]
 
 [[machine]]
-nom = "L'ancien NAS"
-role = "Temporaire : son contenu est en cours de transfert vers le NAS principal, puis il sera retiré."
+nom = "Le NAS secondaire"
+role = "Garde une deuxième copie des données du NAS principal, et sert de stockage d'appoint."
 caracteristiques = ["3 To"]
-nom_en = "The old NAS"
-role_en = "Temporary: its content is being moved to the main NAS, then it will be retired."
+nom_en = "The secondary NAS"
+role_en = "Keeps a second copy of the main NAS data, and provides extra storage."
 caracteristiques_en = ["3 TB"]
 
 [[machine]]
