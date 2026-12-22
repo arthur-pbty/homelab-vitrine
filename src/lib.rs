@@ -127,12 +127,8 @@ async fn sitemap() -> Response {
 }
 
 async fn introuvable(uri: axum::http::Uri) -> Response {
-    let (l, corps) = if uri.path().starts_with("/en/") {
-        (Langue::En, "<!DOCTYPE html><html lang=\"en\"><title>Page not found</title><p>Page not found. <a href=\"/en/\">Back to home</a></p></html>")
-    } else {
-        (Langue::Fr, "<!DOCTYPE html><html lang=\"fr\"><title>Page introuvable</title><p>Page introuvable. <a href=\"/\">Retour à l'accueil</a></p></html>")
-    };
-    let mut r = html(StatusCode::NOT_FOUND, corps.into(), "public, max-age=60");
+    let l = if uri.path().starts_with("/en/") { Langue::En } else { Langue::Fr };
+    let mut r = html(StatusCode::NOT_FOUND, pages::introuvable(l), "public, max-age=60");
     r.headers_mut().insert(header::CONTENT_LANGUAGE, HeaderValue::from_static(l.code()));
     r
 }

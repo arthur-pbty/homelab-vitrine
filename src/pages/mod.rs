@@ -109,10 +109,13 @@ fn jsonld(titre: &str, description: &str, l: Langue) -> Markup {
     html! { script type="application/ld+json" { (PreEscaped(s)) } }
 }
 
+/// Chemin convenu de la page 404 : pas d'adresse officielle, pas d'indexation.
+const INTROUVABLE: &str = "";
+
 /// Les adresses d'une page dans les deux langues : (français, anglais).
 pub fn alternes(chemin: &str) -> (&'static str, &'static str) {
     match chemin {
-        "/" | "/en/" => ("/", "/en/"),
+        "/" | "/en/" | INTROUVABLE => ("/", "/en/"),
         "/mentions-legales" | "/en/legal-notice" => ("/mentions-legales", "/en/legal-notice"),
         _ => ("/confidentialite", "/en/privacy"),
     }
@@ -130,10 +133,14 @@ fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Marku
                 script defer src="/_a/v.js" data-website-id="29875302-8e35-4608-8163-ff6456d7eeb8" data-domains="homelab.arthurp.fr" {}
                 title { (titre) }
                 meta name="description" content=(description);
-                link rel="canonical" href={ (SITE) (chemin) };
-                link rel="alternate" hreflang="fr" href={ (SITE) (fr) };
-                link rel="alternate" hreflang="en" href={ (SITE) (en) };
-                link rel="alternate" hreflang="x-default" href={ (SITE) (fr) };
+                @if chemin == INTROUVABLE {
+                    meta name="robots" content="noindex";
+                } @else {
+                    link rel="canonical" href={ (SITE) (chemin) };
+                    link rel="alternate" hreflang="fr" href={ (SITE) (fr) };
+                    link rel="alternate" hreflang="en" href={ (SITE) (en) };
+                    link rel="alternate" hreflang="x-default" href={ (SITE) (fr) };
+                }
                 meta property="og:title" content=(titre);
                 meta property="og:description" content=(description);
                 meta property="og:type" content="website";
@@ -153,6 +160,7 @@ fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Marku
                 link rel="stylesheet" href=(crate::assets::url("css/site.css"));
             }
             body {
+                a.skip-link href="#contenu" { (l.t("Aller au contenu principal", "Skip to main content")) }
                 header.topbar {
                     a.brand href=(l.site("https://portfolio.arthurp.fr")) { "Arthur " b { "Puechberty." } }
                     a.brand-outil href=(accueil) { "/ Homelab" }
@@ -373,4 +381,21 @@ pub fn page_accueil(c: &Contenu, e: &Etat, l: Langue) -> String {
         }))
     };
     gabarit(l, l.t("Le homelab d'Arthur Puechberty", "Arthur Puechberty's homelab"), &phrase, l.t("/", "/en/"), corps)
+}
+
+/// Page 404, habillée comme le reste du site.
+pub fn introuvable(l: Langue) -> String {
+    gabarit(
+        l,
+        l.t("Page introuvable — Le homelab d'Arthur Puechberty", "Page not found — Arthur Puechberty's homelab"),
+        l.t("Cette page n'existe pas, ou son adresse a changé.", "This page does not exist, or its address has changed."),
+        INTROUVABLE,
+        html! {
+            section.sheet.fond-papier.message {
+                h1 { (l.t("Page introuvable", "Page not found")) }
+                p { (l.t("Cette page n'existe pas, ou son adresse a changé.", "This page does not exist, or its address has changed.")) }
+                p { a href=(l.t("/", "/en/")) { (l.t("Retour à l'accueil", "Back to home")) } }
+            }
+        },
+    )
 }

@@ -75,3 +75,22 @@ async fn sitemap_bilingue() {
     }
     assert!(corps.contains(r#"hreflang="x-default""#));
 }
+
+#[tokio::test]
+async fn page_introuvable_habillee() {
+    for (chemin, titre, retour) in [("/nexiste-pas", "<h1>Page introuvable</h1>", r#"href="/""#), ("/en/nope", "<h1>Page not found</h1>", r#"href="/en/""#)] {
+        let r = get(chemin).await;
+        assert_eq!(r.status(), 404, "{chemin}");
+        let corps = texte(r).await;
+        assert!(corps.contains(titre) && corps.contains(retour) && corps.contains("css/site.css") && corps.contains("mes-sites"), "{chemin}");
+        assert!(corps.contains(r#"<meta name="robots" content="noindex">"#), "{chemin} ne doit pas être indexée");
+        assert!(!corps.contains(r#"rel="canonical""#), "{chemin} n'a pas d'adresse officielle");
+    }
+    assert!(!texte(get("/").await).await.contains("noindex"));
+}
+
+#[tokio::test]
+async fn lien_evitement() {
+    assert!(texte(get("/").await).await.contains(r##"<a class="skip-link" href="#contenu">Aller au contenu principal</a>"##));
+    assert!(texte(get("/en/").await).await.contains(r##"<a class="skip-link" href="#contenu">Skip to main content</a>"##));
+}
