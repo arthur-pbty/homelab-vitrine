@@ -153,14 +153,6 @@ kind = "lxc"
 usage_en = "Manages Minecraft servers to play with friends."
 
 [[service]]
-vmid = 309
-nom = "Gokapi"
-usage = "Partage de fichiers avec des liens qui expirent tout seuls."
-categorie = "donnees"
-kind = "lxc"
-usage_en = "File sharing with links that expire on their own."
-
-[[service]]
 vmid = 310
 nom = "Shlink"
 usage = "Raccourcisseur de liens, comme bit.ly, sur mon propre domaine."
@@ -183,6 +175,14 @@ usage = "Mon serveur de mail : les adresses en arthurp.fr arrivent chez moi."
 categorie = "donnees"
 kind = "lxc"
 usage_en = "My mail server: arthurp.fr addresses are delivered to my home."
+
+[[service]]
+vmid = 313
+nom = "Partage"
+usage = "Partage de fichiers avec des liens qui expirent tout seuls : un programme maison, en Rust."
+categorie = "donnees"
+kind = "lxc"
+usage_en = "File sharing with links that expire on their own: a home-made program, in Rust."
 
 [[service]]
 vmid = 406
