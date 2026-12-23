@@ -74,8 +74,8 @@ async fn route_accueil() {
 #[test]
 fn processeur_presque_au_repos() {
     let h = accueil(&contenu().unwrap(), &etat(false));
-    assert!(h.contains("processeur à moins de 1 %"), "la fixture a une charge nulle");
-    assert!(!h.contains("0,0 %"));
+    assert!(h.contains("processeur à moins de 1\u{a0}%"), "la fixture a une charge nulle");
+    assert!(!h.contains("0,0\u{a0}%"));
 }
 
 /// URL du bloc « Mes sites » dans l'ordre, le site courant remplacé par « COURANT ».

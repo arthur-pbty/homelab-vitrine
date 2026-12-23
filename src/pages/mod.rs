@@ -124,7 +124,7 @@ pub fn alternes(chemin: &str) -> (&'static str, &'static str) {
 fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Markup) -> String {
     let (fr, en) = alternes(chemin);
     let accueil = l.t("/", "/en/");
-    html! {
+    let doc = html! {
         (DOCTYPE)
         html lang=(l.code()) {
             head {
@@ -192,8 +192,8 @@ fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Marku
                 script src=(crate::assets::url("js/direct.js")) {}
             }
         }
-    }
-    .into_string()
+    };
+    crate::langue::insecables(&doc.into_string())
 }
 
 fn chiffre(valeur: &str, libelle: &str, detail: Option<&str>, direct: Option<&str>) -> Markup {

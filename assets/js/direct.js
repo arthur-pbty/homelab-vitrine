@@ -26,7 +26,7 @@
   // Textes dans la langue de la page (anglais sous /en/).
   var EN = document.documentElement.lang === 'en';
   var t = function (fr, en) { return EN ? en : fr; };
-  var pct = function (x) { return EN ? x.toFixed(1) + '%' : x.toFixed(1).replace('.', ',') + ' %'; };
+  var pct = function (x) { return EN ? x.toFixed(1) + '%' : x.toFixed(1).replace('.', ',') + '\u00a0%'; };
   var duree = function (h) {
     if (h >= 48) return Math.floor(h / 24) + t(' jours', ' days');
     if (h >= 24) return t('1 jour', '1 day');
@@ -56,8 +56,8 @@
       p.textContent = t('en direct', 'live');
       var b = document.createElement('b');
       b.textContent = e.allumes + t(' allumés sur ', ' running out of ') + e.installes;
-      resume.append(p, ' ', b, t(' · serveur allumé depuis ', ' · server up for ') + duree(e.depuis_jours * 24) +
-        t(' · processeur à ', ' · processor at ') + (e.cpu_pct < 1 ? t('moins de 1 %', 'less than 1%') : pct(e.cpu_pct)) + t(' · mémoire à ', ' · memory at ') + pct(e.ram_pct));
+      resume.append(p, ' ', b, t('\u00a0· serveur allumé depuis ', '\u00a0· server up for ') + duree(e.depuis_jours * 24) +
+        t('\u00a0· processeur à ', '\u00a0· processor at ') + (e.cpu_pct < 1 ? t('moins de 1\u00a0%', 'less than 1%') : pct(e.cpu_pct)) + t('\u00a0· mémoire à ', '\u00a0· memory at ') + pct(e.ram_pct));
     }
   }
   function rafraichir() {
