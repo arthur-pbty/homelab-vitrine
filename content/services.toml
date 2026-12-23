@@ -152,13 +152,14 @@ categorie = "outils"
 kind = "lxc"
 usage_en = "Manages Minecraft servers to play with friends."
 
+# Dans un conteneur de Docker : son état est celui de ce LXC
 [[service]]
-vmid = 310
-nom = "Shlink"
-usage = "Raccourcisseur de liens, comme bit.ly, sur mon propre domaine."
+vmid = 200
+nom = "Liens courts"
+usage = "Raccourcisseur de liens sur mon propre domaine, avec QR code et statistiques : un programme maison, en Rust."
 categorie = "outils"
 kind = "lxc"
-usage_en = "Link shortener, like bit.ly, on my own domain."
+usage_en = "Link shortener on my own domain, with QR codes and statistics: a home-made program, in Rust."
 
 [[service]]
 vmid = 311

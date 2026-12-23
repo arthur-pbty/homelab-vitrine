@@ -8,8 +8,11 @@ fn charge_tout() {
     assert_eq!(c.sites.len(), 11);
     assert!(!c.machines.is_empty());
     assert!(!c.coulisses.is_empty());
-    let vmids: HashSet<u32> = c.services.iter().map(|s| s.vmid).collect();
-    assert_eq!(vmids.len(), c.services.len(), "VMID en double");
+    let noms: HashSet<&str> = c.services.iter().map(|s| s.nom.as_str()).collect();
+    assert_eq!(noms.len(), c.services.len(), "nom en double");
+    // Seul le LXC Docker (200) fait tourner plusieurs services.
+    let vmids: Vec<u32> = c.services.iter().map(|s| s.vmid).filter(|v| *v != 200).collect();
+    assert_eq!(vmids.iter().collect::<HashSet<_>>().len(), vmids.len(), "VMID en double");
 }
 
 #[test]

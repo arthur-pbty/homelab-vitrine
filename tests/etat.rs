@@ -48,7 +48,7 @@ async fn etat_depuis_les_fixtures() {
     assert_eq!(v["installes"], 21);
     assert_eq!(v["allumes"], 10);
     assert_eq!(v["services"]["100"]["allume"], true);
-    assert_eq!(v["services"]["310"]["allume"], false);
+    assert_eq!(v["services"]["406"]["allume"], false);
     assert!(v["cpu_pct"].as_f64().is_some() && v["ram_pct"].as_f64().is_some());
 }
 
