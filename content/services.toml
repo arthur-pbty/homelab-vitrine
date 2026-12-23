@@ -49,12 +49,12 @@ kind = "lxc"
 usage_en = "Checks every service every minute and says straight away if one goes down."
 
 [[service]]
-vmid = 202
-nom = "Homepage"
-usage = "Le tableau de bord qui regroupe tous les services sur une seule page."
+vmid = 208
+nom = "Tableau"
+usage = "La page d'accueil qui regroupe tous les services et leurs chiffres : un programme maison, en Rust."
 categorie = "outils"
 kind = "lxc"
-usage_en = "The dashboard that gathers every service on a single page."
+usage_en = "The home page that gathers every service and its figures: a home-made program, in Rust."
 
 [[service]]
 vmid = 203
