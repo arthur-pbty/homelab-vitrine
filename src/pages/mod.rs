@@ -341,7 +341,7 @@ pub fn page_accueil(c: &Contenu, e: &Etat, l: Langue) -> String {
 
         @if let Some(k) = surveillance {
             (feuille("surveillance", "fond-menthe", l.t("Toutes les minutes", "Every minute"), suivant(), total, l.t("surveillance", "monitoring"), html! {
-                div.title-row { h2.heading { (l.t("Surveillance", "Monitoring")) span.point { "." } } p { (l.t("Uptime Kuma vérifie chaque service, ", "Uptime Kuma checks every service, ")) span.serif { (l.t("disponibilité sur 24 heures.", "uptime over 24 hours.")) } } }
+                div.title-row { h2.heading { (l.t("Surveillance", "Monitoring")) span.point { "." } } p { (l.t("Vigie vérifie chaque service, ", "Vigie checks every service, ")) span.serif { (l.t("disponibilité sur 24 heures.", "uptime over 24 hours.")) } } }
                 ul.sondes {
                     @for s in k.sondes.iter().filter(|s| crate::contenu::suspect(&s.nom).is_none()) {
                         li {

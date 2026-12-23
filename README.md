@@ -1,6 +1,6 @@
 # Homelab
 
-[homelab.arthurp.fr](https://homelab.arthurp.fr) : le homelab d'Arthur Puechberty, en direct. Matériel, infrastructure, services et sites codés, avec l'état des machines lu dans Proxmox et la disponibilité des services lue dans Uptime Kuma.
+[homelab.arthurp.fr](https://homelab.arthurp.fr) : le homelab d'Arthur Puechberty, en direct. Matériel, infrastructure, services et sites codés, avec l'état des machines lu dans Proxmox et la disponibilité des services lue dans Vigie.
 
 ## Fonctionnalités
 
@@ -16,7 +16,7 @@ Le français est à la racine, l'anglais sous `/en/` (`/en/legal-notice`, `/en/p
 ## Organisation
 
 - `content/` : le contenu éditable (`chiffres.toml`, `machines.toml`, `services.toml`, `sites.toml`, `coulisses.toml`), en français et en anglais.
-- `src/` : serveur Axum et gabarits Maud (`pages/`), lecture de Proxmox (jeton en lecture seule) et d'Uptime Kuma, module `langue.rs`.
+- `src/` : serveur Axum et gabarits Maud (`pages/`), lecture de Proxmox (jeton en lecture seule) et de Vigie, qui répond au format d'Uptime Kuma (`kuma.rs`), module `langue.rs`.
 - `assets/` : CSS, JavaScript, polices et images de partage, embarqués dans le binaire.
 - `tests/` : contenu, pages, serveur, lecture de Proxmox et de Kuma (avec fixtures).
 - `docs/superpowers/` : conception et plans.
@@ -30,8 +30,8 @@ Variables d'environnement (fichier `.env`, jamais versionné) :
 | `PVE_URL`, `PVE_NODE` | adresse de l'API Proxmox et nom du nœud |
 | `PVE_TOKEN` | jeton API Proxmox en lecture seule |
 | `PVE_FINGERPRINT` | empreinte du certificat Proxmox |
-| `KUMA_URL` | page de statut Uptime Kuma |
-| `COLLECTE` | `0` pour ne pas interroger Proxmox ni Kuma (développement) |
+| `KUMA_URL` | page de statut de Vigie, au format d'Uptime Kuma |
+| `COLLECTE` | `0` pour ne pas interroger Proxmox ni Vigie (développement) |
 | `BIND_ADDR` | adresse d'écoute |
 
 ## Développer

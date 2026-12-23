@@ -41,12 +41,12 @@ kind = "lxc"
 usage_en = "Runs the sites I wrote, each in its own isolated container."
 
 [[service]]
-vmid = 201
-nom = "Uptime Kuma"
-usage = "Surveille chaque service toutes les minutes et dit tout de suite si l'un d'eux tombe."
+vmid = 209
+nom = "Vigie"
+usage = "Surveille chaque service toutes les minutes et dit tout de suite si l'un d'eux tombe : un programme maison, en Rust."
 categorie = "outils"
 kind = "lxc"
-usage_en = "Checks every service every minute and says straight away if one goes down."
+usage_en = "Checks every service every minute and says straight away if one goes down: a home-made program, in Rust."
 
 [[service]]
 vmid = 208

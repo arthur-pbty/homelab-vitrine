@@ -87,7 +87,7 @@ pub fn page_confidentialite(l: Langue) -> String {
                 h2 { "Mesure d'audience" }
                 p { "Les visites sont comptées avec Audience, un outil maison hébergé sur mon propre serveur : sans cookie, sans publicité ni revente, et sans enregistrer votre adresse IP. Elle sert seulement, en mémoire, à déduire le pays, à écarter les robots et les abus, et à reconnaître un même visiteur au cours de la journée ; le lendemain, plus rien ne permet de faire le lien. Les statistiques sont anonymes : page vue, date et heure, pays, langue, navigateur, système, type d'appareil, taille d'écran et site ou campagne d'origine, ainsi que les clics sur les liens (seulement le domaine visé), les téléchargements (seulement le nom du fichier) et les envois de formulaire (sans leur contenu). Elles sont effacées après 25 mois. Si votre navigateur demande à ne pas être suivi, rien n'est compté." }
                 h2 { "État en direct" }
-                p { "L'état affiché (machines allumées, charge, disponibilité) est lu par le serveur dans Proxmox et Uptime Kuma, en lecture seule. La page le redemande au même site chaque minute ; aucune donnée sur le visiteur n'est transmise à un service extérieur." }
+                p { "L'état affiché (machines allumées, charge, disponibilité) est lu par le serveur dans Proxmox et Vigie, en lecture seule. La page le redemande au même site chaque minute ; aucune donnée sur le visiteur n'est transmise à un service extérieur." }
                 h2 { "Choix de langue" }
                 p { "Si vous fermez le bandeau qui propose la version anglaise, ce choix est enregistré dans votre navigateur (stockage local) pour ne plus l'afficher. Il n'est jamais envoyé au serveur." }
                 h2 { "Journaux techniques" }
@@ -112,7 +112,7 @@ pub fn page_confidentialite(l: Langue) -> String {
                 h2 { "Audience measurement" }
                 p { "Visits are counted with Audience, a home-made tool hosted on my own server: no cookies, no advertising or resale, and your IP address is not stored. It is only used, in memory, to work out the country, to filter out bots and abuse, and to recognise the same visitor within a day; the next day, nothing can link their visits any more. Statistics are anonymous: page viewed, date and time, country, language, browser, operating system, device type, screen size and referring site or campaign, plus clicks on links (only the destination domain), downloads (only the file name) and form submissions (without their content). They are deleted after 25 months. If your browser asks not to be tracked, nothing is counted." }
                 h2 { "Live status" }
-                p { "The status shown (machines running, load, uptime) is read by the server from Proxmox and Uptime Kuma, read-only. The page asks the same site for it again every minute; no data about visitors is sent to any outside service." }
+                p { "The status shown (machines running, load, uptime) is read by the server from Proxmox and Vigie, read-only. The page asks the same site for it again every minute; no data about visitors is sent to any outside service." }
                 h2 { "Language choice" }
                 p { "If you close the banner that suggests the French version, this choice is saved in your browser (local storage) so that it is not shown again. It is never sent to the server." }
                 h2 { "Technical logs" }
