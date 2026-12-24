@@ -133,3 +133,20 @@ fn accueil_francais_propose_l_anglais() {
     assert!(page.contains(r#"hreflang="en" href="https://homelab.arthurp.fr/en/""#));
     assert!(page.contains(r#"data-lang-hint="en""#), "bandeau absent");
 }
+
+/// Le schéma existe en deux versions (dessin sur grand écran, de haut en bas sur téléphone) qui disent la même chose.
+#[test]
+fn schema_dans_les_deux_sens() {
+    for (langue, noms) in [
+        (Langue::Fr, ["Internet", "La box", "Pare-feu", "Annuaire (DNS)", "Porte d'entrée", "Services", "NAS"]),
+        (Langue::En, ["Internet", "The ISP router", "Firewall", "Directory (DNS)", "Front door", "Services", "NAS"]),
+    ] {
+        let html = page_accueil(&contenu().unwrap(), &etat(false), langue);
+        let figure = html.split_once("<figure class=\"schema\">").unwrap().1.split_once("</figure>").unwrap().0;
+        let (dessin, haut) = figure.split_once("<div class=\"schema-haut\">").unwrap();
+        for nom in noms {
+            assert!(dessin.contains(&format!(">{nom}</text>")), "{nom} manque dans le dessin");
+            assert!(haut.contains(&format!("<b>{nom}</b>")), "{nom} manque dans la version de haut en bas");
+        }
+    }
+}
