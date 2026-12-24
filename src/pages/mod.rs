@@ -322,7 +322,6 @@ pub fn page_accueil(c: &Contenu, e: &Etat, l: Langue) -> String {
 
         (feuille("services", "fond-papier", l.t("Ce qui tourne", "What runs"), suivant(), total, l.t("les services", "the services"), html! {
             div.title-row { h2.heading { (l.t("Les services", "The services")) span.point { "." } } p { (l.t("Chacun isolé des autres, ", "Each isolated from the others, ")) span.serif { (l.t("avec son état en direct.", "with its live status.")) } } }
-            p.discret { (l.t("Les services « en pause » attendent la seconde barrette de mémoire (16 → 32 Go) : en attendant, le serveur n'en fait tourner qu'une partie.", "The “paused” services are waiting for the second memory stick (16 → 32 GB): until then, the server only runs some of them.")) }
             @for cat in Categorie::TOUTES {
                 @let liste: Vec<&Service> = c.services.iter().filter(|s| s.categorie == cat).collect();
                 @if !liste.is_empty() {

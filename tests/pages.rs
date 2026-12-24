@@ -29,7 +29,7 @@ fn accueil_en_direct() {
     assert!(h.contains("fait tourner 24 services"), "phrase d'accroche calculée");
     assert!(h.contains("10 allumés sur 21"));
     assert!(h.contains("en pause"), "services éteints présentés comme en pause");
-    assert!(h.contains("32 Go"), "raison de la pause");
+    assert!(h.contains("24 Go"), "mémoire du serveur");
     for s in &c.sites {
         assert!(h.contains(&s.url), "{} manquant", s.url);
     }

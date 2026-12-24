@@ -8,12 +8,12 @@ libelle_en = "compute threads"
 detail_en = "8-core Intel Core i7 processor"
 
 [[chiffre]]
-valeur = "16 Go"
+valeur = "24 Go"
 libelle = "de mémoire vive"
-detail = "32 Go prévus"
-valeur_en = "16 GB"
+detail = "DDR4"
+valeur_en = "24 GB"
 libelle_en = "of RAM"
-detail_en = "32 GB planned"
+detail_en = "DDR4"
 
 [[chiffre]]
 valeur = "9 To"
