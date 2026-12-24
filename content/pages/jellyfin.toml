@@ -1,0 +1,53 @@
+utilite = [
+  "Jellyfin est mon service de vidéo à la demande : une page avec des affiches, on choisit, ça démarre. Sauf que les films et séries sont sur mes propres disques.",
+  "Il se souvient où je me suis arrêté, sur la télévision comme sur le téléphone.",
+]
+utilite_en = [
+  "Jellyfin is my video-on-demand service: a page of posters, you choose, it starts. Except that the films and series are on my own disks.",
+  "It remembers where I stopped, on the TV as well as on the phone.",
+]
+fonctionnement = [
+  "Il parcourt les dossiers, reconnaît chaque titre et va chercher l'affiche, le résumé et les acteurs.",
+  "Si l'appareil sait lire le fichier, il l'envoie tel quel. Sinon, il le convertit pendant la lecture, par exemple pour un petit écran ou une connexion lente.",
+]
+fonctionnement_en = [
+  "It goes through the folders, recognises each title and fetches the poster, summary and cast.",
+  "If the device can play the file, it sends it as is. Otherwise it converts it while playing, for example for a small screen or a slow connection.",
+]
+chez_moi = [
+  "La conversion passe par la puce graphique Intel : le processeur reste presque au repos.",
+  "Les affiches et les résumés sont rangés à côté des vidéos : rien n'est perdu si je réinstalle le programme.",
+  "Un bouton permet de passer le générique des séries.",
+]
+chez_moi_en = [
+  "Conversion goes through the Intel graphics chip: the processor stays almost idle.",
+  "Posters and summaries are stored next to the videos: nothing is lost if I reinstall the program.",
+  "A button lets you skip series intros.",
+]
+projet = "https://jellyfin.org/"
+
+[[trajet]]
+nom = "NAS"
+nom_en = "NAS"
+detail = "les fichiers"
+detail_en = "the files"
+
+[[trajet]]
+nom = "Jellyfin"
+nom_en = "Jellyfin"
+detail = "présente et convertit"
+detail_en = "presents and converts"
+ici = true
+
+[[trajet]]
+nom = "Un écran"
+nom_en = "A screen"
+detail = "télévision, téléphone"
+detail_en = "TV, phone"
+
+[[capture]]
+fichier = "jellyfin-1.webp"
+alt = "Accueil de Jellyfin : des rectangles de couleur à la place des affiches."
+alt_en = "Jellyfin home: coloured rectangles in place of the posters."
+legende = "La page d'accueil. Les affiches ont été remplacées par des couleurs."
+legende_en = "The home page. The posters have been replaced by colours."

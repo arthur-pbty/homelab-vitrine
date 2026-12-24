@@ -1,0 +1,52 @@
+utilite = [
+  "Tableau est ma page d'accueil : une seule page qui rassemble tous mes services, avec un chiffre utile pour chacun.",
+  "D'un coup d'œil, je vois si tout répond, si les sauvegardes sont passées et quel débit donne la connexion.",
+]
+utilite_en = [
+  "Tableau is my home page: a single page that gathers all my services, with a useful figure for each.",
+  "At a glance, I see whether everything answers, whether the backups ran and how fast the connection is.",
+]
+fonctionnement = [
+  "Le programme interroge chaque service, garde la réponse un court moment, puis prépare la page. Mon navigateur, lui, ne parle qu'à Tableau.",
+  "Les mots de passe et les clés restent donc sur le serveur : ils ne passent jamais par la page.",
+]
+fonctionnement_en = [
+  "The program asks each service, keeps the answer for a short while, then prepares the page. My browser only ever talks to Tableau.",
+  "Passwords and keys therefore stay on the server: they never go through the page.",
+]
+chez_moi = [
+  "Je l'ai écrit en Rust ; il a remplacé Homepage le 23 décembre 2026.",
+  "Un seul fichier décrit toute la page. Quand je le modifie, elle change sans redémarrage.",
+  "Il utilise environ 10 Mo de mémoire.",
+]
+chez_moi_en = [
+  "I wrote it in Rust; it replaced Homepage on 23 December 2026.",
+  "A single file describes the whole page. When I edit it, the page changes without a restart.",
+  "It uses about 10 MB of memory.",
+]
+
+[[trajet]]
+nom = "Mon navigateur"
+nom_en = "My browser"
+detail = "une seule page"
+detail_en = "a single page"
+
+[[trajet]]
+nom = "Tableau"
+nom_en = "Tableau"
+detail = "rassemble"
+detail_en = "gathers"
+ici = true
+
+[[trajet]]
+nom = "Les services"
+nom_en = "The services"
+detail = "donnent leurs chiffres"
+detail_en = "give their figures"
+
+[[capture]]
+fichier = "tableau-1.webp"
+alt = "Page d'accueil « Tout répond » avec un résumé et une carte par service."
+alt_en = "Home page saying “Tout répond” (everything answers) with a summary and one card per service."
+legende = "La partie infrastructure de ma page d'accueil. Les noms des machines ont été remplacés."
+legende_en = "The infrastructure part of my home page. Machine names have been replaced."

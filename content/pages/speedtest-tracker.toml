@@ -1,0 +1,53 @@
+utilite = [
+  "Tout le monde connaît les tests de débit : on clique, on attend, on lit un chiffre. Speedtest Tracker les fait à ma place, régulièrement, et garde tous les résultats.",
+  "Quand Internet semble lent, je peux vérifier si c'est une impression ou une vraie baisse, et depuis quand.",
+]
+utilite_en = [
+  "Everyone knows speed tests: click, wait, read a figure. Speedtest Tracker does them for me, regularly, and keeps every result.",
+  "When the Internet feels slow, I can check whether it is just an impression or a real drop, and since when.",
+]
+fonctionnement = [
+  "Il télécharge puis envoie des données vers un serveur de mesure proche, et note trois choses : la vitesse de réception, la vitesse d'envoi et le temps de réponse.",
+  "Les résultats s'ajoutent à une courbe, où une panne ou un ralentissement se voit tout de suite.",
+]
+fonctionnement_en = [
+  "It downloads then uploads data with a nearby test server, and notes three things: download speed, upload speed and response time.",
+  "The results are added to a curve, where an outage or a slowdown shows straight away.",
+]
+chez_moi = [
+  "Un test toutes les six heures : assez pour suivre la connexion sans l'occuper.",
+  "Le dernier résultat s'affiche aussi sur ma page d'accueil, Tableau.",
+  "Lors du relevé du 24 décembre 2026 : environ 947 Mbit/s en réception et 802 Mbit/s en envoi.",
+]
+chez_moi_en = [
+  "One test every six hours: enough to follow the connection without keeping it busy.",
+  "The latest result also shows on my home page, Tableau.",
+  "On the 24 December 2026 reading: about 947 Mbit/s down and 802 Mbit/s up.",
+]
+projet = "https://docs.speedtest-tracker.dev/"
+
+[[trajet]]
+nom = "Speedtest Tracker"
+nom_en = "Speedtest Tracker"
+detail = "toutes les six heures"
+detail_en = "every six hours"
+ici = true
+
+[[trajet]]
+nom = "Serveur de mesure"
+nom_en = "Test server"
+detail = "sur Internet"
+detail_en = "on the Internet"
+
+[[trajet]]
+nom = "Une courbe"
+nom_en = "A curve"
+detail = "l'historique"
+detail_en = "the history"
+
+[[capture]]
+fichier = "speedtest-tracker-1.webp"
+alt = "Tableau de bord avec les vitesses de réception et d'envoi, le temps de réponse et une courbe sur 24 heures."
+alt_en = "Dashboard with download and upload speeds, response time and a 24-hour curve."
+legende = "Le dernier résultat et la courbe des dernières 24 heures."
+legende_en = "The latest result and the curve for the last 24 hours."

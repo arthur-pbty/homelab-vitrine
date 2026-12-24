@@ -27,12 +27,19 @@ fn motifs_interdits() {
 
 #[test]
 fn contenu_sans_fuite() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content");
-    for f in std::fs::read_dir(dir).unwrap() {
-        let p = f.unwrap().path();
-        let t = std::fs::read_to_string(&p).unwrap_or_default();
-        assert_eq!(suspect(&t), None, "{}", p.display());
+    let racine = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("content");
+    let mut lus = 0;
+    for dir in [racine.join("pages"), racine] {
+        for f in std::fs::read_dir(dir).unwrap() {
+            let p = f.unwrap().path();
+            if p.is_file() {
+                let t = std::fs::read_to_string(&p).unwrap();
+                assert_eq!(suspect(&t), None, "{}", p.display());
+                lus += 1;
+            }
+        }
     }
+    assert!(lus >= 31, "{lus} fichiers lus");
 }
 
 #[test]
@@ -54,4 +61,32 @@ fn tout_est_traduit_en_anglais() {
     for x in &c.chiffres {
         assert!(x.libelle_en.is_some() && x.detail_en.is_some(), "chiffre {} sans traduction", x.libelle);
     }
+}
+
+/// Pages des services : traductions complètes, schéma, images présentes et décrites, aucun fichier oublié.
+#[test]
+fn pages_des_services_completes() {
+    let c = contenu().unwrap();
+    let racine = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut images = std::collections::BTreeSet::new();
+    for (slug, p) in &c.pages {
+        for (fr, en) in [(&p.utilite, &p.utilite_en), (&p.fonctionnement, &p.fonctionnement_en), (&p.chez_moi, &p.chez_moi_en)] {
+            assert!(!fr.is_empty() && fr.len() == en.len(), "{slug} : textes français et anglais");
+            assert!(fr.iter().chain(en).all(|t| !t.trim().is_empty()), "{slug} : texte vide");
+        }
+        assert!((3..=4).contains(&p.trajet.len()), "{slug} : schéma");
+        assert_eq!(p.trajet.iter().filter(|e| e.ici).count(), 1, "{slug} : une seule boîte mise en avant");
+        assert!(!p.capture.is_empty() || !p.terminal.is_empty(), "{slug} : au moins une image");
+        for x in &p.capture {
+            assert!(x.alt.len() > 20 && x.alt_en.len() > 20, "{} : description", x.fichier);
+            let dimensions = homelab::assets::dimensions_webp(&format!("captures/{}", x.fichier));
+            assert!(dimensions.is_some_and(|(l, h)| l >= 600 && h >= 300), "{} : absente ou illisible", x.fichier);
+            images.insert(x.fichier.clone());
+        }
+    }
+    let presentes: std::collections::BTreeSet<_> =
+        std::fs::read_dir(racine.join("assets/captures")).unwrap().map(|f| f.unwrap().file_name().into_string().unwrap()).collect();
+    assert_eq!(images, presentes, "captures déclarées et fichiers présents");
+    let pages = std::fs::read_dir(racine.join("content/pages")).unwrap().count();
+    assert_eq!(pages, c.services.len(), "une page par service");
 }

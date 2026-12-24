@@ -3,6 +3,7 @@
 mod legal;
 mod mes_sites;
 mod schema;
+mod service;
 
 use crate::contenu::{Categorie, Contenu, Service};
 use crate::{Etat, Langue};
@@ -11,6 +12,7 @@ use maud::{html, Markup, PreEscaped, DOCTYPE};
 pub const SITE: &str = "https://homelab.arthurp.fr";
 
 pub use legal::{confidentialite, mentions_legales, page_confidentialite, page_mentions_legales};
+pub use service::page_service;
 
 /// « 3 jours », « 5 heures », « moins d'une heure » (nombre et unité restent sur la même ligne).
 pub fn duree(s: u64) -> String {
@@ -113,12 +115,16 @@ fn jsonld(titre: &str, description: &str, l: Langue) -> Markup {
 const INTROUVABLE: &str = "";
 
 /// Les adresses d'une page dans les deux langues : (français, anglais).
-pub fn alternes(chemin: &str) -> (&'static str, &'static str) {
-    match chemin {
+pub fn alternes(chemin: &str) -> (String, String) {
+    if let Some(slug) = chemin.strip_prefix("/en/services/").or_else(|| chemin.strip_prefix("/services/")) {
+        return (format!("/services/{slug}"), format!("/en/services/{slug}"));
+    }
+    let (fr, en) = match chemin {
         "/" | "/en/" | INTROUVABLE => ("/", "/en/"),
         "/mentions-legales" | "/en/legal-notice" => ("/mentions-legales", "/en/legal-notice"),
         _ => ("/confidentialite", "/en/privacy"),
-    }
+    };
+    (fr.into(), en.into())
 }
 
 fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Markup) -> String {
@@ -137,9 +143,9 @@ fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Marku
                     meta name="robots" content="noindex";
                 } @else {
                     link rel="canonical" href={ (SITE) (chemin) };
-                    link rel="alternate" hreflang="fr" href={ (SITE) (fr) };
-                    link rel="alternate" hreflang="en" href={ (SITE) (en) };
-                    link rel="alternate" hreflang="x-default" href={ (SITE) (fr) };
+                    link rel="alternate" hreflang="fr" href={ (SITE) (&fr) };
+                    link rel="alternate" hreflang="en" href={ (SITE) (&en) };
+                    link rel="alternate" hreflang="x-default" href={ (SITE) (&fr) };
                 }
                 meta property="og:title" content=(titre);
                 meta property="og:description" content=(description);
@@ -172,8 +178,8 @@ fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Marku
                     }
                     div.topbar-actions {
                         @match l {
-                            Langue::Fr => a.lang-switch href=(en) hreflang="en" lang="en" title="Read this page in English" { "EN" },
-                            Langue::En => a.lang-switch href=(fr) hreflang="fr" lang="fr" title="Lire cette page en français" { "FR" },
+                            Langue::Fr => a.lang-switch href=(&en) hreflang="en" lang="en" title="Read this page in English" { "EN" },
+                            Langue::En => a.lang-switch href=(&fr) hreflang="fr" lang="fr" title="Lire cette page en français" { "FR" },
                         }
                         (mes_sites::bouton(l))
                     }
@@ -186,8 +192,8 @@ fn gabarit(l: Langue, titre: &str, description: &str, chemin: &str, corps: Marku
                     span.liens-legaux { a href=(l.t("/mentions-legales", "/en/legal-notice")) { (l.t("Mentions légales", "Legal notice")) } " · " a href=(l.t("/confidentialite", "/en/privacy")) { (l.t("Confidentialité", "Privacy")) } }
                 }
                 @match l {
-                    Langue::Fr => aside.lang-hint data-lang-hint="en" hidden lang="en" { p { "This page is also available in English." } a href=(en) hreflang="en" { "Read in English" } button type="button" aria-label="Close" { "×" } },
-                    Langue::En => aside.lang-hint data-lang-hint="fr" hidden lang="fr" { p { "Cette page existe aussi en français." } a href=(fr) hreflang="fr" { "Lire en français" } button type="button" aria-label="Fermer" { "×" } },
+                    Langue::Fr => aside.lang-hint data-lang-hint="en" hidden lang="en" { p { "This page is also available in English." } a href=(&en) hreflang="en" { "Read in English" } button type="button" aria-label="Close" { "×" } },
+                    Langue::En => aside.lang-hint data-lang-hint="fr" hidden lang="fr" { p { "Cette page existe aussi en français." } a href=(&fr) hreflang="fr" { "Lire en français" } button type="button" aria-label="Fermer" { "×" } },
                 }
                 script src=(crate::assets::url("js/direct.js")) {}
             }
@@ -329,8 +335,9 @@ pub fn page_accueil(c: &Contenu, e: &Etat, l: Langue) -> String {
                     div.services {
                         @for s in liste {
                             article.service {
-                                div.service-tete { h4 { (s.nom) } (pastille(s, e, l)) }
+                                div.service-tete { h4 { a href=(service::adresse(s, l)) { (s.nom) } } (pastille(s, e, l)) }
                                 p { (l.champ(&s.usage, &s.usage_en)) }
+                                span.voir aria-hidden="true" { (l.t("Voir la page →", "See the page →")) }
                             }
                         }
                     }

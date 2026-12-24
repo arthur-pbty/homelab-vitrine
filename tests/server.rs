@@ -69,8 +69,8 @@ async fn pages_anglaises() {
 #[tokio::test]
 async fn sitemap_bilingue() {
     let corps = texte(get("/sitemap.xml").await).await;
-    assert_eq!(corps.matches("<loc>").count(), 6);
-    for c in ["/en/", "/en/legal-notice", "/en/privacy", "/mentions-legales"] {
+    assert_eq!(corps.matches("<loc>").count(), 6 + 2 * 26);
+    for c in ["/en/", "/en/legal-notice", "/en/privacy", "/mentions-legales", "/services/immich", "/en/services/pi-hole"] {
         assert!(corps.contains(&format!("<loc>https://homelab.arthurp.fr{c}</loc>")), "{c}");
     }
     assert!(corps.contains(r#"hreflang="x-default""#));
@@ -93,4 +93,16 @@ async fn page_introuvable_habillee() {
 async fn lien_evitement() {
     assert!(texte(get("/").await).await.contains(r##"<a class="skip-link" href="#contenu">Aller au contenu principal</a>"##));
     assert!(texte(get("/en/").await).await.contains(r##"<a class="skip-link" href="#contenu">Skip to main content</a>"##));
+}
+
+#[tokio::test]
+async fn pages_des_services() {
+    for (chemin, langue) in [("/services/immich", "lang=\"fr\""), ("/en/services/immich", "lang=\"en\"")] {
+        let r = get(chemin).await;
+        assert_eq!(r.status(), 200, "{chemin}");
+        assert!(texte(r).await.contains(langue), "{chemin}");
+    }
+    for chemin in ["/services/inconnu", "/en/services/inconnu", "/services/", "/services/..%2Fservices.toml"] {
+        assert_eq!(get(chemin).await.status(), 404, "{chemin}");
+    }
 }

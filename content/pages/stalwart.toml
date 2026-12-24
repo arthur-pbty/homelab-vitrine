@@ -1,0 +1,53 @@
+utilite = [
+  "Stalwart est mon serveur de courrier. Les messages envoyés à une adresse en arthurp.fr arrivent chez moi, pas chez une entreprise.",
+  "C'est l'un des services les plus délicats à héberger soi-même : le reste du monde se méfie des petits serveurs inconnus, à cause du spam.",
+]
+utilite_en = [
+  "Stalwart is my mail server. Messages sent to an arthurp.fr address arrive at my home, not at a company.",
+  "It is one of the trickiest services to host yourself: the rest of the world is wary of small unknown servers, because of spam.",
+]
+fonctionnement = [
+  "Le courrier entrant arrive directement chez moi. Stalwart le trie, écarte le spam et le garde jusqu'à ce que mes applications viennent le lire.",
+  "Le courrier sortant passe par un relais spécialisé, déjà connu des grandes messageries. Des signatures (SPF, DKIM et DMARC) prouvent que le message vient bien de moi.",
+]
+fonctionnement_en = [
+  "Incoming mail comes straight to me. Stalwart sorts it, sets spam aside and keeps it until my apps come to read it.",
+  "Outgoing mail goes through a specialised relay, already known to the big mail providers. Signatures (SPF, DKIM and DMARC) prove that the message really comes from me.",
+]
+chez_moi = [
+  "En service depuis le 17 décembre 2026.",
+  "Mes applications s'y connectent depuis la maison ou par le VPN.",
+  "Il démarre toujours avec le serveur : le courrier n'attend pas.",
+]
+chez_moi_en = [
+  "In service since 17 December 2026.",
+  "My apps connect to it from home or through the VPN.",
+  "It always starts with the server: mail does not wait.",
+]
+projet = "https://stalw.art/"
+
+[[trajet]]
+nom = "Un expéditeur"
+nom_en = "A sender"
+detail = "envoie un message"
+detail_en = "sends a message"
+
+[[trajet]]
+nom = "Stalwart"
+nom_en = "Stalwart"
+detail = "trie et garde"
+detail_en = "sorts and keeps"
+ici = true
+
+[[trajet]]
+nom = "Mes appareils"
+nom_en = "My devices"
+detail = "téléphone, ordinateur"
+detail_en = "phone, computer"
+
+[[capture]]
+fichier = "stalwart-1.webp"
+alt = "Page de connexion de Stalwart, avec un seul champ pour le nom du compte."
+alt_en = "Stalwart sign-in page, with a single box for the account name."
+legende = "La page de connexion de l'administration."
+legende_en = "The administration sign-in page."

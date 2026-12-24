@@ -1,0 +1,66 @@
+utilite = [
+  "Les ordinateurs ne connaissent pas les noms comme « wikipedia.org », seulement des adresses chiffrées. Il faut donc un annuaire pour passer de l'un à l'autre : c'est le DNS.",
+  "D'habitude, c'est le fournisseur d'accès ou une grande entreprise qui répond, et qui peut donc voir tous les sites demandés. Unbound cherche lui-même la réponse à la source.",
+]
+utilite_en = [
+  "Computers do not know names such as “wikipedia.org”, only numeric addresses. So a directory is needed to go from one to the other: that is DNS.",
+  "Usually the access provider or a large company answers, and can therefore see every site requested. Unbound looks for the answer at the source itself.",
+]
+fonctionnement = [
+  "Il demande d'abord aux serveurs racine où trouver « .org », puis à « .org » où trouver « wikipedia.org », et obtient enfin l'adresse. Chacun ne voit qu'un bout de la question.",
+  "Il garde ensuite la réponse en mémoire : la fois suivante, elle est immédiate. Il renouvelle même d'avance les plus demandées.",
+]
+fonctionnement_en = [
+  "It first asks the root servers where to find “.org”, then asks “.org” where to find “wikipedia.org”, and finally gets the address. Each one only sees part of the question.",
+  "It then keeps the answer in memory: next time, it is immediate. It even renews the most requested ones ahead of time.",
+]
+chez_moi = [
+  "Seul Pi-hole lui parle : il filtre d'abord, Unbound cherche ensuite.",
+  "Il est tout petit : 256 Mo de mémoire lui suffisent largement.",
+  "Il n'a pas de page web. On le règle avec un fichier texte.",
+]
+chez_moi_en = [
+  "Only Pi-hole talks to it: it filters first, then Unbound searches.",
+  "It is tiny: 256 MB of memory is more than enough.",
+  "It has no web page. It is set up with a text file.",
+]
+projet = "https://nlnetlabs.nl/projects/unbound/about/"
+
+[[trajet]]
+nom = "Mes appareils"
+nom_en = "My devices"
+detail = "téléphone, ordinateur"
+detail_en = "phone, computer"
+
+[[trajet]]
+nom = "Pi-hole"
+nom_en = "Pi-hole"
+detail = "filtre"
+detail_en = "filters"
+
+[[trajet]]
+nom = "Unbound"
+nom_en = "Unbound"
+detail = "cherche"
+detail_en = "searches"
+ici = true
+
+[[trajet]]
+nom = "Serveurs racine"
+nom_en = "Root servers"
+detail = "puis .org, .fr…"
+detail_en = "then .org, .fr…"
+
+[[terminal]]
+texte = '''
+$ dig +trace wikipedia.org
+.               NS   b.root-servers.net.
+;; Received 427 bytes from b.root-servers.net in 51 ms
+org.            NS   v0n2.pir-ns.org.
+;; Received 238 bytes from v0n2.pir-ns.org in 304 ms
+wikipedia.org.  NS   ns2.wikimedia.org.
+wikipedia.org.  A    ...
+;; Received 78 bytes from ns2.wikimedia.org in 51 ms
+'''
+legende = "Le même chemin, étape par étape, fait à la main : la racine, puis « .org », puis Wikipédia. Extrait raccourci."
+legende_en = "The same path, step by step, done by hand: the root, then “.org”, then Wikipedia. Shortened extract."

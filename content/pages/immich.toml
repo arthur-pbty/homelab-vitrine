@@ -1,0 +1,53 @@
+utilite = [
+  "Immich remplace Google Photos : les photos et vidéos du téléphone sont sauvegardées automatiquement, et je les retrouve partout.",
+  "La différence, c'est l'endroit : elles sont sur mes disques, à la maison, sans abonnement ni limite fixée par quelqu'un d'autre.",
+]
+utilite_en = [
+  "Immich replaces Google Photos: the phone's photos and videos are backed up automatically, and I find them everywhere.",
+  "The difference is where: they are on my own disks, at home, with no subscription and no limit set by someone else.",
+]
+fonctionnement = [
+  "L'application envoie chaque nouvelle photo au serveur. Celui-ci range le fichier original sur le NAS, prépare une petite version pour l'affichage et lit la date et le lieu.",
+  "Il analyse aussi le contenu, sur place : je peux chercher « bateau » ou retrouver toutes les photos d'une personne, sans qu'aucune image ne sorte de chez moi.",
+]
+fonctionnement_en = [
+  "The app sends each new photo to the server. The server stores the original file on the NAS, prepares a small version for display and reads the date and place.",
+  "It also analyses the content, on site: I can search for “boat” or find every photo of one person, without any image leaving my home.",
+]
+chez_moi = [
+  "La puce graphique du processeur Intel accélère la reconnaissance des images.",
+  "Les fichiers originaux sont sur le NAS, séparés du programme.",
+  "L'interface reprend les couleurs de mon portfolio.",
+]
+chez_moi_en = [
+  "The Intel processor's graphics chip speeds up image recognition.",
+  "The original files are on the NAS, separate from the program.",
+  "The interface uses my portfolio's colours.",
+]
+projet = "https://immich.app/"
+
+[[trajet]]
+nom = "Mon téléphone"
+nom_en = "My phone"
+detail = "envoie les photos"
+detail_en = "sends the photos"
+
+[[trajet]]
+nom = "Immich"
+nom_en = "Immich"
+detail = "range et reconnaît"
+detail_en = "sorts and recognises"
+ici = true
+
+[[trajet]]
+nom = "NAS"
+nom_en = "NAS"
+detail = "garde les originaux"
+detail_en = "keeps the originals"
+
+[[capture]]
+fichier = "immich-1.webp"
+alt = "Interface d'Immich : un menu à gauche et une grille de rectangles de couleur à la place des photos."
+alt_en = "Immich interface: a menu on the left and a grid of coloured rectangles in place of the photos."
+legende = "Ma photothèque. Chaque photo a été remplacée par un rectangle de couleur."
+legende_en = "My photo library. Every photo has been replaced by a coloured rectangle."

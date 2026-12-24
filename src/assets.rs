@@ -53,6 +53,16 @@ pub fn url(path: &str) -> String {
     }
 }
 
+/// Largeur et hauteur d'une image WebP avec perte, lues dans son en-tête (évite que la page saute au chargement).
+pub fn dimensions_webp(path: &str) -> Option<(u16, u16)> {
+    let b = ASSETS.get_file(path)?.contents();
+    if b.get(0..4)? != b"RIFF" || b.get(8..16)? != b"WEBPVP8 " {
+        return None;
+    }
+    let cote = |i: usize| Some(u16::from_le_bytes([*b.get(i)?, *b.get(i + 1)?]) & 0x3fff);
+    Some((cote(26)?, cote(28)?))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

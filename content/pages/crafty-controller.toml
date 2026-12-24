@@ -1,0 +1,58 @@
+utilite = [
+  "Crafty Controller sert à créer et gérer des serveurs Minecraft depuis une page web, sans taper de commandes.",
+  "Avec son propre serveur, on choisit la version, les règles et qui a le droit d'entrer, et le monde reste chez soi.",
+]
+utilite_en = [
+  "Crafty Controller creates and manages Minecraft servers from a web page, without typing commands.",
+  "With your own server, you choose the version, the rules and who may come in, and the world stays at home.",
+]
+fonctionnement = [
+  "On choisit un type de serveur et une version, Crafty télécharge ce qu'il faut et le démarre. La page montre ensuite les joueurs, la mémoire utilisée et la console du jeu.",
+  "Il peut aussi faire des copies du monde à heure fixe, pour revenir en arrière après une bêtise.",
+]
+fonctionnement_en = [
+  "You choose a server type and a version, Crafty downloads what is needed and starts it. The page then shows the players, the memory used and the game console.",
+  "It can also copy the world at set times, to go back after a mishap.",
+]
+chez_moi = [
+  "Pour le moment, aucun serveur de jeu n'est créé : l'outil est prêt, il attend la prochaine partie.",
+  "Pour jouer depuis l'extérieur, on passe par le VPN : rien n'est ouvert sur Internet.",
+]
+chez_moi_en = [
+  "For now, no game server has been created: the tool is ready, waiting for the next game.",
+  "To play from outside, you go through the VPN: nothing is open to the Internet.",
+]
+projet = "https://craftycontrol.com/"
+
+[[trajet]]
+nom = "Une page web"
+nom_en = "A web page"
+detail = "je clique"
+detail_en = "I click"
+
+[[trajet]]
+nom = "Crafty Controller"
+nom_en = "Crafty Controller"
+detail = "installe et surveille"
+detail_en = "installs and watches"
+ici = true
+
+[[trajet]]
+nom = "Serveur Minecraft"
+nom_en = "Minecraft server"
+detail = "le monde du jeu"
+detail_en = "the game world"
+
+[[capture]]
+fichier = "crafty-controller-1.webp"
+alt = "Tableau de bord de Crafty : aucun serveur ni joueur pour l'instant."
+alt_en = "Crafty dashboard: no server or player for now."
+legende = "Le tableau de bord, vide entre deux parties."
+legende_en = "The dashboard, empty between two games."
+
+[[capture]]
+fichier = "crafty-controller-2.webp"
+alt = "Formulaire de création d'un serveur Minecraft."
+alt_en = "Form to create a Minecraft server."
+legende = "La création d'un serveur : un type, un nom, une version."
+legende_en = "Creating a server: a type, a name, a version."

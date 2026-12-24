@@ -1,0 +1,55 @@
+utilite = [
+  "Un disque finit toujours par lâcher, et une mauvaise commande peut tout effacer. Proxmox Backup Server garde de quoi tout remettre en place.",
+  "Il ne sauvegarde pas seulement les fichiers, mais les machines entières : système, réglages et données. On peut donc en refaire une complète.",
+]
+utilite_en = [
+  "A disk always fails in the end, and one wrong command can erase everything. Proxmox Backup Server keeps what is needed to put it all back.",
+  "It does not only back up files, but whole machines: system, settings and data. A complete one can therefore be rebuilt.",
+]
+fonctionnement = [
+  "Chaque machine est découpée en petits morceaux. Un morceau déjà connu n'est pas copié une seconde fois : une sauvegarde de plus ne prend que la place de ce qui a changé.",
+  "Chaque morceau a une empreinte. En la recalculant plus tard, on vérifie que la sauvegarde ne s'est pas abîmée.",
+]
+fonctionnement_en = [
+  "Each machine is cut into small pieces. A piece already known is not copied a second time: one more backup only takes up the space of what changed.",
+  "Each piece has a fingerprint. By computing it again later, you check that the backup has not been damaged.",
+]
+chez_moi = [
+  "Tous les jours à 3 h, vers un autre appareil que le serveur : le NAS.",
+  "Je garde sept jours, quatre semaines et six mois.",
+  "Les sauvegardes sont vérifiées chaque dimanche.",
+  "Le serveur peut créer et relire des sauvegardes, mais pas les supprimer : un intrus ne pourrait pas les effacer depuis là.",
+]
+chez_moi_en = [
+  "Every day at 3 am, to a device other than the server: the NAS.",
+  "I keep seven days, four weeks and six months.",
+  "Backups are checked every Sunday.",
+  "The server can create and read backups, but not delete them: an intruder could not erase them from there.",
+]
+projet = "https://www.proxmox.com/en/products/proxmox-backup-server/overview"
+
+[[trajet]]
+nom = "Les machines"
+nom_en = "The machines"
+detail = "chaque nuit"
+detail_en = "every night"
+
+[[trajet]]
+nom = "Proxmox Backup Server"
+nom_en = "Proxmox Backup Server"
+detail = "découpe et vérifie"
+detail_en = "cuts up and checks"
+ici = true
+
+[[trajet]]
+nom = "NAS"
+nom_en = "NAS"
+detail = "garde les copies"
+detail_en = "keeps the copies"
+
+[[capture]]
+fichier = "proxmox-backup-server-1.webp"
+alt = "Fenêtre de connexion de Proxmox Backup Server."
+alt_en = "Proxmox Backup Server sign-in window."
+legende = "La fenêtre de connexion. La suite montre la liste complète de mes machines : elle reste privée."
+legende_en = "The sign-in window. What follows shows the full list of my machines: it stays private."

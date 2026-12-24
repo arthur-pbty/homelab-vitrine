@@ -1,0 +1,59 @@
+utilite = [
+  "Un assistant comme Claude sait écrire et raisonner, mais il ne voit pas mes services. MCP est la prise qui les relie : grâce à elle, je peux lui demander « est-ce que les sauvegardes sont passées ? » et il va vérifier.",
+  "Cela m'évite d'ouvrir dix pages pour une question simple.",
+]
+utilite_en = [
+  "An assistant such as Claude can write and reason, but it cannot see my services. MCP is the socket that connects them: with it, I can ask “did the backups run?” and it goes and checks.",
+  "It saves me from opening ten pages for a simple question.",
+]
+fonctionnement = [
+  "Pour chaque service, un petit programme présente une liste d'actions précises : lire l'état, chercher un album, ajouter un événement. L'assistant choisit une action, le programme l'exécute et renvoie le résultat.",
+  "L'assistant ne reçoit jamais les clés : elles restent sur ce serveur, qui parle aux services à sa place.",
+]
+fonctionnement_en = [
+  "For each service, a small program offers a list of precise actions: read the status, search for an album, add an event. The assistant picks an action, the program runs it and returns the result.",
+  "The assistant never receives the keys: they stay on this server, which talks to the services on its behalf.",
+]
+chez_moi = [
+  "Vingt programmes, un par service ou presque, dont la plupart écrits par moi.",
+  "Ils démarrent à la demande et s'arrêtent après dix minutes sans travail, pour ne pas occuper de mémoire.",
+  "Le coffre de mots de passe en est volontairement exclu.",
+  "Avant de modifier un réglage sensible, une copie est gardée et la nouvelle version est vérifiée.",
+]
+chez_moi_en = [
+  "Twenty programs, roughly one per service, most of them written by me.",
+  "They start on demand and stop after ten minutes without work, so as not to use memory.",
+  "The password vault is deliberately left out.",
+  "Before a sensitive setting is changed, a copy is kept and the new version is checked.",
+]
+projet = "https://modelcontextprotocol.io/"
+
+[[trajet]]
+nom = "Claude"
+nom_en = "Claude"
+detail = "pose la question"
+detail_en = "asks the question"
+
+[[trajet]]
+nom = "MCP"
+nom_en = "MCP"
+detail = "garde les clés"
+detail_en = "keeps the keys"
+ici = true
+
+[[trajet]]
+nom = "Un service"
+nom_en = "A service"
+detail = "donne la réponse"
+detail_en = "gives the answer"
+
+[[terminal]]
+texte = '''
+$ cut -f1 servers.conf | sort | column
+caddy        jellyfin     pihole       unbound
+docker       nas          proxmox      vigie
+forgejo      navidrome    radicale     wireguard
+immich       opnsense     pbs          ...
+'''
+legende = "Une partie des programmes disponibles, un par service. Liste raccourcie."
+legende_en = "Some of the programs available, one per service. Shortened list."

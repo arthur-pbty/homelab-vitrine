@@ -1,0 +1,53 @@
+utilite = [
+  "Forgejo garde le code de tous mes projets, avec chaque modification depuis le premier jour. C'est l'équivalent de GitHub, chez moi.",
+  "Si je casse quelque chose, je peux voir exactement ce qui a changé, quand, et revenir en arrière.",
+]
+utilite_en = [
+  "Forgejo keeps the code of all my projects, with every change since day one. It is the equivalent of GitHub, at home.",
+  "If I break something, I can see exactly what changed, when, and go back.",
+]
+fonctionnement = [
+  "Il s'appuie sur Git, l'outil qui enregistre l'histoire d'un projet étape par étape. Mon ordinateur a une copie complète et envoie chaque étape à la forge.",
+  "Forgejo ajoute par-dessus une page web pour lire le code, suivre les idées et les problèmes, et discuter des changements.",
+]
+fonctionnement_en = [
+  "It relies on Git, the tool that records a project's history step by step. My computer has a full copy and sends each step to the forge.",
+  "On top of that, Forgejo adds a web page to read the code, track ideas and problems, and discuss changes.",
+]
+chez_moi = [
+  "Mes 75 dépôts sont passés de GitHub à ici le 20 décembre 2026.",
+  "Les projets publics sont recopiés automatiquement sur GitHub, où tout le monde peut les lire.",
+  "Le reste est privé : sans compte, on ne voit rien.",
+]
+chez_moi_en = [
+  "My 75 repositories moved here from GitHub on 20 December 2026.",
+  "Public projects are automatically copied to GitHub, where everyone can read them.",
+  "The rest is private: without an account, nothing is visible.",
+]
+projet = "https://forgejo.org/"
+
+[[trajet]]
+nom = "Mon ordinateur"
+nom_en = "My computer"
+detail = "j'écris du code"
+detail_en = "I write code"
+
+[[trajet]]
+nom = "Forgejo"
+nom_en = "Forgejo"
+detail = "garde l'histoire"
+detail_en = "keeps the history"
+ici = true
+
+[[trajet]]
+nom = "GitHub"
+nom_en = "GitHub"
+detail = "copie des projets publics"
+detail_en = "copy of public projects"
+
+[[capture]]
+fichier = "forgejo-1.webp"
+alt = "Le dépôt de ce site dans Forgejo : la liste des dossiers et le dernier changement de chacun."
+alt_en = "This site's repository in Forgejo: the list of folders and the latest change to each."
+legende = "Le code de ce site, vu dans la forge."
+legende_en = "This site's code, seen in the forge."

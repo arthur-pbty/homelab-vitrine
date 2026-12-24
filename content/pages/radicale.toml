@@ -1,0 +1,51 @@
+utilite = [
+  "Radicale garde mes contacts, mes calendriers et mes rappels, et les synchronise entre mes appareils. C'est ce que font iCloud ou Google, mais chez moi.",
+  "J'ajoute un rendez-vous sur le téléphone, il apparaît sur l'ordinateur.",
+]
+utilite_en = [
+  "Radicale keeps my contacts, calendars and reminders, and synchronises them between my devices. It is what iCloud or Google do, but at home.",
+  "I add an appointment on the phone, it appears on the computer.",
+]
+fonctionnement = [
+  "Il utilise deux langages standards, CalDAV pour les calendriers et CardDAV pour les contacts, que les téléphones connaissent déjà : aucune application à installer.",
+  "Chaque rendez-vous et chaque contact est un simple fichier texte. C'est facile à sauvegarder et lisible dans vingt ans.",
+]
+fonctionnement_en = [
+  "It uses two standard languages, CalDAV for calendars and CardDAV for contacts, which phones already know: no app to install.",
+  "Each appointment and each contact is a simple text file. It is easy to back up and will still be readable in twenty years.",
+]
+chez_moi = [
+  "Des collections séparées : contacts, calendrier, rappels, et d'autres pour le sport.",
+  "Un petit programme à moi remplit tout seul le calendrier de mes compétitions de voile.",
+]
+chez_moi_en = [
+  "Separate collections: contacts, calendar, reminders, and others for sport.",
+  "A small program of mine fills in the calendar of my sailing competitions by itself.",
+]
+projet = "https://radicale.org/"
+
+[[trajet]]
+nom = "Mes appareils"
+nom_en = "My devices"
+detail = "téléphone, ordinateur"
+detail_en = "phone, computer"
+
+[[trajet]]
+nom = "Radicale"
+nom_en = "Radicale"
+detail = "met tout d'accord"
+detail_en = "keeps all in step"
+ici = true
+
+[[trajet]]
+nom = "Des fichiers texte"
+nom_en = "Text files"
+detail = "un par rendez-vous"
+detail_en = "one per appointment"
+
+[[capture]]
+fichier = "radicale-1.webp"
+alt = "Trois collections dans Radicale : Calendrier, Contacts et Rappels."
+alt_en = "Three collections in Radicale: Calendrier (calendar), Contacts and Rappels (reminders)."
+legende = "Copie de démonstration avec des données d'exemple."
+legende_en = "Demonstration copy with sample data."

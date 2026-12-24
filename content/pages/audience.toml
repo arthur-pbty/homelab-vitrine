@@ -1,0 +1,52 @@
+utilite = [
+  "Audience me dit si mes sites sont lus : combien de visiteurs, quelles pages, depuis quel pays et par quel lien ils sont arrivés.",
+  "Beaucoup de sites utilisent pour cela Google Analytics, qui suit les visiteurs d'un site à l'autre. Ici, non.",
+]
+utilite_en = [
+  "Audience tells me whether my sites are read: how many visitors, which pages, from which country and through which link they came.",
+  "Many sites use Google Analytics for this, which follows visitors from one site to the next. Not here.",
+]
+fonctionnement = [
+  "Chaque page envoie un tout petit signal à mon serveur : « cette page a été ouverte ». Le programme ajoute un au compteur.",
+  "Aucun cookie n'est déposé et aucune adresse n'est enregistrée. Je vois des nombres, pas des personnes.",
+]
+fonctionnement_en = [
+  "Each page sends a tiny signal to my server: “this page was opened”. The program adds one to the counter.",
+  "No cookie is set and no address is recorded. I see numbers, not people.",
+]
+chez_moi = [
+  "Je l'ai écrit en Rust ; il a remplacé Umami le 22 décembre 2026.",
+  "Il utilise environ 15 Mo de mémoire pour tous mes sites.",
+  "Le tableau de bord est privé.",
+]
+chez_moi_en = [
+  "I wrote it in Rust; it replaced Umami on 22 December 2026.",
+  "It uses about 15 MB of memory for all my sites.",
+  "The dashboard is private.",
+]
+
+[[trajet]]
+nom = "Un visiteur"
+nom_en = "A visitor"
+detail = "ouvre une page"
+detail_en = "opens a page"
+
+[[trajet]]
+nom = "Audience"
+nom_en = "Audience"
+detail = "ajoute un"
+detail_en = "adds one"
+ici = true
+
+[[trajet]]
+nom = "Des nombres"
+nom_en = "Numbers"
+detail = "jamais des personnes"
+detail_en = "never people"
+
+[[capture]]
+fichier = "audience-1.webp"
+alt = "Tableau de bord d'Audience : 56 visiteurs sur la semaine, un graphique par jour et une ligne par site."
+alt_en = "Audience dashboard: 56 visitors over the week, a chart by day and one line per site."
+legende = "Une semaine de visites sur l'ensemble de mes sites."
+legende_en = "One week of visits across all my sites."

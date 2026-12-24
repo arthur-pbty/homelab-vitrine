@@ -1,0 +1,60 @@
+utilite = [
+  "SearXNG est un moteur de recherche qui n'a pas de profil sur moi. Il interroge les autres à ma place et me rend une seule liste de résultats.",
+  "Pas de publicité, pas d'historique vendu, pas de résultats arrangés selon ce que j'ai cherché hier.",
+]
+utilite_en = [
+  "SearXNG is a search engine that holds no profile of me. It asks the others on my behalf and gives me a single list of results.",
+  "No ads, no history sold, no results arranged around what I searched yesterday.",
+]
+fonctionnement = [
+  "Il envoie ma question à plusieurs moteurs en même temps, sans mes cookies ni mon compte. Il réunit ensuite les réponses et retire les doublons.",
+  "Les moteurs voient une question venant de mon serveur, sans savoir quel appareil ni quelle personne l'a posée.",
+]
+fonctionnement_en = [
+  "It sends my question to several engines at once, without my cookies or account. It then merges the answers and removes duplicates.",
+  "The engines see a question coming from my server, without knowing which device or person asked it.",
+]
+chez_moi = [
+  "C'est le moteur par défaut de mon navigateur.",
+  "Il est réglé en français, avec un affichage clair.",
+  "Il est réservé à la maison et au VPN.",
+]
+chez_moi_en = [
+  "It is my browser's default engine.",
+  "It is set to French, with a light display.",
+  "It is reserved for home and the VPN.",
+]
+projet = "https://docs.searxng.org/"
+
+[[trajet]]
+nom = "Ma question"
+nom_en = "My question"
+detail = "une seule fois"
+detail_en = "asked once"
+
+[[trajet]]
+nom = "SearXNG"
+nom_en = "SearXNG"
+detail = "la rend anonyme"
+detail_en = "makes it anonymous"
+ici = true
+
+[[trajet]]
+nom = "Plusieurs moteurs"
+nom_en = "Several engines"
+detail = "répondent"
+detail_en = "answer"
+
+[[capture]]
+fichier = "searxng-1.webp"
+alt = "Page d'accueil de SearXNG : un logo et un champ de recherche."
+alt_en = "SearXNG home page: a logo and a search box."
+legende = "L'accueil : un champ de recherche, et c'est tout."
+legende_en = "The home page: a search box, and that is all."
+
+[[capture]]
+fichier = "searxng-2.webp"
+alt = "Résultats de SearXNG pour « logiciel libre », avec un encadré illustré par le manchot Tux."
+alt_en = "SearXNG results for “logiciel libre” (free software), with a box illustrated by Tux the penguin."
+legende = "Les résultats de plusieurs moteurs réunis en une liste."
+legende_en = "Results from several engines gathered into one list."

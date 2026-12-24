@@ -1,0 +1,53 @@
+utilite = [
+  "Navidrome est mon Spotify personnel : toute ma musique, écoutable partout, sans abonnement ni publicité.",
+  "Un album ne disparaît pas parce qu'un contrat a pris fin : les fichiers sont chez moi.",
+]
+utilite_en = [
+  "Navidrome is my personal Spotify: all my music, playable anywhere, with no subscription and no ads.",
+  "An album does not vanish because a contract ended: the files are at my place.",
+]
+fonctionnement = [
+  "Il lit les informations contenues dans chaque fichier, comme l'artiste, l'album et l'année, et en fait une bibliothèque avec pochettes et recherche.",
+  "Il parle le langage Subsonic, compris par de nombreuses applications de téléphone. Elles peuvent aussi garder des albums pour les écouter sans réseau.",
+]
+fonctionnement_en = [
+  "It reads the information inside each file, such as artist, album and year, and turns it into a library with covers and search.",
+  "It speaks the Subsonic language, understood by many phone apps. They can also keep albums to play without a network.",
+]
+chez_moi = [
+  "Environ 50 000 fichiers, soit 407 Go, rangés sur le NAS.",
+  "Les nouveautés sont repérées chaque nuit, à 5 h.",
+  "Caddy ajoute mes couleurs au passage : le programme lui-même n'est pas modifié.",
+]
+chez_moi_en = [
+  "About 50,000 files, or 407 GB, stored on the NAS.",
+  "New music is picked up every night, at 5 am.",
+  "Caddy adds my colours on the way through: the program itself is not modified.",
+]
+projet = "https://www.navidrome.org/"
+
+[[trajet]]
+nom = "NAS"
+nom_en = "NAS"
+detail = "les fichiers"
+detail_en = "the files"
+
+[[trajet]]
+nom = "Navidrome"
+nom_en = "Navidrome"
+detail = "la bibliothèque"
+detail_en = "the library"
+ici = true
+
+[[trajet]]
+nom = "Mon téléphone"
+nom_en = "My phone"
+detail = "joue la musique"
+detail_en = "plays the music"
+
+[[capture]]
+fichier = "navidrome-1.webp"
+alt = "Grille d'albums dans Navidrome, avec des carrés de couleur à la place des pochettes."
+alt_en = "Album grid in Navidrome, with coloured squares in place of the covers."
+legende = "Les albums récents, aux couleurs de mon portfolio. Pochettes et titres ont été remplacés."
+legende_en = "Recent albums, in my portfolio's colours. Covers and titles have been replaced."

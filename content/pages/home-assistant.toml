@@ -1,0 +1,53 @@
+utilite = [
+  "Home Assistant réunit les objets connectés de la maison dans une seule application, quelle que soit leur marque.",
+  "Sans lui, il faudrait une application par fabricant, et souvent un passage par un serveur à l'autre bout du monde pour allumer une lampe.",
+]
+utilite_en = [
+  "Home Assistant brings the house's connected objects together in a single app, whatever their brand.",
+  "Without it, there would be one app per manufacturer, and often a detour through a server on the other side of the world to switch on a lamp.",
+]
+fonctionnement = [
+  "Une extension par marque sait parler à chaque appareil. Home Assistant les présente tous de la même façon, rangés par pièce.",
+  "On peut ensuite créer des automatismes, du type « quand il fait nuit, allume ceci ». Ils tournent sur mon serveur, à la maison.",
+]
+fonctionnement_en = [
+  "One extension per brand knows how to talk to each device. Home Assistant presents them all in the same way, arranged by room.",
+  "You can then create automations, such as “when it gets dark, switch this on”. They run on my server, at home.",
+]
+chez_moi = [
+  "Il a sa propre machine virtuelle, avec son système dédié.",
+  "L'affichage suit mon thème « Portfolio ».",
+  "De l'extérieur, j'y accède uniquement par le VPN.",
+]
+chez_moi_en = [
+  "It has its own virtual machine, with its dedicated system.",
+  "The display follows my “Portfolio” theme.",
+  "From outside, I only reach it through the VPN.",
+]
+projet = "https://www.home-assistant.io/"
+
+[[trajet]]
+nom = "Mes appareils"
+nom_en = "My devices"
+detail = "téléphone, ordinateur"
+detail_en = "phone, computer"
+
+[[trajet]]
+nom = "Home Assistant"
+nom_en = "Home Assistant"
+detail = "une seule application"
+detail_en = "a single app"
+ici = true
+
+[[trajet]]
+nom = "La maison"
+nom_en = "The house"
+detail = "lampes, capteurs…"
+detail_en = "lamps, sensors…"
+
+[[capture]]
+fichier = "home-assistant-1.webp"
+alt = "Vue d'ensemble de Home Assistant : une carte par pièce et des résumés à droite."
+alt_en = "Home Assistant overview: one card per room and summaries on the right."
+legende = "La vue d'ensemble, pièce par pièce. Les noms des pièces ont été remplacés."
+legende_en = "The overview, room by room. Room names have been replaced."

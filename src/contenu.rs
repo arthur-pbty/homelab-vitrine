@@ -3,6 +3,7 @@
 use anyhow::Context;
 use include_dir::{include_dir, Dir};
 use serde::Deserialize;
+use std::collections::BTreeMap;
 
 static CONTENT: Dir<'static> = include_dir!("$CARGO_MANIFEST_DIR/content");
 
@@ -62,11 +63,66 @@ fn vrai() -> bool {
 pub struct Service {
     pub vmid: u32,
     pub nom: String,
+    /// Nom dans l'adresse de sa page : /services/<slug>, et de son fichier : content/pages/<slug>.toml.
+    pub slug: String,
     pub usage: String,
     pub categorie: Categorie,
     pub kind: Kind,
     #[serde(default)]
     pub usage_en: Option<String>,
+}
+
+/// La page d'un service (`content/pages/<slug>.toml`). Chaque texte existe dans les deux langues.
+#[derive(Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct PageService {
+    pub utilite: Vec<String>,
+    pub utilite_en: Vec<String>,
+    pub fonctionnement: Vec<String>,
+    pub fonctionnement_en: Vec<String>,
+    pub chez_moi: Vec<String>,
+    pub chez_moi_en: Vec<String>,
+    pub trajet: Vec<Etape>,
+    /// Site officiel du projet ; absent pour mes propres programmes, dont le code est privé.
+    #[serde(default)]
+    pub projet: Option<String>,
+    #[serde(default)]
+    pub capture: Vec<Capture>,
+    #[serde(default)]
+    pub terminal: Vec<Terminal>,
+}
+
+/// Une boîte du schéma « comment ça marche ».
+#[derive(Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Etape {
+    pub nom: String,
+    pub nom_en: String,
+    pub detail: String,
+    pub detail_en: String,
+    /// La boîte du service lui-même, mise en couleur.
+    #[serde(default)]
+    pub ici: bool,
+}
+
+#[derive(Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Capture {
+    /// Nom du fichier dans `assets/captures/`.
+    pub fichier: String,
+    pub alt: String,
+    pub alt_en: String,
+    pub legende: String,
+    pub legende_en: String,
+}
+
+/// Extrait de terminal, pour les services sans interface web.
+#[derive(Deserialize, Clone, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Terminal {
+    pub texte: String,
+    pub legende: String,
+    pub legende_en: String,
 }
 
 #[derive(Deserialize, Clone, Debug)]
@@ -115,6 +171,15 @@ pub struct Contenu {
     pub services: Vec<Service>,
     pub sites: Vec<SiteCode>,
     pub coulisses: Vec<Coulisse>,
+    /// Pages des services, par slug.
+    pub pages: BTreeMap<String, PageService>,
+}
+
+impl Contenu {
+    /// Les services dans l'ordre de l'accueil : par catégorie, puis dans l'ordre du fichier.
+    pub fn services_ranges(&self) -> Vec<&Service> {
+        Categorie::TOUTES.iter().flat_map(|c| self.services.iter().filter(move |s| s.categorie == *c)).collect()
+    }
 }
 
 #[derive(Deserialize)]
@@ -143,10 +208,17 @@ fn fichier(nom: &str) -> anyhow::Result<&'static str> {
 }
 
 pub fn contenu() -> anyhow::Result<Contenu> {
+    let services = toml::from_str::<FServices>(fichier("services.toml")?).context("services.toml")?.service;
+    let mut pages = BTreeMap::new();
+    for s in &services {
+        let nom = format!("pages/{}.toml", s.slug);
+        pages.insert(s.slug.clone(), toml::from_str::<PageService>(fichier(&nom)?).with_context(|| nom)?);
+    }
     Ok(Contenu {
         chiffres: toml::from_str::<FChiffres>(fichier("chiffres.toml")?).context("chiffres.toml")?.chiffre,
         machines: toml::from_str::<FMachines>(fichier("machines.toml")?).context("machines.toml")?.machine,
-        services: toml::from_str::<FServices>(fichier("services.toml")?).context("services.toml")?.service,
+        services,
+        pages,
         sites: toml::from_str::<FSites>(fichier("sites.toml")?).context("sites.toml")?.site,
         coulisses: toml::from_str::<FCoulisses>(fichier("coulisses.toml")?).context("coulisses.toml")?.coulisse,
     })

@@ -15,7 +15,7 @@ Le français est à la racine, l'anglais sous `/en/` (`/en/legal-notice`, `/en/p
 
 ## Organisation
 
-- `content/` : le contenu éditable (`chiffres.toml`, `machines.toml`, `services.toml`, `sites.toml`, `coulisses.toml`), en français et en anglais.
+- `content/` : le contenu éditable (`chiffres.toml`, `machines.toml`, `services.toml`, `sites.toml`, `coulisses.toml`), en français et en anglais. `content/pages/<slug>.toml` : la page de chaque service, avec ses images dans `assets/captures/`.
 - `src/` : serveur Axum et gabarits Maud (`pages/`), lecture de Proxmox (jeton en lecture seule) et de Vigie, qui répond au format d'Uptime Kuma (`kuma.rs`), module `langue.rs`.
 - `assets/` : CSS, JavaScript, polices et images de partage, embarqués dans le binaire.
 - `tests/` : contenu, pages, serveur, lecture de Proxmox et de Kuma (avec fixtures).

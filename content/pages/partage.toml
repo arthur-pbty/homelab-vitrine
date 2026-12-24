@@ -1,0 +1,59 @@
+utilite = [
+  "Partage sert à envoyer un gros fichier à quelqu'un : je le dépose, je reçois un lien, je le colle dans un message. La personne n'a rien à installer ni de compte à créer.",
+  "Le fichier passe de chez moi à son destinataire, sans être confié à un service extérieur.",
+]
+utilite_en = [
+  "Partage is for sending someone a large file: I drop it, get a link, paste it into a message. The person has nothing to install and no account to create.",
+  "The file goes from my home to its recipient, without being handed to an outside service.",
+]
+fonctionnement = [
+  "Le lien est copié avant même la fin de l'envoi. Si la connexion coupe, l'envoi reprend où il s'était arrêté.",
+  "Chaque fichier peut avoir une date de fin, un nombre de téléchargements et un mot de passe. Ensuite, il n'est plus disponible.",
+]
+fonctionnement_en = [
+  "The link is copied even before the upload ends. If the connection drops, the upload resumes where it stopped.",
+  "Each file can have an end date, a number of downloads and a password. After that, it is no longer available.",
+]
+chez_moi = [
+  "Je l'ai écrit en Rust ; il a remplacé Gokapi le 22 décembre 2026, et les anciens liens marchent toujours.",
+  "Jusqu'à 10 Go par fichier.",
+  "Après cinq mots de passe faux, il faut attendre un quart d'heure.",
+]
+chez_moi_en = [
+  "I wrote it in Rust; it replaced Gokapi on 22 December 2026, and the old links still work.",
+  "Up to 10 GB per file.",
+  "After five wrong passwords, you have to wait a quarter of an hour.",
+]
+
+[[trajet]]
+nom = "Je dépose"
+nom_en = "I drop a file"
+detail = "un fichier"
+detail_en = "any kind"
+
+[[trajet]]
+nom = "Partage"
+nom_en = "Partage"
+detail = "donne un lien"
+detail_en = "gives a link"
+ici = true
+
+[[trajet]]
+nom = "Le destinataire"
+nom_en = "The recipient"
+detail = "télécharge"
+detail_en = "downloads"
+
+[[capture]]
+fichier = "partage-1.webp"
+alt = "Page d'envoi : un grand bouton « Choisir un fichier », les réglages et la liste des fichiers en ligne."
+alt_en = "Upload page: a large “Choisir un fichier” (choose a file) button, the settings and the list of files online."
+legende = "La page d'envoi. Copie de démonstration avec des données d'exemple."
+legende_en = "The upload page. Demonstration copy with sample data."
+
+[[capture]]
+fichier = "partage-2.webp"
+alt = "Page du destinataire avec le nom du fichier, un dessin de voilier et un bouton « Télécharger »."
+alt_en = "Recipient's page with the file name, a drawing of a sailing boat and a “Télécharger” (download) button."
+legende = "Ce que voit la personne qui reçoit le lien. Copie de démonstration avec des données d'exemple."
+legende_en = "What the person receiving the link sees. Demonstration copy with sample data."

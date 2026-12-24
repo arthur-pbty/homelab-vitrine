@@ -1,0 +1,51 @@
+utilite = [
+  "Joplin est mon carnet de notes : cours, idées, modes d'emploi. Le serveur s'assure que le même carnet se trouve sur tous mes appareils.",
+  "Les notes restent lisibles sans connexion, car chaque appareil en garde une copie complète.",
+]
+utilite_en = [
+  "Joplin is my notebook: lessons, ideas, how-tos. The server makes sure the same notebook is on all my devices.",
+  "Notes remain readable offline, because each device keeps a full copy.",
+]
+fonctionnement = [
+  "J'écris dans l'application, qui envoie seulement ce qui a changé. Les autres appareils récupèrent ces changements à leur prochaine synchronisation.",
+  "Si deux appareils ont modifié la même note, Joplin garde les deux versions au lieu d'en effacer une.",
+]
+fonctionnement_en = [
+  "I write in the app, which sends only what changed. The other devices pick up those changes the next time they synchronise.",
+  "If two devices edited the same note, Joplin keeps both versions instead of deleting one.",
+]
+chez_moi = [
+  "Les notes sont rangées dans une base de données PostgreSQL, sauvegardée chaque nuit.",
+  "La page web ne sert qu'à gérer le compte : on lit et on écrit dans les applications.",
+]
+chez_moi_en = [
+  "Notes are stored in a PostgreSQL database, backed up every night.",
+  "The web page is only for managing the account: reading and writing happen in the apps.",
+]
+projet = "https://joplinapp.org/"
+
+[[trajet]]
+nom = "Mon ordinateur"
+nom_en = "My computer"
+detail = "j'écris une note"
+detail_en = "I write a note"
+
+[[trajet]]
+nom = "Joplin Server"
+nom_en = "Joplin Server"
+detail = "garde les changements"
+detail_en = "keeps the changes"
+ici = true
+
+[[trajet]]
+nom = "Mon téléphone"
+nom_en = "My phone"
+detail = "la reçoit"
+detail_en = "receives it"
+
+[[capture]]
+fichier = "joplin-server-1.webp"
+alt = "Page d'accueil de Joplin Server avec le mode d'emploi et les limites du compte."
+alt_en = "Joplin Server home page with instructions and account limits."
+legende = "La page du serveur : un mode d'emploi et l'état du compte. Toutes mes notes tiennent dans moins de 2 Mo."
+legende_en = "The server's page: instructions and account status. All my notes fit in less than 2 MB."

@@ -1,0 +1,61 @@
+utilite = [
+  "Caddy est la porte d'entrée unique. Quand on ouvre une de mes adresses, c'est lui qui répond, puis qui va chercher la page auprès du bon service.",
+  "C'est aussi lui qui met le cadenas dans le navigateur : la connexion est chiffrée, personne ne peut lire ce qui passe.",
+]
+utilite_en = [
+  "Caddy is the single front door. When someone opens one of my addresses, Caddy answers, then fetches the page from the right service.",
+  "It also puts the padlock in the browser: the connection is encrypted, nobody can read what goes through.",
+]
+fonctionnement = [
+  "Le nom demandé suffit pour savoir où aller : « homelab » mène à ce site, « immich » aux photos. Un seul fichier de texte décrit tous ces chemins.",
+  "Le certificat, la preuve que le site est bien le mien, est obtenu et renouvelé automatiquement auprès de Let's Encrypt. Un seul couvre toutes mes adresses.",
+]
+fonctionnement_en = [
+  "The requested name is enough to know where to go: “homelab” leads to this site, “immich” to the photos. A single text file describes all these paths.",
+  "The certificate, the proof that the site really is mine, is obtained and renewed automatically from Let's Encrypt. A single one covers all my addresses.",
+]
+chez_moi = [
+  "Les services privés sont refusés à toute personne qui n'est ni à la maison, ni sur mon VPN.",
+  "Les adresses qui insistent trop sur les pages de connexion sont bloquées automatiquement.",
+  "C'est lui qui ajoute mes couleurs à certaines applications, comme Navidrome.",
+]
+chez_moi_en = [
+  "Private services are refused to anyone who is neither at home nor on my VPN.",
+  "Addresses that try sign-in pages too insistently are blocked automatically.",
+  "It is what adds my colours to some applications, such as Navidrome.",
+]
+projet = "https://caddyserver.com/"
+
+[[trajet]]
+nom = "Un visiteur"
+nom_en = "A visitor"
+detail = "ouvre une adresse"
+detail_en = "opens an address"
+
+[[trajet]]
+nom = "Caddy"
+nom_en = "Caddy"
+detail = "chiffre et aiguille"
+detail_en = "encrypts and routes"
+ici = true
+
+[[trajet]]
+nom = "Le bon service"
+nom_en = "The right service"
+detail = "prépare la page"
+detail_en = "prepares the page"
+
+[[terminal]]
+texte = '''
+$ curl -I https://homelab.arthurp.fr/
+HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=31536000
+via: 1.1 Caddy
+
+$ openssl x509 -noout -subject -issuer
+subject=CN=*.arthurp.fr
+issuer=O=Let's Encrypt
+'''
+legende = "La réponse de ce site, passée par Caddy, et son certificat valable pour toutes mes adresses. Extrait raccourci."
+legende_en = "This site's answer, passed through Caddy, and its certificate valid for all my addresses. Shortened extract."

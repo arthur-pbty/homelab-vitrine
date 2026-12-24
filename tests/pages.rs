@@ -26,7 +26,7 @@ fn etat(avec_kuma: bool) -> Etat {
 fn accueil_en_direct() {
     let c = contenu().unwrap();
     let h = accueil(&c, &etat(false));
-    assert!(h.contains("fait tourner 24 services"), "phrase d'accroche calculée");
+    assert!(h.contains("fait tourner 26 services"), "phrase d'accroche calculée");
     assert!(h.contains("10 allumés sur 21"));
     assert!(h.contains("en pause"), "services éteints présentés comme en pause");
     assert!(h.contains("24 Go"), "mémoire du serveur");
@@ -52,7 +52,7 @@ fn accueil_sans_direct() {
     let h = accueil(&contenu().unwrap(), &Etat::default());
     assert!(h.contains("état en direct indisponible"));
     assert!(!h.contains("allumés sur"));
-    assert!(h.contains("fait tourner 24 services"));
+    assert!(h.contains("fait tourner 26 services"));
     assert_eq!(suspect(&h), None);
 }
 
@@ -149,4 +149,30 @@ fn schema_dans_les_deux_sens() {
             assert!(haut.contains(&format!("<b>{nom}</b>")), "{nom} manque dans la version de haut en bas");
         }
     }
+}
+
+#[test]
+fn chaque_service_a_sa_page_dans_les_deux_langues() {
+    let c = homelab::contenu::contenu().unwrap();
+    let e = Etat::default();
+    let (accueil_fr, accueil_en) = (homelab::pages::accueil(&c, &e), homelab::pages::page_accueil(&c, &e, Langue::En));
+    assert_eq!(c.services.len(), 26);
+    for s in &c.services {
+        let fr = homelab::pages::page_service(&c, &e, &s.slug, Langue::Fr).unwrap();
+        let en = homelab::pages::page_service(&c, &e, &s.slug, Langue::En).unwrap();
+        for titre in ["À quoi ça sert", "Comment ça marche", "Chez moi", "En images", "Pour aller plus loin"] {
+            assert!(fr.contains(&format!("<h2>{titre}</h2>")), "{} : {titre}", s.nom);
+        }
+        for titre in ["What it is for", "How it works", "At my place", "In pictures", "Going further"] {
+            assert!(en.contains(&format!("<h2>{titre}</h2>")), "{} : {titre}", s.nom);
+        }
+        let (lien_fr, lien_en) = (format!("/services/{}", s.slug), format!("/en/services/{}", s.slug));
+        assert!(accueil_fr.contains(&format!("href=\"{lien_fr}\"")), "carte de {}", s.nom);
+        assert!(accueil_en.contains(&format!("href=\"{lien_en}\"")), "carte anglaise de {}", s.nom);
+        // Chaque version renvoie à l'autre.
+        assert!(fr.contains(&lien_en) && en.contains(&format!("\"{lien_fr}\"")), "changement de langue de {}", s.nom);
+        assert!(fr.contains(&format!("https://homelab.arthurp.fr{lien_fr}")), "adresse canonique de {}", s.nom);
+        assert!(!fr.contains("style=") && !en.contains("style="), "la CSP refuse le style en ligne");
+    }
+    assert!(homelab::pages::page_service(&c, &e, "inconnu", Langue::Fr).is_none());
 }

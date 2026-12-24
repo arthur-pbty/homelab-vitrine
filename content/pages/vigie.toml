@@ -1,0 +1,52 @@
+utilite = [
+  "Vigie surveille tout le reste. Dès qu'un service ne répond plus, je reçois un message, souvent avant de m'en être rendu compte.",
+  "Une partie est publique : la page statut.arthurp.fr montre si mes sites fonctionnent.",
+]
+utilite_en = [
+  "Vigie watches over everything else. As soon as a service stops answering, I get a message, often before I have noticed.",
+  "Part of it is public: the page statut.arthurp.fr shows whether my sites are working.",
+]
+fonctionnement = [
+  "Toutes les minutes, le programme rend visite à chaque service, comme le ferait un navigateur, et note si la réponse est bonne et en combien de temps.",
+  "Il connaît les liens entre les services. Si la porte d'entrée tombe, je reçois un seul message qui nomme la cause, pas un par site devenu injoignable.",
+]
+fonctionnement_en = [
+  "Every minute, the program visits each service, as a browser would, and notes whether the answer is right and how long it took.",
+  "It knows how services depend on each other. If the front door goes down, I get a single message naming the cause, not one for each site that became unreachable.",
+]
+chez_moi = [
+  "Je l'ai écrit en Rust ; il a remplacé Uptime Kuma le 23 décembre 2026, en gardant l'historique.",
+  "Un petit témoin installé sur un autre appareil me prévient si Vigie elle-même s'arrête.",
+  "Il utilise environ 13 Mo de mémoire. Les alertes arrivent sur Discord.",
+]
+chez_moi_en = [
+  "I wrote it in Rust; it replaced Uptime Kuma on 23 December 2026, keeping the history.",
+  "A small witness installed on another device warns me if Vigie itself stops.",
+  "It uses about 13 MB of memory. Alerts arrive on Discord.",
+]
+
+[[trajet]]
+nom = "Vigie"
+nom_en = "Vigie"
+detail = "vérifie chaque minute"
+detail_en = "checks every minute"
+ici = true
+
+[[trajet]]
+nom = "Chaque service"
+nom_en = "Each service"
+detail = "répond, ou pas"
+detail_en = "answers, or not"
+
+[[trajet]]
+nom = "Un message"
+nom_en = "A message"
+detail = "en cas de panne"
+detail_en = "if something is down"
+
+[[capture]]
+fichier = "vigie-1.webp"
+alt = "Page publique « Tout va bien » avec la liste de mes sites, tous en ligne."
+alt_en = "Public page saying “Tout va bien” (all is well) with the list of my sites, all online."
+legende = "La page publique de l'état de mes sites, sur statut.arthurp.fr."
+legende_en = "The public status page for my sites, at statut.arthurp.fr."

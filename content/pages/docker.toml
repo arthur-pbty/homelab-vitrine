@@ -1,0 +1,67 @@
+utilite = [
+  "Docker fait tourner les sites que j'ai codés, dont celui que vous lisez. Chacun vit dans une boîte fermée, un conteneur, avec juste ce dont il a besoin.",
+  "Si l'un d'eux tombe en panne ou est attaqué, les autres ne s'en aperçoivent pas.",
+]
+utilite_en = [
+  "Docker runs the sites I wrote, including the one you are reading. Each lives in a closed box, a container, with just what it needs.",
+  "If one of them breaks down or is attacked, the others do not notice.",
+]
+fonctionnement = [
+  "Un site est d'abord transformé en image : un paquet qui contient le programme, ses pages et ses photos. Docker démarre ensuite ce paquet, à l'identique, en une seconde environ.",
+  "Pour une mise à jour, on remplace le paquet entier. Si la nouvelle version ne répond pas, l'ancienne est remise en place.",
+]
+fonctionnement_en = [
+  "A site is first turned into an image: a package holding the program, its pages and its pictures. Docker then starts that package, exactly as built, in about a second.",
+  "For an update, the whole package is replaced. If the new version does not answer, the old one is put back.",
+]
+chez_moi = [
+  "Un conteneur par site, sans outils superflus et sans droit d'écriture sur ses propres fichiers.",
+  "Les images sont fabriquées sur ma machine de travail, puis envoyées : le serveur n'a rien à compiler.",
+  "Mes sites sont écrits en Rust : les treize conteneurs réunis utilisent environ 120 Mo de mémoire.",
+]
+chez_moi_en = [
+  "One container per site, with no needless tools and no right to write to its own files.",
+  "The images are built on my work machine, then sent over: the server has nothing to compile.",
+  "My sites are written in Rust: the thirteen containers together use about 120 MB of memory.",
+]
+projet = "https://www.docker.com/"
+
+[[trajet]]
+nom = "Mon code"
+nom_en = "My code"
+detail = "sur la forge"
+detail_en = "on the forge"
+
+[[trajet]]
+nom = "Une image"
+nom_en = "An image"
+detail = "le paquet complet"
+detail_en = "the full package"
+
+[[trajet]]
+nom = "Docker"
+nom_en = "Docker"
+detail = "la fait tourner"
+detail_en = "runs it"
+ici = true
+
+[[trajet]]
+nom = "Caddy"
+nom_en = "Caddy"
+detail = "porte d'entrée"
+detail_en = "front door"
+
+[[terminal]]
+texte = '''
+$ docker stats
+NAME                 MEM USAGE
+arthur-homelab       6.1 MiB
+arthur-portfolio     4.2 MiB
+arthur-links         2.3 MiB
+arthur-regates      12.2 MiB
+sailstats           16.3 MiB
+devstats             3.4 MiB
+liens-courts         1.3 MiB
+'''
+legende = "La mémoire utilisée par quelques-uns de mes sites, relevée le 24 décembre 2026 ; la première ligne est ce site. Extrait raccourci."
+legende_en = "The memory used by some of my sites, measured on 24 December 2026; the first line is this site. Shortened extract."

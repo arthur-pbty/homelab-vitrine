@@ -1,0 +1,57 @@
+utilite = [
+  "C'est mon ordinateur de travail, sauf qu'il n'existe pas sous mon bureau : c'est une machine virtuelle dans le serveur. Je la commande depuis un ordinateur portable léger.",
+  "Le portable n'affiche que l'image. Toute la puissance vient du serveur, et mon travail reste au même endroit d'où que je me connecte.",
+]
+utilite_en = [
+  "This is my work computer, except that it is not under my desk: it is a virtual machine inside the server. I control it from a light laptop.",
+  "The laptop only shows the picture. All the power comes from the server, and my work stays in the same place wherever I connect from.",
+]
+fonctionnement = [
+  "Le serveur prête à cette machine une vraie carte graphique, rien que pour elle. L'écran est compressé en vidéo, chiffré, puis envoyé au portable, qui renvoie le clavier et la souris.",
+  "Le système est Omarchy : un Linux où les fenêtres se rangent toutes seules et où presque tout se fait au clavier.",
+]
+fonctionnement_en = [
+  "The server lends this machine a real graphics card, all to itself. The screen is compressed into video, encrypted, then sent to the laptop, which sends back keyboard and mouse.",
+  "The system is Omarchy: a Linux where windows arrange themselves and almost everything is done from the keyboard.",
+]
+chez_moi = [
+  "Huit cœurs, 10 Go de mémoire et une carte NVIDIA RTX A2000.",
+  "Son disque est chiffré.",
+  "C'est ici que je code et que je fabrique les images de mes sites avant de les envoyer à Docker.",
+]
+chez_moi_en = [
+  "Eight cores, 10 GB of memory and an NVIDIA RTX A2000 card.",
+  "Its disk is encrypted.",
+  "This is where I code and where I build my sites' images before sending them to Docker.",
+]
+projet = "https://omarchy.org/"
+
+[[trajet]]
+nom = "Mon portable"
+nom_en = "My laptop"
+detail = "clavier et écran"
+detail_en = "keyboard and screen"
+
+[[trajet]]
+nom = "Tunnel chiffré"
+nom_en = "Encrypted tunnel"
+detail = "image et touches"
+detail_en = "picture and keys"
+
+[[trajet]]
+nom = "Workstation"
+nom_en = "Workstation"
+detail = "fait le travail"
+detail_en = "does the work"
+ici = true
+
+[[terminal]]
+texte = '''
+$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+NVIDIA RTX A2000, 6138 MiB
+
+$ nproc
+8
+'''
+legende = "La carte graphique du serveur, vue depuis la machine virtuelle, et ses huit cœurs."
+legende_en = "The server's graphics card, seen from the virtual machine, and its eight cores."

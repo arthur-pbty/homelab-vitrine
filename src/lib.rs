@@ -10,7 +10,7 @@ pub mod pages;
 pub mod proxmox;
 
 use axum::{
-    extract::{Request, State},
+    extract::{Path, Request, State},
     http::{header, HeaderValue, StatusCode},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
@@ -92,6 +92,15 @@ async fn privacy() -> Response {
     page_html(Langue::En, pages::page_confidentialite(Langue::En), "public, max-age=600")
 }
 
+async fn service(State(s): State<AppState>, Path(slug): Path<String>, uri: axum::http::Uri) -> Response {
+    let l = if uri.path().starts_with("/en/") { Langue::En } else { Langue::Fr };
+    let page = pages::page_service(&s.contenu, &*s.etat.read().await, &slug, l);
+    match page {
+        Some(corps) => page_html(l, corps, "public, max-age=60"),
+        None => introuvable(uri).await,
+    }
+}
+
 /// /en sans barre finale : redirection permanente vers /en/.
 async fn vers_en() -> Response {
     (StatusCode::PERMANENT_REDIRECT, [(header::LOCATION, "/en/")]).into_response()
@@ -113,12 +122,14 @@ async fn robots() -> Response {
 /// services, textes) est embarqué dans le binaire et ne change qu'à une mise à jour.
 static DEMARRAGE: std::sync::LazyLock<chrono::NaiveDate> = std::sync::LazyLock::new(|| chrono::Utc::now().date_naive());
 
-async fn sitemap() -> Response {
+async fn sitemap(State(s): State<AppState>) -> Response {
     let mut corps = String::from("<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">");
-    for (fr, en) in [("/", "/en/"), ("/mentions-legales", "/en/legal-notice"), ("/confidentialite", "/en/privacy")] {
+    let fixes = ["/", "/mentions-legales", "/confidentialite"].map(String::from);
+    let services = s.contenu.services_ranges().into_iter().map(|s| format!("/services/{}", s.slug));
+    for (fr, en) in fixes.into_iter().chain(services).map(|c| pages::alternes(&c)) {
         let site = pages::SITE;
         let alternes = format!("<xhtml:link rel=\"alternate\" hreflang=\"fr\" href=\"{site}{fr}\"/><xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"{site}{en}\"/><xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"{site}{fr}\"/>");
-        for chemin in [fr, en] {
+        for chemin in [&fr, &en] {
             corps.push_str(&format!("<url><loc>{site}{chemin}</loc><lastmod>{}</lastmod>{alternes}</url>", *DEMARRAGE));
         }
     }
@@ -139,6 +150,8 @@ pub fn app(state: AppState) -> Router {
         .route("/", get(accueil))
         .route("/mentions-legales", get(mentions_legales))
         .route("/confidentialite", get(confidentialite))
+        .route("/services/{slug}", get(service))
+        .route("/en/services/{slug}", get(service))
         .route("/en", get(vers_en))
         .route("/en/", get(accueil_en))
         .route("/en/legal-notice", get(legal_notice))

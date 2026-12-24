@@ -1,0 +1,57 @@
+utilite = [
+  "Yubal enregistre un album ou une liste de lecture de YouTube Music dans ma bibliothèque, proprement rangé.",
+  "Le plus long, quand on tient une bibliothèque musicale, c'est le rangement : le bon nom, la bonne pochette, le bon dossier. Il s'en occupe.",
+]
+utilite_en = [
+  "Yubal saves an album or playlist from YouTube Music into my library, neatly filed.",
+  "The slowest part of keeping a music library is the filing: the right name, the right cover, the right folder. It takes care of that.",
+]
+fonctionnement = [
+  "Je colle l'adresse d'un album. Yubal récupère les titres et inscrit dans chaque fichier l'artiste, l'album, l'année, la pochette et les paroles quand elles existent.",
+  "Il range ensuite le tout dans un dossier par artiste, puis par album.",
+]
+fonctionnement_en = [
+  "I paste an album's address. Yubal fetches the tracks and writes the artist, album, year, cover and, when available, the lyrics into each file.",
+  "It then files everything in one folder per artist, then per album.",
+]
+chez_moi = [
+  "Les fichiers arrivent directement dans la bibliothèque du NAS.",
+  "Navidrome les découvre ensuite tout seul, à son passage de la nuit.",
+]
+chez_moi_en = [
+  "The files go straight into the library on the NAS.",
+  "Navidrome then finds them by itself, on its nightly round.",
+]
+projet = "https://github.com/guillevc/yubal"
+
+[[trajet]]
+nom = "Une adresse"
+nom_en = "An address"
+detail = "l'album choisi"
+detail_en = "the chosen album"
+
+[[trajet]]
+nom = "Yubal"
+nom_en = "Yubal"
+detail = "récupère et range"
+detail_en = "fetches and files"
+ici = true
+
+[[trajet]]
+nom = "NAS"
+nom_en = "NAS"
+detail = "la bibliothèque"
+detail_en = "the library"
+
+[[trajet]]
+nom = "Navidrome"
+nom_en = "Navidrome"
+detail = "la joue"
+detail_en = "plays it"
+
+[[capture]]
+fichier = "yubal-1.webp"
+alt = "Interface de Yubal : un champ pour coller une adresse et une liste de téléchargements vide."
+alt_en = "Yubal interface: a box to paste an address and an empty download list."
+legende = "Toute l'interface : un champ, un bouton, une liste."
+legende_en = "The whole interface: a box, a button, a list."

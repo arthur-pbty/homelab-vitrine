@@ -68,3 +68,28 @@
   }
   setInterval(rafraichir, 60000);
 })();
+// Pages des services : une capture s'agrandit d'un clic. Sans JavaScript, le lien ouvre l'image.
+(function () {
+  'use strict';
+  var liens = document.querySelectorAll('[data-agrandir]');
+  if (!liens.length || typeof HTMLDialogElement === 'undefined') return;
+  var boite = document.createElement('dialog');
+  boite.className = 'visionneuse';
+  var fermer = document.createElement('button');
+  fermer.type = 'button';
+  fermer.textContent = '×';
+  fermer.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Fermer');
+  var image = document.createElement('img');
+  boite.append(image, fermer);
+  document.body.append(boite);
+  boite.addEventListener('click', function () { boite.close(); });
+  liens.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      image.src = a.href;
+      image.alt = a.querySelector('img').alt;
+      boite.showModal();
+    });
+  });
+})();

@@ -1,0 +1,53 @@
+utilite = [
+  "Pi-hole bloque les publicités et les mouchards pour toute la maison d'un coup, y compris là où on ne peut rien installer : téléviseur, console, objets connectés.",
+  "Il sert aussi d'annuaire intérieur : grâce à lui, chaque service a un vrai nom au lieu d'une suite de chiffres.",
+]
+utilite_en = [
+  "Pi-hole blocks ads and trackers for the whole house at once, including where nothing can be installed: TV, games console, connected objects.",
+  "It is also the indoor directory: thanks to it, each service has a real name instead of a string of numbers.",
+]
+fonctionnement = [
+  "Avant d'afficher une page, un appareil demande l'adresse de chaque élément. Si le nom demandé est sur une liste de publicités, Pi-hole répond qu'il n'existe pas : la publicité n'est même pas téléchargée.",
+  "Les autres demandes partent vers Unbound. Une limite à connaître : une publicité servie par le site lui-même, comme sur YouTube, passe quand même.",
+]
+fonctionnement_en = [
+  "Before showing a page, a device asks for the address of each element. If the name is on a list of ads, Pi-hole answers that it does not exist: the ad is not even downloaded.",
+  "Other requests go to Unbound. One limit to know: an ad served by the site itself, as on YouTube, still gets through.",
+]
+chez_moi = [
+  "Tous les noms en arthurp.fr mènent directement à Caddy, sans sortir de la maison.",
+  "Les listes de blocage se mettent à jour toutes seules.",
+  "Avec le VPN, mon téléphone en profite aussi dehors.",
+]
+chez_moi_en = [
+  "Every arthurp.fr name leads straight to Caddy, without leaving the house.",
+  "The block lists update themselves.",
+  "With the VPN, my phone benefits from it away from home too.",
+]
+projet = "https://pi-hole.net/"
+
+[[trajet]]
+nom = "Mes appareils"
+nom_en = "My devices"
+detail = "téléphone, ordinateur"
+detail_en = "phone, computer"
+
+[[trajet]]
+nom = "Pi-hole"
+nom_en = "Pi-hole"
+detail = "bloque ou laisse passer"
+detail_en = "blocks or lets through"
+ici = true
+
+[[trajet]]
+nom = "Unbound"
+nom_en = "Unbound"
+detail = "trouve l'adresse"
+detail_en = "finds the address"
+
+[[capture]]
+fichier = "pi-hole-1.webp"
+alt = "Page de connexion de Pi-hole avec son logo en forme de framboise."
+alt_en = "Pi-hole sign-in page with its raspberry-shaped logo."
+legende = "La page de connexion. Les statistiques montrent les sites visités par la maison : elles restent privées."
+legende_en = "The sign-in page. The statistics show the sites visited by the household: they stay private."

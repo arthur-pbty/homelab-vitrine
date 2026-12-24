@@ -1,0 +1,52 @@
+utilite = [
+  "Une adresse longue et illisible devient un lien court, facile à dicter ou à imprimer. Il est accompagné d'un QR code.",
+  "Et si la page change d'adresse, je corrige la destination : le lien déjà imprimé continue de marcher.",
+]
+utilite_en = [
+  "A long, unreadable address becomes a short link, easy to say out loud or print. It comes with a QR code.",
+  "And if the page moves, I correct the destination: the link already printed keeps working.",
+]
+fonctionnement = [
+  "Le programme garde une table : tel nom court mène à telle adresse. Quand quelqu'un ouvre le lien, il est renvoyé aussitôt au bon endroit.",
+  "Il compte les visites par jour, par site de provenance et par type d'appareil, sans enregistrer l'adresse des visiteurs.",
+]
+fonctionnement_en = [
+  "The program keeps a table: this short name leads to that address. When someone opens the link, they are sent straight to the right place.",
+  "It counts visits per day, per referring site and per type of device, without recording visitors' addresses.",
+]
+chez_moi = [
+  "Je l'ai écrit en Rust ; il a remplacé Shlink le 22 décembre 2026.",
+  "Un seul programme et un seul fichier de données. Au repos, il utilise moins de 2 Mo de mémoire.",
+  "Un lien peut avoir une date de fin ou un nombre maximum de visites.",
+]
+chez_moi_en = [
+  "I wrote it in Rust; it replaced Shlink on 22 December 2026.",
+  "A single program and a single data file. At rest, it uses less than 2 MB of memory.",
+  "A link can have an end date or a maximum number of visits.",
+]
+
+[[trajet]]
+nom = "Un lien court"
+nom_en = "A short link"
+detail = "ou un QR code"
+detail_en = "or a QR code"
+
+[[trajet]]
+nom = "Liens courts"
+nom_en = "Liens courts"
+detail = "compte et renvoie"
+detail_en = "counts and redirects"
+ici = true
+
+[[trajet]]
+nom = "La vraie page"
+nom_en = "The real page"
+detail = "s'ouvre"
+detail_en = "opens"
+
+[[capture]]
+fichier = "liens-courts-1.webp"
+alt = "Interface de Liens courts : un champ pour coller une adresse et une liste de quatre liens avec leurs visites."
+alt_en = "Liens courts interface: a box to paste an address and a list of four links with their visits."
+legende = "Copie de démonstration avec des données d'exemple."
+legende_en = "Demonstration copy with sample data."

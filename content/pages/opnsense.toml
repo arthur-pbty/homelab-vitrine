@@ -1,0 +1,53 @@
+utilite = [
+  "OPNsense est le gardien du réseau. Il se place entre la box Internet et le homelab, et décide ce qui a le droit de passer.",
+  "Une box de fournisseur sait déjà faire un peu de tri, mais avec très peu de réglages. Ici, chaque ouverture est choisie, écrite et vérifiable.",
+]
+utilite_en = [
+  "OPNsense is the network's gatekeeper. It sits between the Internet box and the homelab, and decides what is allowed through.",
+  "A provider's box can already do some filtering, but with very few settings. Here, every opening is chosen, written down and can be checked.",
+]
+fonctionnement = [
+  "Chaque connexion est comparée à une liste de règles. Si aucune ne l'autorise, elle est refusée. Les réponses aux demandes parties de la maison, elles, reviennent normalement.",
+  "Il distribue aussi les adresses aux machines du réseau et fait tourner le VPN WireGuard : un tunnel chiffré qui me ramène chez moi depuis n'importe où.",
+]
+fonctionnement_en = [
+  "Every connection is compared to a list of rules. If none allows it, it is refused. Replies to requests that started at home come back normally.",
+  "It also hands out addresses to the machines on the network and runs the WireGuard VPN: an encrypted tunnel that brings me home from anywhere.",
+]
+chez_moi = [
+  "Il tourne dans une machine virtuelle, sauvegardée chaque nuit comme les autres.",
+  "Mes services privés ne sont jamais ouverts sur Internet : pour les utiliser dehors, je passe par le VPN.",
+  "Son interface porte les couleurs de mon portfolio.",
+]
+chez_moi_en = [
+  "It runs in a virtual machine, backed up every night like the others.",
+  "My private services are never open to the Internet: to use them away from home, I go through the VPN.",
+  "Its interface wears the colours of my portfolio.",
+]
+projet = "https://opnsense.org/"
+
+[[trajet]]
+nom = "Internet"
+nom_en = "Internet"
+detail = "par la box"
+detail_en = "through the box"
+
+[[trajet]]
+nom = "OPNsense"
+nom_en = "OPNsense"
+detail = "trie tout"
+detail_en = "filters everything"
+ici = true
+
+[[trajet]]
+nom = "Le homelab"
+nom_en = "The homelab"
+detail = "les services"
+detail_en = "the services"
+
+[[capture]]
+fichier = "opnsense-1.webp"
+alt = "Page de connexion d'OPNsense : un nom d'utilisateur et un mot de passe."
+alt_en = "OPNsense sign-in page: a user name and a password."
+legende = "La page de connexion. Je ne montre pas la suite : elle décrit tout mon réseau."
+legende_en = "The sign-in page. I do not show what is behind it: it describes my whole network."

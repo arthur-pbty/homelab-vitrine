@@ -1,0 +1,53 @@
+utilite = [
+  "Vaultwarden est mon coffre à mots de passe. Un mot de passe différent et compliqué pour chaque site, et un seul à retenir : celui du coffre.",
+  "C'est la meilleure protection contre les fuites : si un site se fait voler ses mots de passe, aucun autre compte n'est touché.",
+]
+utilite_en = [
+  "Vaultwarden is my password vault. A different, complicated password for each site, and only one to remember: the vault's.",
+  "It is the best protection against leaks: if a site has its passwords stolen, no other account is affected.",
+]
+fonctionnement = [
+  "Le coffre est chiffré sur mon appareil avant d'être envoyé. Le serveur ne garde qu'un contenu illisible : il ne connaît ni mes mots de passe, ni celui qui ouvre le coffre.",
+  "Il parle la même langue que Bitwarden : j'utilise donc les applications officielles de Bitwarden sur le téléphone et dans le navigateur, avec mon propre serveur derrière.",
+]
+fonctionnement_en = [
+  "The vault is encrypted on my device before being sent. The server only keeps unreadable content: it knows neither my passwords nor the one that opens the vault.",
+  "It speaks the same language as Bitwarden: I therefore use the official Bitwarden apps on the phone and in the browser, with my own server behind them.",
+]
+chez_moi = [
+  "Les inscriptions sont fermées : personne ne peut créer de compte.",
+  "Si le serveur est arrêté, les applications gardent une copie chiffrée que je peux consulter.",
+  "C'est le seul service que mon assistant n'a pas le droit de toucher.",
+]
+chez_moi_en = [
+  "Sign-ups are closed: nobody can create an account.",
+  "If the server is down, the apps keep an encrypted copy that I can read.",
+  "It is the one service my assistant is not allowed to touch.",
+]
+projet = "https://github.com/dani-garcia/vaultwarden"
+
+[[trajet]]
+nom = "Mon appareil"
+nom_en = "My device"
+detail = "chiffre le coffre"
+detail_en = "encrypts the vault"
+
+[[trajet]]
+nom = "Caddy"
+nom_en = "Caddy"
+detail = "porte d'entrée"
+detail_en = "front door"
+
+[[trajet]]
+nom = "Vaultwarden"
+nom_en = "Vaultwarden"
+detail = "garde l'illisible"
+detail_en = "keeps the unreadable"
+ici = true
+
+[[capture]]
+fichier = "vaultwarden-1.webp"
+alt = "Page de connexion de Vaultwarden avec un dessin de coffre-fort."
+alt_en = "Vaultwarden sign-in page with a drawing of a safe."
+legende = "L'écran de connexion, et rien de plus : on ne photographie pas l'intérieur d'un coffre."
+legende_en = "The sign-in screen, and nothing more: one does not photograph the inside of a vault."
