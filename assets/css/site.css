@@ -86,7 +86,8 @@ h3{font-size:1.2rem;margin-top:1.5em}
 .lire{margin:18px 0 0;padding:14px 16px;background:var(--mint);color:#1e252b;border-left:5px solid var(--blue);max-width:80ch}
 
 /* --- Homelab --- */
-.direct{font-size:1.02rem;margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.direct{font-size:1.02rem;margin-top:18px}
+.direct .pastille{margin-right:2px;vertical-align:middle}
 .pastille{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border:1px solid var(--line);white-space:nowrap}
 .pastille::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .pastille.allume{color:#17653a;border-color:#17653a}

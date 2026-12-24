@@ -28,10 +28,10 @@
   var t = function (fr, en) { return EN ? en : fr; };
   var pct = function (x) { return EN ? x.toFixed(1) + '%' : x.toFixed(1).replace('.', ',') + '\u00a0%'; };
   var duree = function (h) {
-    if (h >= 48) return Math.floor(h / 24) + t(' jours', ' days');
-    if (h >= 24) return t('1 jour', '1 day');
-    if (h >= 2) return h + t(' heures', ' hours');
-    if (h >= 1) return t('1 heure', '1 hour');
+    if (h >= 48) return Math.floor(h / 24) + t('\u00a0jours', '\u00a0days');
+    if (h >= 24) return t('1\u00a0jour', '1\u00a0day');
+    if (h >= 2) return h + t('\u00a0heures', '\u00a0hours');
+    if (h >= 1) return t('1\u00a0heure', '1\u00a0hour');
     return t("moins d'une heure", 'less than an hour');
   };
   function pastille(el, classe, texte) {

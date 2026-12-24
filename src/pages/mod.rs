@@ -12,19 +12,19 @@ pub const SITE: &str = "https://homelab.arthurp.fr";
 
 pub use legal::{confidentialite, mentions_legales, page_confidentialite, page_mentions_legales};
 
-/// « 3 jours », « 5 heures », « moins d'une heure ».
+/// « 3 jours », « 5 heures », « moins d'une heure » (nombre et unité restent sur la même ligne).
 pub fn duree(s: u64) -> String {
     duree_l(s, Langue::Fr)
 }
 
 pub fn duree_l(s: u64, l: Langue) -> String {
     match (s, l) {
-        (s, Langue::Fr) if s >= 2 * 86400 => format!("{} jours", s / 86400),
-        (s, Langue::En) if s >= 2 * 86400 => format!("{} days", s / 86400),
-        (s, _) if s >= 86400 => l.t("1 jour", "1 day").into(),
-        (s, Langue::Fr) if s >= 2 * 3600 => format!("{} heures", s / 3600),
-        (s, Langue::En) if s >= 2 * 3600 => format!("{} hours", s / 3600),
-        (s, _) if s >= 3600 => l.t("1 heure", "1 hour").into(),
+        (s, Langue::Fr) if s >= 2 * 86400 => format!("{}\u{a0}jours", s / 86400),
+        (s, Langue::En) if s >= 2 * 86400 => format!("{}\u{a0}days", s / 86400),
+        (s, _) if s >= 86400 => l.t("1\u{a0}jour", "1\u{a0}day").into(),
+        (s, Langue::Fr) if s >= 2 * 3600 => format!("{}\u{a0}heures", s / 3600),
+        (s, Langue::En) if s >= 2 * 3600 => format!("{}\u{a0}hours", s / 3600),
+        (s, _) if s >= 3600 => l.t("1\u{a0}heure", "1\u{a0}hour").into(),
         _ => l.t("moins d'une heure", "less than an hour").into(),
     }
 }
